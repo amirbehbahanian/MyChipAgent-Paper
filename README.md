@@ -1,0 +1,71 @@
+# MyChipAgent, paper edition
+
+The experiments behind the paper, and the Windows build of the Pallas14 IDE they were run on.
+
+- **The IDE** is a desktop app whose agent drives real engineering software through its own
+  MCP servers: KiCAD (circuit boards), FreeCAD (enclosures), ngspice (circuits), Elmer (heat,
+  structure, flow) and openEMS (signal integrity and fields). The app installs those tools
+  itself on first use.
+- **The experiments** are one folder each under `experiments/`. Each holds the run file that
+  was sent to the IDE, the report the IDE wrote back (tool calls, time, cost, the agent's
+  reply) and the files the tools produced.
+- **The installer** is on this repo's Releases page, not in git. It is about 700 MB because it
+  bundles the two agent binaries (Claude Code and Codex).
+
+## Install
+
+- Download `Pallas14-Setup-<version>-public.exe` from the Releases page.
+- Check it: `Get-FileHash <file> -Algorithm SHA256` must match the hash in the release notes.
+- Run it. Windows shows a SmartScreen warning because the installer is not code-signed. Choose
+  "More info", then "Run anyway". It installs per user under
+  `%LOCALAPPDATA%\Programs\Pallas14\`.
+- Open Pallas14, go to Settings and enter an Anthropic API key, or sign in with ChatGPT for
+  the Codex side. The first board run installs KiCAD; the other tools install when first asked for.
+
+## Run an experiment
+
+Every experiment is one JSON file. The installed app runs it headless and writes the report
+beside it:
+
+```
+"%LOCALAPPDATA%\Programs\Pallas14\Pallas14.exe" --run experiments\00-smoke\run.json
+```
+
+- The run file has `name`, `prompt`, and optionally `provider` (`anthropic` or `openai`),
+  `model`, `workspace` (relative to the run file) and `timeout_s`.
+- The report is `<name>.report.json` beside the run file, and the same JSON goes to stdout.
+- Exit codes: 0 the run ended on its own, 1 it failed, 2 the time ran out.
+- The conversation is saved in the app, so it can be opened in the window afterwards.
+- Agent runs vary from one run to the next. The paper's numbers come from more than one run
+  of each experiment. The format of the run file and the report is in `experiments/README.md`.
+
+## Which build the paper used
+
+- The experiments were run on the **research build**, which offers both vendor sign-ins
+  (Claude and ChatGPT).
+- The release carries the **public build**, which offers the ChatGPT sign-in and takes
+  Anthropic by API key only, because Anthropic has not approved third-party sign-in for this
+  app. The two builds come from the same source commit and differ in nothing else.
+- Source commit, build tag and installer hash are in the release notes and below.
+
+| Item | Value |
+|---|---|
+| Version | 0.1.0, built 2026-11-07 |
+| Source repo commit | recorded in the release notes once the source changes are committed |
+| Public installer SHA256 | `7f5181971bbbeddf3ab930b3c6681298d33a63cccb1de2b9e08230648fca1020` (329,660,299 bytes) |
+| Research installer SHA256 | `d0edeae1ba66dc9be469cefa884cd40cd1dec514e87aa5cc56f8544b8c1adb53` (329,660,332 bytes) |
+
+## What the installer bundles, and under what terms
+
+- The KiCAD MCP server (mixelpixx, MIT) and the FreeCAD MCP server (neka-nat, MIT), as copies.
+- The Claude Agent SDK and its Claude Code binary, under Anthropic's own terms
+  (https://code.claude.com/docs/en/legal-and-compliance).
+- The Codex SDK and the Codex CLI (OpenAI, Apache-2.0).
+- The IDE's own servers and app code (Pallas14).
+- KiCAD, FreeCAD, ngspice, Elmer, Gmsh and openEMS are **not** in the installer. The app
+  downloads each one from its own project's release page when first needed.
+
+## Licence
+
+The run files, reports and scripts in this repo are under the MIT licence (see `LICENSE`).
+The IDE's source is not in this repo.
