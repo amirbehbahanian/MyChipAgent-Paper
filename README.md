@@ -51,7 +51,7 @@ beside it:
 | Item | Value |
 |---|---|
 | Version | 0.1.0, built 2026-11-07 |
-| Source repo commit | recorded in the release notes once the source changes are committed |
+| Source repo commit | `6ff453d` (the private `MyChipAgent` repo, 2026-11-07) |
 | Public installer SHA256 | `7f5181971bbbeddf3ab930b3c6681298d33a63cccb1de2b9e08230648fca1020` (329,660,299 bytes) |
 | Research installer SHA256 | `d0edeae1ba66dc9be469cefa884cd40cd1dec514e87aa5cc56f8544b8c1adb53` (329,660,332 bytes) |
 
