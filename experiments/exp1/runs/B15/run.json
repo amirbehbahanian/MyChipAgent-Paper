@@ -1,0 +1,8 @@
+{
+  "name": "B15",
+  "prompt": "You are running headless for an experiment. Nobody can answer a question in this run, so do not ask one: make reasonable engineering assumptions, list them in your reply, and carry on. Build the board end to end with the KiCAD tools: create the KiCAD project named `cubesat-mainboard` in the workspace, draw the schematic, run ERC and fix the errors, place the parts, route the board, run DRC and fix the violations, then export the gerbers, the drill files, a bill of materials, a component position file and a schematic PDF into the project folder. Finish with a short summary of what you built, what you assumed, and what you could not do.\n\nThe request:\n\nthe main board of a cubesat. power comes in from solar panels through a charger, a battery holds it over the eclipse, an onboard computer runs the mission, and a radio links to the ground. everything needs a watchdog and a way to be reset from the ground, because nobody is going up there to press a button.",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "workspace": "workspace",
+  "timeout_s": 5400
+}

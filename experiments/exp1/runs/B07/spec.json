@@ -1,0 +1,31 @@
+{
+  "slug": "higher-current-boost-to-12-volts",
+  "case": "higher-current-boost-to-12-volts",
+  "prompt_number": 152,
+  "category": "03-power-and-battery",
+  "difficulty": "medium",
+  "condition": "base",
+  "checks": [
+    {
+      "type": "refs_min",
+      "prefix": "Q",
+      "n": 1,
+      "mandatory": true,
+      "why": "the external switch"
+    },
+    {
+      "type": "refs_min",
+      "prefix": "L",
+      "n": 1,
+      "mandatory": false,
+      "why": "the inductor"
+    },
+    {
+      "type": "refs_min",
+      "prefix": "D",
+      "n": 1,
+      "mandatory": false,
+      "why": "the diode"
+    }
+  ]
+}

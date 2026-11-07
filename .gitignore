@@ -3,17 +3,29 @@ installer/
 *.exe
 
 # Big solver and mesh files from the experiments' workspaces; the reports and the
-# small outputs (PDFs, JSON, logs, board files) stay.
-experiments/*/workspace/**/*.h5
-experiments/*/workspace/**/*.vtu
-experiments/*/workspace/**/*.msh
-experiments/*/workspace/**/*.glb
-experiments/*/workspace/**/*.raw
-experiments/*/workspace/**/.pallas/
-experiments/*/workspace/**/.mcp-backups/
-experiments/*/workspace/**/*.kicad_prl
-experiments/*/workspace/**/__pycache__/
+# small outputs (PDFs, JSON, logs, board files, gerbers) stay. Both layouts:
+# experiments/<name>/workspace/ (the smoke runs) and experiments/<exp>/runs/<id>/workspace/.
+experiments/**/workspace/**/*.h5
+experiments/**/workspace/**/*.vtu
+experiments/**/workspace/**/*.msh
+experiments/**/workspace/**/*.glb
+experiments/**/workspace/**/*.raw
+experiments/**/workspace/**/*.step
+experiments/**/workspace/**/*.FCStd
+experiments/**/workspace/**/.pallas/
+experiments/**/workspace/**/.mcp-backups/
+experiments/**/workspace/**/*.kicad_prl
+experiments/**/workspace/**/*-backups/
+experiments/**/workspace/**/__pycache__/
+experiments/**/workspace/**/fp-info-cache
 
+# The runner's stop flag.
+experiments/*/STOP
+
+# The embeddings model cache lives in node_modules.
 node_modules/
 .env
 .env.*
+
+# Python environment for the figure scripts.
+.venv/

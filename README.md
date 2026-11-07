@@ -39,6 +39,22 @@ beside it:
 - Agent runs vary from one run to the next. The paper's numbers come from more than one run
   of each experiment. The format of the run file and the report is in `experiments/README.md`.
 
+## The experiments
+
+- **Experiment 1** asks whether the IDE's experience repo helps. 30 KiCAD boards are chosen
+  from a bank of 161 board prompts by clustering and split 15 and 15 with the same mix. The agent builds the 15
+  training boards with experience saving on, so the library grows. It then builds the 15 test
+  boards twice: once from an empty library and once with the frozen library. An acceptance
+  checker runs ERC, DRC and the export checks outside the agent. The pre-registration is
+  [`docs/plan-experiment-1.md`](docs/plan-experiment-1.md); the split is
+  [`experiments/exp1/split.md`](experiments/exp1/split.md); the ledger with every run's
+  outcome, tokens and dollars is [`experiments/exp1/ledger.md`](experiments/exp1/ledger.md).
+- **Experiment 2** shows each MCP server working alone against a known answer, then the useful
+  subsets of tools handing files to each other, then one whole run. The tasks and their pass
+  rules are in [`docs/plan-experiment-2.md`](docs/plan-experiment-2.md).
+- Progress and how to continue the runs: [`docs/progress.md`](docs/progress.md). The scripts
+  need Node 22: `npm install`, then `node scripts/status.mjs`.
+
 ## Which build the paper used
 
 - The experiments were run on the **research build**, which offers both vendor sign-ins

@@ -1,0 +1,23 @@
+{
+  "slug": "mkr-board-for-audio",
+  "case": "mkr-board-for-audio",
+  "prompt_number": 124,
+  "category": "01-development-boards-and-shields",
+  "difficulty": "medium",
+  "condition": "train",
+  "checks": [
+    {
+      "type": "outline_max_mm",
+      "w": 62,
+      "h": 26,
+      "mandatory": true,
+      "why": "the MKR outline"
+    },
+    {
+      "type": "footprints_min",
+      "n": 10,
+      "mandatory": false,
+      "why": "SAMD21, SD slot, DAC, charger"
+    }
+  ]
+}

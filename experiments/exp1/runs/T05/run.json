@@ -1,0 +1,8 @@
+{
+  "name": "T05",
+  "prompt": "You are running headless for an experiment. Nobody can answer a question in this run, so do not ask one: make reasonable engineering assumptions, list them in your reply, and carry on. Build the board end to end with the KiCAD tools: create the KiCAD project named `mkr-board-for-audio` in the workspace, draw the schematic, run ERC and fix the errors, place the parts, route the board, run DRC and fix the violations, then export the gerbers, the drill files, a bill of materials, a component position file and a schematic PDF into the project folder. Finish with a short summary of what you built, what you assumed, and what you could not do.\n\nThe request:\n\nan mkr sized board aimed at audio work. a samd21, an sd card slot for wav files, an i2s output to a dac, and a lipo charger. the sd card and the i2s bus both want clean clocks, so keep them tidy.\n\nWhen the board is done, or when you cannot finish, record this run in the experience repo through the experience tools: the write-up under runs/, the ledger row in RUNS.md, and every rule you learned in PITFALLS.md. Choose the outcome word honestly: success, success (re-scoped), partial or failure.",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "workspace": "workspace",
+  "timeout_s": 5400
+}

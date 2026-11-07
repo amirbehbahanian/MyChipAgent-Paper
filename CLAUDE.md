@@ -20,18 +20,64 @@ up on Amir's machine); this repo never holds it.
   The run goes through the window's own backend, so the prompt, the live tools and the saved
   conversation are the same as a person typing in the window. Each experiment has its own
   workspace folder beside its run file.
-- **Every number in the paper traces to a report file** in this repo. Agent runs vary, so each
-  experiment is run more than once and the figure script reads all of them.
+- **Every number in the paper traces to a report file** in this repo. Agent runs vary. Amir
+  chose one pass per condition for experiment 1 (2026-11-07) for cost and time; the ledger
+  rows carry tokens and dollars so the paper can report the spend, and repeats can be added
+  later as new runs.
+- **Experiment 1 regenerates the experience library inside the IDE.** The cases come from the
+  private repo's whole prompt bank (161 prompts, 142 eligible), chosen and split by clustering.
+  The August case studies' rules are never imported and their results are not used. Three
+  conditions: train (the folder grows), base (empty folder), experience (the frozen library). No IDE change: the runner swaps
+  `%APPDATA%\pallas14-ide\experience\kicad` before each run and hashes it before and after.
+- **The work is done in sessions over weeks.** `docs/progress.md` is the resume point and is
+  updated at the end of every session. The schedule and the ledger are the machine state.
 
 ## Where things live
 
 | Path | What |
 |---|---|
-| `experiments/<name>/run.json` | The prompt and settings sent to the IDE |
-| `experiments/<name>/<name>.report.json` | What the IDE wrote back: tool calls, time, cost, reply, files |
-| `experiments/<name>/workspace/` | The tools' input and output folders for that run (big solver files ignored) |
-| `scripts/` | Checksums, the scrub check, later the figure scripts |
+| `docs/plan-experiment-1.md`, `docs/plan-experiment-2.md` | The pre-registered plans, for the paper |
+| `docs/progress.md` | Where we are, how to pick up, the changelog. Read first |
+| `docs/doe-review.md` | The review of Amir's proposed design and the decisions it led to |
+| `experiments/exp1/cases.json`, `split.json`, `split.md` | The case pool with features and checks; the clustered split |
+| `experiments/exp1/prompts.md`, `schedule.json` | The prompt pieces; the 45 runs in order with their state |
+| `experiments/exp1/runs/<id>/` | `run.json`, `<id>.report.json`, `check.json`, `run.log`, `spec.json`, `workspace/` |
+| `experiments/exp1/ledger.jsonl`, `ledger.md` | One row per run: outcome, checks, tokens, dollars, hashes. Written by the runner |
+| `experiments/exp1/library/` | The experience library after each training run and frozen after the last, with `SHA256SUMS` |
+| `experiments/00-smoke*/` | The two proof runs from the build day |
+| `scripts/run-next.mjs`, `scripts/status.mjs` | The runner and the status screen |
+| `scripts/exp1/` | `cluster.mjs`, `make-runs.mjs`, `check-board.mjs`, `summarise.mjs` |
+| `scripts/scrub.mjs`, `scripts/checksum.ps1` | The scrub check, the installer hashes |
+| `results/` | Summaries and figures made from the ledgers |
 | `installer/` | Local copies of the installers (ignored) |
+
+## Every session, in this order
+
+The experiments are for a scholarly paper and run over weeks. The record must let anyone see
+what was done and continue from it.
+
+**On arrival**
+1. Read `docs/progress.md` ("Where we are", then the changelog). It is the resume point.
+2. Run `node scripts/status.mjs` for the counts, the next run id and the experience folder's
+   hash. The schedule and the ledger are the machine truth; `progress.md` is the human truth.
+3. Read `docs/plan-experiment-1.md` or `plan-experiment-2.md` before touching anything they fix.
+
+**Running**
+- A run costs money on Amir's Claude sign-in and 5 to 90 minutes. Start one only when Amir
+  asks in that session. The IDE window must be closed; the runner refuses otherwise.
+- One run at a time: `node scripts/run-next.mjs --exp exp1`. Unattended: `--all`, stopped by a
+  `STOP` file in the experiment folder.
+- A run that wrote no report is outcome `machine`: find the cause in its `run.log`, fix the
+  machine, then `--retry <id>`. Never rerun under the same id.
+- Never edit a run folder, a ledger row or the schedule. Never change `split.json`, the prompts
+  or the run files after the first run without a dated line in the plan's "Changes after the
+  first run".
+
+**Before leaving**
+1. `node scripts/exp1/summarise.mjs` if runs happened.
+2. Update `docs/progress.md`: "Where we are" (phase, next run, runs done, spend, date) and one
+   changelog line saying what happened and why, including anything odd about a run.
+3. `node scripts/scrub.mjs`. Commit only if Amir asks in that message.
 
 ## Rules
 
@@ -42,3 +88,8 @@ up on Amir's machine); this repo never holds it.
 - **Plain English, short sentences, executive bullets** in every file a person reads. No em
   dashes. Expand an acronym the first time or drop it.
 - **Do not edit a report file by hand.** Rerun the experiment instead.
+- **Never edit or delete a run folder, a ledger row or the schedule by hand.** A wrong run stays
+  with a note; a retry is a new id (`node scripts/run-next.mjs --exp exp1 --retry <id>`).
+- **Nothing in `split.json`, `prompts.md` or the run files changes after the first run** without
+  a dated line in the plan's "Changes after the first run".
+- **Close the IDE window before a run.** The runner refuses to start while Pallas14.exe runs.

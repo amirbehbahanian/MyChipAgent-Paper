@@ -1,0 +1,30 @@
+{
+  "slug": "macro-pad",
+  "case": "macro-pad",
+  "prompt_number": 104,
+  "category": "11-keyboards-and-input",
+  "difficulty": "easy",
+  "condition": "train",
+  "checks": [
+    {
+      "type": "refs_min",
+      "prefix": "SW",
+      "n": 12,
+      "mandatory": true,
+      "why": "twelve keys"
+    },
+    {
+      "type": "refs_min",
+      "prefix": "D",
+      "n": 12,
+      "mandatory": true,
+      "why": "a diode per key"
+    },
+    {
+      "type": "mounting_holes_min",
+      "n": 4,
+      "mandatory": false,
+      "why": "mounting holes at the corners"
+    }
+  ]
+}

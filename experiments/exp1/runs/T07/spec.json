@@ -1,0 +1,23 @@
+{
+  "slug": "high-current-synchronous-boost",
+  "case": "high-current-synchronous-boost",
+  "prompt_number": 157,
+  "category": "03-power-and-battery",
+  "difficulty": "medium",
+  "condition": "train",
+  "checks": [
+    {
+      "type": "refs_min",
+      "prefix": "L",
+      "n": 1,
+      "mandatory": false,
+      "why": "the inductor"
+    },
+    {
+      "type": "footprints_min",
+      "n": 6,
+      "mandatory": false,
+      "why": "controller, switches, inductor, capacitors"
+    }
+  ]
+}

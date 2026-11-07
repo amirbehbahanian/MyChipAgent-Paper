@@ -1,0 +1,23 @@
+{
+  "slug": "ct-scanner-data-acquisition",
+  "case": "ct-scanner-data-acquisition",
+  "prompt_number": 70,
+  "category": "08-sensors-and-instrumentation",
+  "difficulty": "hard",
+  "condition": "train",
+  "checks": [
+    {
+      "type": "footprints_min",
+      "n": 40,
+      "mandatory": false,
+      "why": "ADC, FPGA, STM32 and their supplies"
+    },
+    {
+      "type": "refs_min",
+      "prefix": "U",
+      "n": 3,
+      "mandatory": false,
+      "why": "ADC, FPGA and microcontroller"
+    }
+  ]
+}

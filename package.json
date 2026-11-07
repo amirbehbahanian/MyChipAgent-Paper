@@ -1,0 +1,20 @@
+{
+  "name": "mychipagent-paper",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Scripts for the paper's experiments: case clustering, the acceptance checker, the runner and the summaries.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "scrub": "node scripts/scrub.mjs",
+    "status": "node scripts/status.mjs",
+    "exp1:cluster": "node scripts/exp1/cluster.mjs",
+    "exp1:make-runs": "node scripts/exp1/make-runs.mjs",
+    "exp1:next": "node scripts/run-next.mjs --exp exp1",
+    "exp1:summary": "node scripts/exp1/summarise.mjs",
+    "exp1:figures": ".venv\\Scripts\\python scripts/exp1/figures.py"
+  },
+  "dependencies": {
+    "@xenova/transformers": "2.17.2"
+  }
+}

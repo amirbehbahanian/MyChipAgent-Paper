@@ -1,0 +1,23 @@
+{
+  "slug": "thumbnail-rp2040-board",
+  "case": "thumbnail-rp2040-board",
+  "prompt_number": 133,
+  "category": "01-development-boards-and-shields",
+  "difficulty": "medium",
+  "condition": "train",
+  "checks": [
+    {
+      "type": "outline_max_mm",
+      "w": 22,
+      "h": 18,
+      "mandatory": true,
+      "why": "the same tiny board"
+    },
+    {
+      "type": "footprints_min",
+      "n": 6,
+      "mandatory": false,
+      "why": "RP2040, flash, crystal, USB-C, decoupling"
+    }
+  ]
+}
