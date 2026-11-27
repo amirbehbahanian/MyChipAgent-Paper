@@ -14,6 +14,9 @@
 //   experience  deletes it and restores experiments/exp1/library/kicad (the frozen library)
 // It hashes the folder before and after every run, copies it after each training run to
 // library/after-<id>, and after the last training run to library/kicad (the frozen library).
+// After every run it copies the IDE's conversation file (the full LLM trace: prompt, agent text,
+// every tool call with its input, every tool result, cost, end reason) into runs/<id>/trace.jsonl,
+// with the home path replaced by %USERPROFILE%, and records its line count and hash in the ledger.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, appendFileSync } from 'node:fs'
 import { join, dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -56,15 +59,35 @@ function readLedger() { return existsSync(ledgerJsonl) ? readFileSync(ledgerJson
 
 function writeLedgerMd(rows) {
   const lines = [`# Ledger of ${exp}`, '', 'One row per run, in the order they ran. Written by scripts/run-next.mjs from ledger.jsonl; do not edit by hand. Tokens are the vendor\'s totals for the run; USD is what the vendor reported (Anthropic reports it, OpenAI does not).', '',
-    '| # | Run | Case | Condition | Started | Outcome | End | Failed checks | Tool calls | Errors | Exp reads | Exp writes | Minutes | Tokens in | Tokens out | Cache read | Cache write | USD | Note |',
-    '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
-  rows.forEach((r, i) => lines.push(`| ${i + 1} | ${r.run} | ${r.case} | ${r.condition} | ${r.started?.slice(0, 16) ?? ''} | ${r.outcome} | ${r.end ?? ''} | ${(r.mandatory_failed ?? []).join(', ')} | ${r.tool_calls ?? ''} | ${r.tool_errors ?? ''} | ${r.experience_reads ?? ''} | ${r.experience_writes ?? ''} | ${r.run_ms != null ? (r.run_ms / 60000).toFixed(1) : ''} | ${r.tokens?.inputTokens ?? ''} | ${r.tokens?.outputTokens ?? ''} | ${r.tokens?.cacheRead ?? ''} | ${r.tokens?.cacheWrite ?? ''} | ${r.usd != null ? r.usd.toFixed(2) : ''} | ${r.note ?? ''} |`))
+    '| # | Run | Case | Condition | Started | Outcome | End | Failed checks | Tool calls | Errors | Exp reads | Exp writes | Trace lines | Minutes | Tokens in | Tokens out | Cache read | Cache write | USD | Note |',
+    '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|']
+  rows.forEach((r, i) => lines.push(`| ${i + 1} | ${r.run} | ${r.case} | ${r.condition} | ${r.started?.slice(0, 16) ?? ''} | ${r.outcome} | ${r.end ?? ''} | ${(r.mandatory_failed ?? []).join(', ')} | ${r.tool_calls ?? ''} | ${r.tool_errors ?? ''} | ${r.experience_reads ?? ''} | ${r.experience_writes ?? ''} | ${r.trace_lines ?? ''} | ${r.run_ms != null ? (r.run_ms / 60000).toFixed(1) : ''} | ${r.tokens?.inputTokens ?? ''} | ${r.tokens?.outputTokens ?? ''} | ${r.tokens?.cacheRead ?? ''} | ${r.tokens?.cacheWrite ?? ''} | ${r.usd != null ? r.usd.toFixed(2) : ''} | ${r.note ?? ''} |`))
   writeFileSync(ledgerMd, lines.join('\n') + '\n')
 }
 
 function appendLedger(row) {
   appendFileSync(ledgerJsonl, JSON.stringify(row) + '\n')
   writeLedgerMd(readLedger())
+}
+
+/** Copy the IDE's conversation file for this run into runs/<id>/trace.jsonl, with the home path scrubbed. */
+export function saveTrace(conversationId, runDir) {
+  if (!conversationId) return { trace_lines: 0, trace_sha256: null, trace_note: 'no conversation id in the report' }
+  const src = join(USER_DATA, 'conversations', `${conversationId}.jsonl`)
+  if (!existsSync(src)) return { trace_lines: 0, trace_sha256: null, trace_note: `conversation file missing: ${conversationId}` }
+  const home = process.env.USERPROFILE ?? ''
+  let text = readFileSync(src, 'utf8')
+  if (home) {
+    // The path appears plain, JSON-escaped (doubled backslashes), JSON inside JSON (quadrupled) and with
+    // forward slashes, so match the parts with any run of slashes between them.
+    const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const parts = home.split(/[\\/]+/).filter(Boolean).map(esc)
+    const re = new RegExp(parts.join('(?:\\\\+|/)'), 'gi')
+    text = text.replace(re, '%USERPROFILE%')
+  }
+  const dst = join(runDir, 'trace.jsonl')
+  writeFileSync(dst, text)
+  return { trace_lines: text.split('\n').filter(Boolean).length, trace_sha256: sha256File(dst), trace_note: null }
 }
 
 function status() {
@@ -159,6 +182,7 @@ function runOne(run, schedule) {
     check = checkWorkspace(join(runDir, spec.workspace ?? 'workspace'), caseSpec, report)
     writeFileSync(join(runDir, 'check.json'), JSON.stringify(check, null, 2) + '\n')
   }
+  const trace = saveTrace(report?.conversationId, runDir)
   const calls = report?.toolCalls ?? []
   const expReads = calls.filter((c) => c.name === 'experience_read' || c.name === 'experience_list')
   const expWrites = calls.filter((c) => c.name === 'experience_write' || c.name === 'experience_edit')
@@ -174,8 +198,8 @@ function runOne(run, schedule) {
     experience_writes: expWrites.length,
     run_ms: report?.runMs ?? Date.now() - t0, setup_ms: report?.setupMs ?? null,
     tokens: report?.cost?.total ?? null, usd: report?.cost?.totalUsd ?? null,
-    conversation_id: report?.conversationId ?? null, kicad_cli: cliVersion,
-    note: report ? null : `no report written; exit ${proc.status}${proc.error ? ', ' + proc.error.message : ''}`,
+    conversation_id: report?.conversationId ?? null, trace_lines: trace.trace_lines, trace_sha256: trace.trace_sha256, kicad_cli: cliVersion,
+    note: [report ? null : `no report written; exit ${proc.status}${proc.error ? ', ' + proc.error.message : ''}`, trace.trace_note].filter(Boolean).join('; ') || null,
   }
   appendLedger(row)
   run.status = report ? 'done' : 'crashed'; run.ended = ended; run.outcome = row.outcome; writeSchedule(schedule)

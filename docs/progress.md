@@ -12,8 +12,9 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   then `node scripts/run-next.mjs --exp exp1`. Read the result as described in step 5.
 - **Runs done:** 0 of 45 (experiment 1). Experiment 2 not scheduled.
 - **Spent so far:** $0, 0 minutes of runs.
-- **Last session:** 2026-11-07, Claude with Amir. Docs, scripts, cases, split and schedule
-  written. Nothing committed yet.
+- **Last session:** 2026-11-27, Claude with Amir. Trace copy added to the runner. Before that,
+  2026-11-07: docs, scripts, cases, split and schedule
+  written and committed at `acf768e`.
 
 ## How to pick up
 
@@ -46,8 +47,10 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
 - [x] Design figures: `results/figures/fig1` to `fig9` from `scripts/exp1/figures.py` (cluster map,
       heatmap, dendrogram, pair components, balance, features, August proxies, component
       correlation, schedule); the Python environment is `.venv/` (ignored), see `results/README.md`
+- [x] The runner copies the IDE's conversation file into `runs/<id>/trace.jsonl` (the full LLM
+      trace, home path scrubbed) and records its line count and hash in the ledger (2026-11-27)
 - [ ] Pilot: `T01` done; the agent recorded itself (experience writes in the ledger row); the
-      checker's verdict read; time and cost noted here. Any adjustment to the timeout or the
+      checker's verdict read; `trace.jsonl` present and clean; time and cost noted here. Any adjustment to the timeout or the
       preamble is made now, before `T02`, and written in the plan's "Changes after the first run"
 - [ ] Training `T02` to `T15`
 - [ ] Library frozen: `experiments/exp1/library/kicad/` and `SHA256SUMS` exist; rule count and
@@ -98,3 +101,12 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   boosts). Checks written for the 22 newly chosen cases. Schedule and 45 run folders
   regenerated; T01 is now usb-native-small-board. Plan, review, CLAUDE.md, README and the
   figures rewritten for the full pool. Still no run.
+- **2026-11-27.** Amir asked whether the first 15 runs will give token count, cost, time, status
+  and the LLM trace. The first four were already in the ledger; the trace was not, since the
+  IDE's report holds only the final reply and one line per tool call. The runner now copies the
+  IDE's conversation file for each run into `runs/<id>/trace.jsonl` (prompt, agent text, tool
+  calls with inputs, tool results, cost, end reason), replaces the home path with
+  `%USERPROFILE%` in every spelling (plain, JSON-escaped, JSON inside JSON, forward slashes), and
+  records its line count and SHA256 in the ledger row and a "Trace lines" column in `ledger.md`.
+  Tested on the smoke run's conversation: 68 lines, no user name left. Runner change only, before
+  any run, so the plan's "Changes after the first run" stays empty. Still no run.

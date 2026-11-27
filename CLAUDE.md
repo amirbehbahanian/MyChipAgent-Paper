@@ -41,7 +41,7 @@ up on Amir's machine); this repo never holds it.
 | `docs/doe-review.md` | The review of Amir's proposed design and the decisions it led to |
 | `experiments/exp1/cases.json`, `split.json`, `split.md` | The case pool with features and checks; the clustered split |
 | `experiments/exp1/prompts.md`, `schedule.json` | The prompt pieces; the 45 runs in order with their state |
-| `experiments/exp1/runs/<id>/` | `run.json`, `<id>.report.json`, `check.json`, `run.log`, `spec.json`, `workspace/` |
+| `experiments/exp1/runs/<id>/` | `run.json`, `<id>.report.json`, `check.json`, `run.log`, `spec.json`, `trace.jsonl` (the full LLM trace, home path scrubbed), `workspace/` |
 | `experiments/exp1/ledger.jsonl`, `ledger.md` | One row per run: outcome, checks, tokens, dollars, hashes. Written by the runner |
 | `experiments/exp1/library/` | The experience library after each training run and frozen after the last, with `SHA256SUMS` |
 | `experiments/00-smoke*/` | The two proof runs from the build day |

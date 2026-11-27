@@ -140,16 +140,24 @@ written before any run and are frozen with the split.
 
 Every run has a folder `experiments/exp1/runs/<id>/` with `run.json` (the prompt and settings),
 `<id>.report.json` (what the IDE wrote back), `check.json` (the acceptance test), `run.log`
-(the app's progress lines), `spec.json` (the case's checks) and `workspace/` (the KiCAD files
-the agent made). The ledger, `experiments/exp1/ledger.jsonl` and its table `ledger.md`, has one
-row per run with:
+(the app's progress lines), `spec.json` (the case's checks), `trace.jsonl` (the full LLM trace)
+and `workspace/` (the KiCAD files the agent made).
+
+The trace is the IDE's own conversation file for the run, copied out by the runner: the prompt,
+every piece of agent text, every tool call with its full input, every tool result, the cost and
+the end reason, one JSON line each. The only edit is that the machine's home path is replaced by
+`%USERPROFILE%`, as in the report. Its line count and SHA256 are in the ledger row, and the
+scrub check runs over it before every commit.
+
+The ledger, `experiments/exp1/ledger.jsonl` and its table `ledger.md`, has one row per run with:
 
 run id, case, condition, order, start and end time, exit code, exe SHA256, build and version,
 model, provider, prompt SHA256, the experience folder's hash and file count before and after,
 timed out, end reason, outcome, the mandatory checks that failed, checks passed and total, tool
 calls, tool errors, experience reads and the files read, experience writes, run time, setup
 time, **tokens in, out, cache read, cache write and reasoning, and the dollars the vendor
-reported**, the conversation id, the kicad-cli version, and a note.
+reported**, the conversation id, the trace's line count and SHA256, the kicad-cli version, and a
+note.
 
 ## Analysis
 
