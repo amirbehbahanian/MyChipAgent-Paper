@@ -7,14 +7,15 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
 
 ## Where we are
 
-- **Phase:** experiment 1 is pre-registered and scheduled. No run has happened.
-- **Next action:** the pilot run `T01` (train, usb-native-small-board). Close the IDE window,
-  then `node scripts/run-next.mjs --exp exp1`. Read the result as described in step 5.
-- **Runs done:** 0 of 45 (experiment 1). Experiment 2 not scheduled.
-- **Spent so far:** $0, 0 minutes of runs.
-- **Last session:** 2026-11-27, Claude with Amir. Trace copy added to the runner. Before that,
-  2026-11-07: docs, scripts, cases, split and schedule
-  written and committed at `acf768e`.
+- **Phase:** experiment 1 training. The pilot `T01` ran on 2026-11-27 and came out `full`
+  after two harness fixes (see the changelog and the plan's "Changes after the first run").
+- **Next action:** training `T02` to `T15`. Close the IDE window, then
+  `node scripts/run-next.mjs --exp exp1 --all` (about 35 minutes and $12 per run at T01's pace).
+- **Runs done:** 1 of 45 (experiment 1). Experiment 2 not scheduled.
+- **Spent so far:** $11.63, 36 minutes of runs.
+- **Last session:** 2026-11-27, Claude with Amir. Trace copy added to the runner; T01 run;
+  checker net count and the path scrub fixed. Before that, 2026-11-07: docs, scripts, cases,
+  split and schedule written and committed at `acf768e`.
 
 ## How to pick up
 
@@ -49,9 +50,14 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
       correlation, schedule); the Python environment is `.venv/` (ignored), see `results/README.md`
 - [x] The runner copies the IDE's conversation file into `runs/<id>/trace.jsonl` (the full LLM
       trace, home path scrubbed) and records its line count and hash in the ledger (2026-11-27)
-- [ ] Pilot: `T01` done; the agent recorded itself (experience writes in the ledger row); the
-      checker's verdict read; `trace.jsonl` present and clean; time and cost noted here. Any adjustment to the timeout or the
-      preamble is made now, before `T02`, and written in the plan's "Changes after the first run"
+- [x] Pilot: `T01` done 2026-11-27, outcome `full` (15 of 15 after the net-count fix), 36.2 min,
+      $11.63, 420 tool calls, 0 tool errors. The agent recorded itself: 3 experience writes, the
+      folder went from 3 to 4 files, 10 rules in `PITFALLS.md` (3,665 characters), one ledger
+      row, one write-up. `trace.jsonl` 1,636 lines. Two harness fixes written in the plan's
+      "Changes after the first run" (checker net count for KiCAD 10 files; path scrub of the
+      whole run folder). No change to the timeout or the prompts
+- [x] `--rescrub T01` run and `node scripts/scrub.mjs` clean (2026-11-27, 6 files changed; the first
+      attempt was blocked by a permission prompt, Amir asked for a retry)
 - [ ] Training `T02` to `T15`
 - [ ] Library frozen: `experiments/exp1/library/kicad/` and `SHA256SUMS` exist; rule count and
       ledger rows noted here; size against the 24,000-character cut noted
@@ -77,6 +83,9 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
 | Smoke run through the installed app, Claude | 38 s, $0.14, 5 tool calls | `experiments/00-smoke/` |
 | Smoke run through the installed app, Codex | 39 s | `experiments/00-smoke-codex/` |
 | Empty experience skeleton | 3 files, hash `0007f5cff15c...` | `node scripts/run-next.mjs --exp exp1 --status` |
+| T01, train, usb-native-small-board | `full` 15/15, 36.2 min, $11.63, 420 tool calls, 202 k tokens out, 22.4 M cache read, 387 k cache write | `experiments/exp1/ledger.md` row 1 |
+| Experience after T01 | 4 files, hash `5035a89aa824...`, 10 rules | `experiments/exp1/library/after-T01/` |
+| Freerouting on this machine | Not available (Java 1.8, needs 21; no Docker). The agent hand-routes | T01 trace and write-up |
 
 ## Changelog
 
@@ -109,4 +118,16 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   `%USERPROFILE%` in every spelling (plain, JSON-escaped, JSON inside JSON, forward slashes), and
   records its line count and SHA256 in the ledger row and a "Trace lines" column in `ledger.md`.
   Tested on the smoke run's conversation: 68 lines, no user name left. Runner change only, before
-  any run, so the plan's "Changes after the first run" stays empty. Still no run.
+  any run. Committed at `33bfb0d`.
+- **2026-11-27, later. T01 ran.** Train, usb-native-small-board, started 18:44 UTC, 36.2 min,
+  $11.63, 420 tool calls, 0 tool errors, end reason `done`. The agent built a two-layer
+  ATmega32U4 board, ERC and DRC clean, every export present, and recorded the run as "success
+  (re-scoped)": it hand-routed because Freerouting needs Java 21 and the machine has 1.8, and
+  gave 16 I/O on 2x12 headers instead of a Micro's 20. Ten rules written. Two harness bugs
+  found and fixed before T02, both in the plan's "Changes after the first run": the checker
+  counted nets in the KiCAD 9 format only and graded the board `partial` on `board_has_nets`
+  (0 nets read, 38 present); fixed and rechecked with `--check T01`, now `full`. The home path
+  survived in the report, log, check file, DRC output and KiCAD library tables, and in a dashed
+  spelling in the trace; the runner now scrubs every text file of the run folder after each run
+  (`scrubbed_files` in the row) and has a `--rescrub <id>` command; the pre-commit scrub reads
+  every text file. `--rescrub T01` ran on Amir's retry: 6 files changed, scrub clean.

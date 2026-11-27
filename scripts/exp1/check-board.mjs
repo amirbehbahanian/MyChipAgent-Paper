@@ -57,7 +57,10 @@ export function boardFacts(pcbText) {
   const copper = (pcbText.match(/^\s*\(\d+\s+"[^"]+\.Cu"\s+(signal|power|mixed|jumper)/gm) ?? []).length
   const footprints = [...pcbText.matchAll(/\(footprint\s+"([^"]*)"[\s\S]*?\(layer\s+"([FB])\.Cu"\)[\s\S]*?\(property\s+"Reference"\s+"([^"]*)"/g)].map((m) => ({ lib: m[1], side: m[2], ref: m[3] }))
   const tracks = (pcbText.match(/\(segment\s/g) ?? []).length + (pcbText.match(/\(arc\s+\(start/g) ?? []).length
-  const nets = Math.max(0, (pcbText.match(/\(net\s+\d+\s+"/g) ?? []).length - 1)
+  // KiCAD 9 lists nets as (net 1 "GND"); KiCAD 10 (file version 20260206) has no net table and names
+  // the net on each pad and segment as (net "GND"). Count distinct non-empty names in either form.
+  const netNames = new Set([...pcbText.matchAll(/\(net\s+(?:\d+\s+)?"([^"]*)"\)/g)].map((m) => m[1]).filter(Boolean))
+  const nets = netNames.size
   const xs = [], ys = []
   for (const m of pcbText.matchAll(/\(gr_(?:line|rect|arc|circle|poly)\b([\s\S]*?)\(layer\s+"Edge\.Cuts"\)/g)) {
     for (const c of m[1].matchAll(/\((?:start|end|mid|center|xy)\s+(-?[\d.]+)\s+(-?[\d.]+)\)/g)) { xs.push(Number(c[1])); ys.push(Number(c[2])) }

@@ -1,0 +1,152 @@
+{
+  "checked": "2026-11-27T19:22:58.987Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T01\\workspace",
+  "projects": [
+    "usb-native-small-board"
+  ],
+  "main_project": "usb-native-small-board",
+  "outcome": "full",
+  "mandatory_failed": [],
+  "passed": 15,
+  "total": 15,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "usb-native-small-board",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 20,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 38,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 116,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 9,
+        "types": []
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": true,
+      "mandatory": true,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 7,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_refs_min_J",
+      "pass": true,
+      "mandatory": false,
+      "measured": 3,
+      "note": "two header rows plus USB"
+    },
+    {
+      "id": "spec_footprints_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 20,
+      "note": "ATmega32U4, USB, crystal, button, headers"
+    }
+  ],
+  "board": {
+    "copper_layers": 2,
+    "footprints": 20,
+    "footprints_bottom": 8,
+    "tracks": 116,
+    "nets": 38,
+    "outline": {
+      "w": 20.32,
+      "h": 41.91
+    },
+    "refs": {
+      "C": 8,
+      "U": 1,
+      "Y": 1,
+      "D": 1,
+      "J": 3,
+      "SW": 1,
+      "R": 5
+    },
+    "mounting_holes": 0
+  }
+}

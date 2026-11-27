@@ -6,8 +6,10 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'experiments')
 const PATTERNS = [/amirb/i, /behbahanian/i, /amir\.behbahanian@gmail\.com/i, /sk-ant-/, /sk-proj-/, /OPENAI_API_KEY=/, /ANTHROPIC_API_KEY=/]
-const TEXT = new Set(['.json', '.md', '.txt', '.log', '.cir', '.sif', '.geo', '.csv', '.kicad_pcb', '.kicad_sch', '.kicad_pro', '.py', '.mjs', '.js', '.ts', '.yml', '.yaml', '.gbr', '.drl', '.net', '.xml', '.html', '.svg'])
-const SKIP = new Set(['node_modules', '.git', '.pallas', '.mcp-backups'])
+// Every file is read as text unless its extension says binary. T01 showed the name in files the
+// old extension list missed: KiCAD library tables (no extension), DRC reports (.rpt), gerbers.
+const BINARY = new Set(['.pdf', '.png', '.jpg', '.jpeg', '.gif', '.zip', '.h5', '.vtu', '.msh', '.glb', '.raw', '.step', '.stp', '.fcstd', '.exe', '.dll', '.wrl', '.stl'])
+const SKIP = new Set(['node_modules', '.git', '.pallas', '.mcp-backups', '__pycache__'])
 
 const hits = []
 function walk(dir) {
@@ -16,7 +18,7 @@ function walk(dir) {
     const p = join(dir, name)
     const st = statSync(p)
     if (st.isDirectory()) walk(p)
-    else if (TEXT.has(extname(name).toLowerCase()) && st.size < 50 * 1024 * 1024) {
+    else if (!BINARY.has(extname(name).toLowerCase()) && st.size < 50 * 1024 * 1024) {
       const text = readFileSync(p, 'utf8')
       for (const re of PATTERNS) {
         const m = text.match(re)

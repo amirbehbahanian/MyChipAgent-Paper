@@ -145,9 +145,11 @@ and `workspace/` (the KiCAD files the agent made).
 
 The trace is the IDE's own conversation file for the run, copied out by the runner: the prompt,
 every piece of agent text, every tool call with its full input, every tool result, the cost and
-the end reason, one JSON line each. The only edit is that the machine's home path is replaced by
-`%USERPROFILE%`, as in the report. Its line count and SHA256 are in the ledger row, and the
-scrub check runs over it before every commit.
+the end reason, one JSON line each. The only edit, to the trace and to every other text file in
+the run folder (the report, the log, the check file, the tools' outputs), is that the machine's
+home path is replaced by `%USERPROFILE%` in every spelling it takes. The trace's line count and
+SHA256 and the number of files the scrub changed are in the ledger row, and the scrub check runs
+over the whole experiment folder before every commit.
 
 The ledger, `experiments/exp1/ledger.jsonl` and its table `ledger.md`, has one row per run with:
 
@@ -208,4 +210,19 @@ and `docs/progress.md`. The installer's hash and source commit are in the README
 
 ## Changes after the first run
 
-None yet. Any change is recorded here with the date, what changed, and why.
+Any change is recorded here with the date, what changed, and why. None touches the cases, the
+split, the prompts or the run files.
+
+- **2026-11-27, after T01. The checker's net count.** `check-board.mjs` counted nets as KiCAD 9
+  writes them, a numbered net table. KiCAD 10 (file version 20260206) has no table and names the
+  net on each pad and segment. The checker read 0 nets on a routed 38-net board and graded T01
+  `partial` on the one check `board_has_nets`. The count now takes distinct net names in either
+  form. T01 was rechecked with `--check T01`; the ledger row carries the recheck time and reads
+  `full`, 15 of 15. This is a correction of the harness, decided before T02 as the pilot step
+  allows; the prompts and the agent's files are untouched.
+- **2026-11-27, after T01. The scrub of personal paths.** The machine's home path appeared in
+  the report, the log, the check file, a DRC output and the KiCAD library tables, and in a dashed
+  spelling inside the trace. The runner now replaces the home path, in every spelling, in every
+  text file of the run folder after each run, and records how many files it changed; the
+  pre-commit scrub check reads every text file instead of an extension list. T01 was treated
+  with `--rescrub T01`; its ledger row carries the time. Only the path string changes.

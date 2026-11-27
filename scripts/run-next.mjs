@@ -7,6 +7,7 @@
 //   node scripts/run-next.mjs --exp exp1 --status     where things stand
 //   node scripts/run-next.mjs --exp exp1 --retry T03  add T03r1 to the schedule after a machine failure (sign-in lapse, crash)
 //   node scripts/run-next.mjs --exp exp1 --check T03  re-run the acceptance checker on a finished run (keeps the report)
+//   node scripts/run-next.mjs --exp exp1 --rescrub T03  copy the trace again and scrub the run folder again (after a scrub fix)
 //
 // What it does for experiment 1, per condition, before launching the app:
 //   train       leaves %APPDATA%\pallas14-ide\experience\kicad as it is (the library grows run by run)
@@ -17,6 +18,8 @@
 // After every run it copies the IDE's conversation file (the full LLM trace: prompt, agent text,
 // every tool call with its input, every tool result, cost, end reason) into runs/<id>/trace.jsonl,
 // with the home path replaced by %USERPROFILE%, and records its line count and hash in the ledger.
+// It then replaces the home path, in every spelling, in every text file of the run folder (report,
+// log, check, the tools' outputs), so no personal path reaches the public repo. Nothing else changes.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync, appendFileSync } from 'node:fs'
 import { join, dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -70,21 +73,50 @@ function appendLedger(row) {
   writeLedgerMd(readLedger())
 }
 
+/** Replace the machine's home path with %USERPROFILE% in every spelling it takes in the files the IDE and its tools write. */
+export function scrubText(text) {
+  const home = process.env.USERPROFILE ?? ''
+  if (!home) return text
+  // Plain, JSON-escaped (doubled backslashes), JSON inside JSON (quadrupled) and forward slashes:
+  // match the parts with any run of slashes between them.
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const parts = home.split(/[\\/]+/).filter(Boolean).map(esc)
+  const re = new RegExp(parts.join('(?:\\\\+|/)'), 'gi')
+  text = text.replace(re, '%USERPROFILE%')
+  // The Claude vendor folder names its project folders after the path with every separator as a
+  // dash: C--Users-name-Documents-... Replace that form too.
+  const dashed = home.replace(/:/g, '-').split(/[\\/]+/).filter(Boolean).join('-')
+  return text.split(dashed).join('USERPROFILE')
+}
+
+const BINARY = new Set(['.pdf', '.png', '.jpg', '.jpeg', '.gif', '.zip', '.h5', '.vtu', '.msh', '.glb', '.raw', '.step', '.stp', '.fcstd', '.exe', '.dll', '.wrl', '.stl'])
+const SKIP_DIRS = new Set(['.mcp-backups', '.pallas', '__pycache__', 'node_modules'])
+
+/** Scrub every text file in a run folder in place. Returns the number of files changed. */
+export function scrubRunFolder(dir) {
+  let changed = 0
+  const walk = (d) => {
+    for (const n of readdirSync(d)) {
+      if (SKIP_DIRS.has(n)) continue
+      const p = join(d, n)
+      const st = statSync(p)
+      if (st.isDirectory()) { walk(p); continue }
+      if (BINARY.has((n.match(/\.[^.]+$/)?.[0] ?? '').toLowerCase()) || st.size > 50 * 1024 * 1024) continue
+      const text = readFileSync(p, 'utf8')
+      const out = scrubText(text)
+      if (out !== text) { writeFileSync(p, out); changed++ }
+    }
+  }
+  if (existsSync(dir)) walk(dir)
+  return changed
+}
+
 /** Copy the IDE's conversation file for this run into runs/<id>/trace.jsonl, with the home path scrubbed. */
 export function saveTrace(conversationId, runDir) {
   if (!conversationId) return { trace_lines: 0, trace_sha256: null, trace_note: 'no conversation id in the report' }
   const src = join(USER_DATA, 'conversations', `${conversationId}.jsonl`)
   if (!existsSync(src)) return { trace_lines: 0, trace_sha256: null, trace_note: `conversation file missing: ${conversationId}` }
-  const home = process.env.USERPROFILE ?? ''
-  let text = readFileSync(src, 'utf8')
-  if (home) {
-    // The path appears plain, JSON-escaped (doubled backslashes), JSON inside JSON (quadrupled) and with
-    // forward slashes, so match the parts with any run of slashes between them.
-    const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    const parts = home.split(/[\\/]+/).filter(Boolean).map(esc)
-    const re = new RegExp(parts.join('(?:\\\\+|/)'), 'gi')
-    text = text.replace(re, '%USERPROFILE%')
-  }
+  const text = scrubText(readFileSync(src, 'utf8'))
   const dst = join(runDir, 'trace.jsonl')
   writeFileSync(dst, text)
   return { trace_lines: text.split('\n').filter(Boolean).length, trace_sha256: sha256File(dst), trace_note: null }
@@ -183,6 +215,7 @@ function runOne(run, schedule) {
     writeFileSync(join(runDir, 'check.json'), JSON.stringify(check, null, 2) + '\n')
   }
   const trace = saveTrace(report?.conversationId, runDir)
+  const scrubbed = scrubRunFolder(runDir)
   const calls = report?.toolCalls ?? []
   const expReads = calls.filter((c) => c.name === 'experience_read' || c.name === 'experience_list')
   const expWrites = calls.filter((c) => c.name === 'experience_write' || c.name === 'experience_edit')
@@ -198,7 +231,7 @@ function runOne(run, schedule) {
     experience_writes: expWrites.length,
     run_ms: report?.runMs ?? Date.now() - t0, setup_ms: report?.setupMs ?? null,
     tokens: report?.cost?.total ?? null, usd: report?.cost?.totalUsd ?? null,
-    conversation_id: report?.conversationId ?? null, trace_lines: trace.trace_lines, trace_sha256: trace.trace_sha256, kicad_cli: cliVersion,
+    conversation_id: report?.conversationId ?? null, trace_lines: trace.trace_lines, trace_sha256: trace.trace_sha256, scrubbed_files: scrubbed, kicad_cli: cliVersion,
     note: [report ? null : `no report written; exit ${proc.status}${proc.error ? ', ' + proc.error.message : ''}`, trace.trace_note].filter(Boolean).join('; ') || null,
   }
   appendLedger(row)
@@ -243,6 +276,21 @@ function main() {
     const row = rows.find((r) => r.run === recheck)
     if (row) { row.outcome = check.outcome; row.mandatory_failed = check.mandatory_failed; row.checks_passed = check.passed; row.checks_total = check.total; row.rechecked = new Date().toISOString(); writeFileSync(ledgerJsonl, rows.map((r) => JSON.stringify(r)).join('\n') + '\n'); writeLedgerMd(rows) }
     console.log(`run-next: ${recheck} rechecked: ${check.outcome}`)
+    return
+  }
+  const rescrub = arg('--rescrub')
+  if (rescrub) {
+    // Copy the trace again from the IDE's conversation file and scrub the run folder again (after a
+    // scrub fix); the ledger row gets the new trace hash and a rescrubbed time.
+    const runDir = join(expDir, 'runs', rescrub)
+    const rj = JSON.parse(readFileSync(join(runDir, 'run.json'), 'utf8'))
+    const report = JSON.parse(readFileSync(join(runDir, `${rj.name}.report.json`), 'utf8'))
+    const trace = saveTrace(report.conversationId, runDir)
+    const scrubbed = scrubRunFolder(runDir)
+    const rows = readLedger()
+    const row = rows.find((r) => r.run === rescrub)
+    if (row) { row.trace_lines = trace.trace_lines; row.trace_sha256 = trace.trace_sha256; row.scrubbed_files = (row.scrubbed_files ?? 0) + scrubbed; row.rescrubbed = new Date().toISOString(); writeFileSync(ledgerJsonl, rows.map((r) => JSON.stringify(r)).join('\n') + '\n'); writeLedgerMd(rows) }
+    console.log(`run-next: ${rescrub} rescrubbed: trace ${trace.trace_lines} lines ${trace.trace_sha256?.slice(0, 12) ?? ''}, ${scrubbed} files changed ${trace.trace_note ?? ''}`)
     return
   }
   const id = arg('--id')
