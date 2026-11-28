@@ -1,0 +1,11 @@
+# Runs with kicad
+
+One row per recorded run, newest last. The outcome word is what a later run reads first:
+`success`, `success (re-scoped)` (built, but one asked-for thing was dropped and the note
+says which), `failure` (did not get there; the write-up says why), or `partial`.
+
+| # | Date | What was asked | Outcome | Write-up | Note |
+|---|---|---|---|---|---|
+| 001 | 2026-11-27 | ATmega32U4 Arduino-Micro-style board, micro-USB, crystal, reset, 0.6" headers, full KiCAD flow + exports | success (re-scoped) | [001](runs/001-atmega32u4-usb-board-success-re-scoped.md) | Hand-routed (no Java 21 for Freerouting); 16 I/O on 2x12 instead of Micro's ~20 on 2x17, L LED dropped; DRC 0 errors, 9 silk warnings |
+| 002 | 2026-11-27 | Pico 2 macro pad: 12 MX keys + diodes, EC11 encoder, per-key SK6812MINI, USB-C, corner M3 holes, full KiCAD flow + exports | partial | [002](runs/002-pico2-macropad-partial.md) | All nets routed by hand, all exports written; DRC left 8 errors (4 USB4105 footprint hole clearances, 4 unlocatable starved thermals) |
+| 003 | 2026-11-27 | MGM240 Matter board for Arduino tools: USB-serial (CH340C), regulator, BOOT button, Uno headers, full KiCAD flow + exports | partial | [003](runs/003-mgm240-arduino-uno-board-partial.md) | Uno outline, all nets hand-routed, all exports written; MGM240P footprint/pinout is a placeholder (no library part, no datasheet); DRC left 1 unlocatable starved thermal |

@@ -1,0 +1,165 @@
+{
+  "checked": "2026-11-27T20:40:05.146Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T02\\workspace",
+  "projects": [
+    "macro-pad"
+  ],
+  "main_project": "macro-pad",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "drc_no_violations"
+  ],
+  "passed": 15,
+  "total": 16,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "macro-pad",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 60,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 41,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 186,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": false,
+      "mandatory": true,
+      "measured": {
+        "errors": 8,
+        "warnings": 9,
+        "types": [
+          "hole_clearance",
+          "starved_thermal"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": true,
+      "mandatory": true,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 7,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_refs_min_SW",
+      "pass": true,
+      "mandatory": true,
+      "measured": 13,
+      "note": "twelve keys"
+    },
+    {
+      "id": "spec_refs_min_D",
+      "pass": true,
+      "mandatory": true,
+      "measured": 12,
+      "note": "a diode per key"
+    },
+    {
+      "id": "spec_mounting_holes_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 4,
+      "note": "mounting holes at the corners"
+    }
+  ],
+  "board": {
+    "copper_layers": 2,
+    "footprints": 60,
+    "footprints_bottom": 16,
+    "tracks": 186,
+    "nets": 41,
+    "outline": {
+      "w": 98.27,
+      "h": 99.91
+    },
+    "refs": {
+      "LED": 12,
+      "C": 14,
+      "SW": 13,
+      "H": 4,
+      "U": 2,
+      "J": 1,
+      "D": 12,
+      "R": 2
+    },
+    "mounting_holes": 4
+  }
+}

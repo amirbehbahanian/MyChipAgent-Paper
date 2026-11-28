@@ -1,0 +1,148 @@
+{
+  "checked": "2026-11-27T23:51:33.153Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T09\\workspace",
+  "projects": [
+    "thermal-camera"
+  ],
+  "main_project": "thermal-camera",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "drc_no_unconnected"
+  ],
+  "passed": 13,
+  "total": 14,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "thermal-camera",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 38,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 25,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 138,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 40,
+        "types": []
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": false,
+      "mandatory": true,
+      "measured": 3,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 7,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_footprints_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 38,
+      "note": "a camera with sensor, screen, battery"
+    }
+  ],
+  "board": {
+    "copper_layers": 2,
+    "footprints": 38,
+    "footprints_bottom": 1,
+    "tracks": 138,
+    "nets": 25,
+    "outline": {
+      "w": 50,
+      "h": 70.5
+    },
+    "refs": {
+      "C": 10,
+      "D": 2,
+      "SW": 4,
+      "U": 4,
+      "R": 10,
+      "MH": 4,
+      "Q": 1,
+      "J": 3
+    },
+    "mounting_holes": 4
+  }
+}

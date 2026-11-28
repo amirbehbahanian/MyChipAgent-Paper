@@ -1,0 +1,13 @@
+* One low-side channel: AO3400A-class NMOS, SS14-class flyback, pump as R+L
+VM vm 0 DC 6
+VG ctrl 0 PULSE(0 3.3 100u 1u 1u 2m 10m)
+Rg ctrl g 100
+Rpd g 0 100k
+Rload vm a 12
+Lload a out 1m
+D1 out vm DSS14
+M1 out g 0 0 NAO3400
+.model DSS14 D(is=1e-5 n=1.05 rs=0.05 cjo=110p bv=40 ibv=1m)
+.model NAO3400 NMOS(level=1 vto=1.1 kp=40 lambda=0.01 cgso=300p cgdo=80p)
+.tran 0.2u 3m
+.end

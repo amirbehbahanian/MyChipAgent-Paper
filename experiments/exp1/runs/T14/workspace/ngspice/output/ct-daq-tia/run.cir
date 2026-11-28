@@ -1,0 +1,29 @@
+CT DAQ one TIA channel and analog supply prefilter
+* detector current into the TIA summing node, detector biased at VBIAS
+VB vb 0 DC 1.25
+Iin vb inn DC 0 AC 1 PULSE(0 1u 1m 1u 1u 5m 10m)
+Cd inn vb 20p
+Rf inn out 1meg
+Cf inn out 10p
+* OPA376 as single-pole op-amp: A0 = 120 dB, GBW = 5.5 MHz
+G1 0 x vb inn 1
+Rx x 0 1meg
+Cx x 0 28.9n
+E1 out 0 x 0 1
+* analog supply prefilter: VBUS -> ferrite (0.3 ohm + 1 uH) -> 4.7 uF -> LDO input (10 mA)
+Vbus vbus 0 DC 5 AC 1
+Rfb vbus n1 0.3
+Lfb n1 va 1u
+C5 va n2 4.7u
+Resr n2 0 5m
+Rload va 0 330
+.control
+set filetype=ascii
+set noaskquit
+ac dec 50 10 100meg
+write ac.raw
+tran 1u 8m
+write tran.raw
+quit
+.endc
+.end

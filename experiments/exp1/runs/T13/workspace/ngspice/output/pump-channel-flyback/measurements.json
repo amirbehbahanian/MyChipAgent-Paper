@@ -1,0 +1,29 @@
+{
+  "ngspice": [],
+  "computed": [
+    {
+      "name": "drain_peak",
+      "kind": "peak",
+      "value": 6.320243621223301,
+      "unit": "V",
+      "how": "maximum of v(out) over 0.0021 to 0.003 s, at 0.002102 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "drain_on",
+      "kind": "min",
+      "value": 0.005692105512688883,
+      "unit": "V",
+      "how": "minimum of v(out), at 0.0015 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "load_current_on",
+      "kind": "value_at",
+      "value": -0.49953565728399507,
+      "unit": "A",
+      "how": "i(vm) at 0.002 s, linear interpolation",
+      "analysis": "tran"
+    }
+  ]
+}

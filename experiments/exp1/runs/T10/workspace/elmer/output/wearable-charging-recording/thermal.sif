@@ -1,0 +1,135 @@
+
+! Pallas14 thermal run "wearable-charging-recording"
+! Written by Pallas14 from thermal.sif.jinja on 2026-11-28T00:15:04.687Z.
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "mesh"
+  Include Path ""
+  Results Directory ""
+End
+
+Simulation
+  Coordinate System = Cartesian
+  Coordinate Mapping(3) = 1 2 3
+  Coordinate Scaling = Real 1.0e-3
+  Simulation Type = Steady State
+  Steady State Max Iterations = 1
+  Output Intervals = 1
+  Max Output Level = 3
+End
+
+Constants
+  Stefan Boltzmann = 5.670374419e-8
+End
+
+Body 1
+  Name = "board"
+  Target Bodies(1) = 1
+  Equation = 1
+  Material = 1
+End
+
+Equation 1
+  Name = "heat"
+  Active Solvers(3) = 1 2 3
+End
+
+Solver 1
+  Equation = Heat Equation
+  Procedure = "HeatSolve" "HeatSolver"
+  Variable = Temperature
+  Steady State Convergence Tolerance = 1.0e-6
+  Nonlinear System Max Iterations = 1
+  Nonlinear System Convergence Tolerance = 1.0e-8
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  BiCGstabl polynomial degree = 2
+  Linear System Max Iterations = 3000
+  Linear System Convergence Tolerance = 1.0e-10
+  Linear System Preconditioning = ILU1
+  Linear System Abort Not Converged = True
+  Linear System Residual Output = 0
+End
+
+Solver 2
+  Exec Solver = After Simulation
+  Equation = ResultOutput
+  Procedure = "ResultOutputSolve" "ResultOutputSolver"
+  Output File Name = "case"
+  Output Directory = "."
+  Output Format = vtu
+  Ascii Output = True
+  Save Geometry Ids = True
+End
+
+Solver 3
+  Exec Solver = After Simulation
+  Equation = SaveScalars
+  Procedure = "SaveData" "SaveScalars"
+  Filename = "scalars.dat"
+  Variable 1 = Temperature
+  Operator 1 = max
+  Variable 2 = Temperature
+  Operator 2 = min
+  Variable 3 = Temperature
+  Operator 3 = mean
+
+  Variable 4 = Temperature
+  Operator 4 = boundary int
+  Variable 5 = Temperature
+  Operator 5 = area
+End
+
+Material 1
+  Name = "board, homogenised FR4 and copper"
+  ! In-plane conductivity carries the copper pour; through-plane is the laminate's.
+  Heat Conductivity(3,3) = Real 1.2985503312e+1 0.0 0.0 \
+                                0.0 1.2985503312e+1 0.0 \
+                                0.0 0.0 3.1370995617e-1
+  Density = 2.0755047594e+3
+  Heat Capacity = 1.1e+3
+End
+
+! The free parts of the top and bottom faces: convection and linearised radiation to the surrounding air.
+Boundary Condition 1
+  Name = "top and bottom faces"
+  Target Boundaries(1) = 1
+  Save Scalars = True
+  Heat Transfer Coefficient = 1.0e+1
+  External Temperature = 2.5e+1
+End
+
+! The board's edges (and hole walls): the same, or insulated when h_sides is 0.
+Boundary Condition 2
+  Name = "edges"
+  Target Boundaries(1) = 2
+  Save Scalars = True
+
+  Heat Transfer Coefficient = 1.0e+1
+  External Temperature = 2.5e+1
+
+End
+
+
+Boundary Condition 3
+  Name = "U1"
+  Target Boundaries(1) = 10
+  Heat Flux = 1.6435354273e+3
+End
+
+
+Boundary Condition 4
+  Name = "U3"
+  Target Boundaries(1) = 11
+  Heat Flux = 3.1111111111e+4
+End
+
+
+Boundary Condition 5
+  Name = "U4"
+  Target Boundaries(1) = 12
+  Heat Flux = 1.1111111111e+4
+End
+
+

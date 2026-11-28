@@ -1,0 +1,155 @@
+{
+  "checked": "2026-11-27T23:02:22.206Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T07\\workspace",
+  "projects": [
+    "high-current-synchronous-boost"
+  ],
+  "main_project": "high-current-synchronous-boost",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "drc_no_violations"
+  ],
+  "passed": 14,
+  "total": 15,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "high-current-synchronous-boost",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 25,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 12,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 57,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": false,
+      "mandatory": true,
+      "measured": {
+        "errors": 1,
+        "warnings": 26,
+        "types": [
+          "drill_out_of_range"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": true,
+      "mandatory": true,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 20,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_refs_min_L",
+      "pass": true,
+      "mandatory": false,
+      "measured": 1,
+      "note": "the inductor"
+    },
+    {
+      "id": "spec_footprints_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 25,
+      "note": "controller, switches, inductor, capacitors"
+    }
+  ],
+  "board": {
+    "copper_layers": 2,
+    "footprints": 25,
+    "footprints_bottom": 0,
+    "tracks": 57,
+    "nets": 12,
+    "outline": {
+      "w": 45,
+      "h": 38
+    },
+    "refs": {
+      "MH": 2,
+      "C": 13,
+      "R": 6,
+      "J": 2,
+      "U": 1,
+      "L": 1
+    },
+    "mounting_holes": 2
+  }
+}

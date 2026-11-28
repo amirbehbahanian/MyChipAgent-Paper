@@ -1,0 +1,158 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T14\\workspace\\ngspice\\output\\ct-daq-tia",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T14\\workspace\\ngspice\\output\\ct-daq-tia\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T14\\workspace\\ngspice\\output\\ct-daq-tia\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 577,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "ac",
+      "command": "ac dec 50 10 100meg",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T14\\workspace\\ngspice\\output\\ct-daq-tia\\ac.raw",
+      "raw_rel": "ngspice/output/ct-daq-tia/ac.raw",
+      "points": 351,
+      "scale": {
+        "name": "frequency",
+        "type": "frequency",
+        "from": 10,
+        "to": 100000000.0000025
+      },
+      "vectors": [
+        "i(e1)",
+        "v(inn)",
+        "i(lfb)",
+        "v(n1)",
+        "v(n2)",
+        "v(out)",
+        "v(va)",
+        "v(vb)",
+        "i(vb)",
+        "v(vbus)",
+        "i(vbus)",
+        "v(x)"
+      ],
+      "plotname": "AC Analysis"
+    },
+    {
+      "type": "tran",
+      "command": "tran 1u 8m",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T14\\workspace\\ngspice\\output\\ct-daq-tia\\tran.raw",
+      "raw_rel": "ngspice/output/ct-daq-tia/tran.raw",
+      "points": 8029,
+      "scale": {
+        "name": "time",
+        "type": "time",
+        "from": 0,
+        "to": 0.008
+      },
+      "vectors": [
+        "i(e1)",
+        "v(inn)",
+        "i(lfb)",
+        "v(n1)",
+        "v(n2)",
+        "v(out)",
+        "v(va)",
+        "v(vb)",
+        "i(vb)",
+        "v(vbus)",
+        "i(vbus)",
+        "v(x)"
+      ],
+      "plotname": "Transient Analysis"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "transimpedance_dc_dB",
+      "kind": "dc_gain_db",
+      "value": 119.99998961938785,
+      "unit": "dB",
+      "how": "|v(out)| in dB at the lowest frequency, 10 Hz",
+      "analysis": "ac"
+    },
+    {
+      "name": "tia_bw",
+      "kind": "bandwidth_3db",
+      "value": 15967.32004320775,
+      "unit": "Hz",
+      "how": "first frequency where |v(out)| falls 3 dB below 120 dB (its low-frequency value), linear interpolation",
+      "analysis": "ac"
+    },
+    {
+      "name": "tia_peak_dB",
+      "kind": "peak_gain_db",
+      "value": 119.99998961938785,
+      "unit": "dB",
+      "how": "maximum of |v(out)| in dB, at 10 Hz",
+      "analysis": "ac"
+    },
+    {
+      "name": "prefilter_100k_dB",
+      "kind": "gain_at",
+      "value": -1.8884999713106603,
+      "unit": "dB",
+      "how": "|v(va)| in dB at 100000 Hz, interpolated in log frequency",
+      "analysis": "ac"
+    },
+    {
+      "name": "prefilter_1M_dB",
+      "kind": "gain_at",
+      "value": -45.239011754464514,
+      "unit": "dB",
+      "how": "|v(va)| in dB at 1.000e+6 Hz, interpolated in log frequency",
+      "analysis": "ac"
+    },
+    {
+      "name": "out_before_step",
+      "kind": "value_at",
+      "value": 1.249998750001154,
+      "unit": "V",
+      "how": "v(out) at 9.000e-4 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "out_at_1uA",
+      "kind": "value_at",
+      "value": 0.2499997500001996,
+      "unit": "V",
+      "how": "v(out) at 0.005 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "step_fall",
+      "kind": "fall_time",
+      "value": 0.00002183670737797858,
+      "unit": "s",
+      "how": "90 to 10 percent fall of v(out) (1.15 to 0.35 V), edge 1: 0.001002 to 0.001023 s",
+      "analysis": "tran"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "out                                       1.25",
+    "x                                         1.25",
+    "vbus                                         5",
+    "n1                                     4.99546",
+    "va                                     4.99546",
+    "n2                                           0",
+    "lfb#branch                           0.0151378",
+    "e1#branch                          6.89758e-17",
+    "vbus#branch                         -0.0151378",
+    "vb#branch                                    0",
+    "No. of Data Rows : 8029",
+    "ASCII raw file \"tran.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

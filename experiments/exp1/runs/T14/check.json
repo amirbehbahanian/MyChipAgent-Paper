@@ -1,0 +1,158 @@
+{
+  "checked": "2026-11-28T03:55:53.862Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T14\\workspace",
+  "projects": [
+    "ct-scanner-data-acquisition"
+  ],
+  "main_project": "ct-scanner-data-acquisition",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "drc_no_unconnected",
+    "export_gerbers",
+    "export_drill",
+    "export_schematic_pdf"
+  ],
+  "passed": 9,
+  "total": 15,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "ct-scanner-data-acquisition",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 75,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 48,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 173,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 117,
+        "types": []
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": false,
+      "mandatory": true,
+      "measured": 156,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": false,
+      "mandatory": true,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": false,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": false,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": false,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": false,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_footprints_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 75,
+      "note": "ADC, FPGA, STM32 and their supplies"
+    },
+    {
+      "id": "spec_refs_min_U",
+      "pass": true,
+      "mandatory": false,
+      "measured": 12,
+      "note": "ADC, FPGA and microcontroller"
+    }
+  ],
+  "board": {
+    "copper_layers": 4,
+    "footprints": 75,
+    "footprints_bottom": 13,
+    "tracks": 173,
+    "nets": 48,
+    "outline": {
+      "w": 80.5,
+      "h": 60
+    },
+    "refs": {
+      "R": 11,
+      "C": 41,
+      "J": 4,
+      "U": 12,
+      "H": 4,
+      "X": 1,
+      "Y": 1,
+      "FB": 1
+    },
+    "mounting_holes": 4
+  }
+}

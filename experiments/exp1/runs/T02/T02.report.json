@@ -1,0 +1,3367 @@
+{
+  "ok": true,
+  "name": "T02",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "build": "research",
+  "version": "0.1.0",
+  "exe": "%USERPROFILE%\\AppData\\Local\\Programs\\Pallas14\\Pallas14.exe",
+  "conversationId": "6f75fbfc-8387-4871-9931-62cf82832ec4",
+  "sessionId": "961f1262-d009-4160-bc27-18fe985d053b",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T02\\workspace",
+  "startedAt": "2026-11-27T19:52:33.396Z",
+  "runMs": 2848876,
+  "setupMs": 9821,
+  "timedOut": false,
+  "end": {
+    "reason": "done"
+  },
+  "cost": {
+    "total": {
+      "inputTokens": 284,
+      "outputTokens": 245925,
+      "cacheRead": 33152329,
+      "cacheWrite": 480857,
+      "reasoningTokens": 0
+    },
+    "totalUsd": 15.398228799999991
+  },
+  "toolCalls": [
+    {
+      "name": "experience_read",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "# 001 — ATmega32U4 native-USB small board — success (re-scoped)"
+    },
+    {
+      "name": "check_freerouting",
+      "ms": 596,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "search_symbols",
+      "ms": 203,
+      "ok": true,
+      "firstLine": "No symbols found matching \"Pico\""
+    },
+    {
+      "name": "search_footprints",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Found 0 matching footprints:"
+    },
+    {
+      "name": "set_plan",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "Plan recorded: 7 stages (schematic, erc, simulate, layout, route, drc, export)."
+    },
+    {
+      "name": "set_stage",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "Stage simulate is skipped: Digital key matrix and LED chain only; nothing analog to check. Request named KiCAD only.."
+    },
+    {
+      "name": "set_stage",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Stage schematic is running."
+    },
+    {
+      "name": "create_project",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "list_symbols_in_library",
+      "ms": 32,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "list_symbols_in_library",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_symbol_info",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "Failed to get symbol info: Symbol not found: MCU_Module:RaspberryPi_Pico_Extensive"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 31,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 15,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 20,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 15,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 19,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 31,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 18,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "batch_list_symbol_pins",
+      "ms": 65,
+      "ok": true,
+      "firstLine": "MCU_Module:RaspberryPi_Pico_Extensive — 49 pin(s) | body 48.26×76.20mm:"
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "Library Module contains 0 footprints:"
+    },
+    {
+      "name": "get_symbol_info",
+      "ms": 176,
+      "ok": true,
+      "firstLine": "Symbol: MCU_Module:RaspberryPi_Pico_Extensive"
+    },
+    {
+      "name": "search_footprints",
+      "ms": 15,
+      "ok": true,
+      "firstLine": "Found 0 matching footprints:"
+    },
+    {
+      "name": "get_footprint_info",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Failed to get footprint info: Failed to get footprint info"
+    },
+    {
+      "name": "list_footprint_libraries",
+      "ms": 639,
+      "ok": true,
+      "firstLine": "Error: result (163,558 characters across 3,580 lines) exceeds maximum allowed tokens. Output has been saved to %USERPROFILE%\\AppData\\Roaming\\pallas14-ide\\vendor\\claude\\projects\\USERPROFILE-Documen"
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "Library LED_SMD contains 0 footprints:"
+    },
+    {
+      "name": "get_footprint_info",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "Failed to get footprint info: Failed to get footprint info"
+    },
+    {
+      "name": "open_project",
+      "ms": 20,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Library LED_SMD contains 0 footprints:"
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Library Module contains 0 footprints:"
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "Library Connector_USB contains 0 footprints:"
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Library Rotary_Encoder contains 0 footprints:"
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "Library Button_Switch_Keyboard contains 0 footprints:"
+    },
+    {
+      "name": "batch_list_symbol_pins",
+      "ms": 295,
+      "ok": true,
+      "firstLine": "LED:SK6812MINI — 4 pin(s) | body 17.78×17.78mm:"
+    },
+    {
+      "name": "batch_add_components",
+      "ms": 1696,
+      "ok": true,
+      "firstLine": "Added 12 component(s), 0 error(s)."
+    },
+    {
+      "name": "batch_add_components",
+      "ms": 10256,
+      "ok": true,
+      "firstLine": "Added 48 component(s), 0 error(s)."
+    },
+    {
+      "name": "batch_connect",
+      "ms": 15282,
+      "ok": true,
+      "firstLine": "Placed 47 label(s), 0 failed"
+    },
+    {
+      "name": "batch_connect",
+      "ms": 30021,
+      "ok": false,
+      "firstLine": "Command timeout after 30s: batch_connect"
+    },
+    {
+      "name": "list_schematic_labels",
+      "ms": 20640,
+      "ok": true,
+      "firstLine": "No labels found in schematic."
+    },
+    {
+      "name": "list_schematic_labels",
+      "ms": 19981,
+      "ok": true,
+      "firstLine": "Labels (2):"
+    },
+    {
+      "name": "list_schematic_nets",
+      "ms": 129818,
+      "ok": true,
+      "firstLine": "Nets (41):"
+    },
+    {
+      "name": "batch_connect",
+      "ms": 2162,
+      "ok": true,
+      "firstLine": "Placed 2 label(s), 0 failed"
+    },
+    {
+      "name": "batch_add_no_connects",
+      "ms": 19175,
+      "ok": true,
+      "firstLine": "Placed 30 no-connect marker(s), 0 failed"
+    },
+    {
+      "name": "set_stage",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "Stage schematic is done."
+    },
+    {
+      "name": "set_stage",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "Stage erc is running."
+    },
+    {
+      "name": "run_erc",
+      "ms": 5905,
+      "ok": true,
+      "firstLine": "ERC result: 0 violation(s)"
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage erc is done: 0 errors, 0 warnings."
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage layout is running."
+    },
+    {
+      "name": "sync_schematic_to_board",
+      "ms": 5211,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"U1\",\"componentPosition\":{\"x\":0,\"y\":0,\"unit\":\"mm\"},\"padCount\":96,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":-8.89,\"y\":-24.13,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0,\"shape\":\""
+    },
+    {
+      "name": "add_board_outline",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added board outline: rounded_rectangle\",\"outline\":{\"shape\":\"rounded_rectangle\",\"width\":86.2,\"height\":93.15,\"center\":{\"x\":43.1,\"y\":46.575,\"unit\":\"mm\"},\"radius\":null,\"cornerRa"
+    },
+    {
+      "name": "move_component",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: U1\",\"component\":{\"reference\":\"U1\",\"position\":{\"x\":31.5,\"y\":18.5,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW1\",\"component\":{\"reference\":\"SW1\",\"position\":{\"x\":14.525,\"y\":40.525,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J1\",\"component\":{\"reference\":\"J1\",\"position\":{\"x\":14,\"y\":4,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW13\",\"component\":{\"reference\":\"SW13\",\"position\":{\"x\":72,\"y\":18,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"SW1\",\"componentPosition\":{\"x\":14.525,\"y\":40.525,\"unit\":\"mm\"},\"padCount\":5,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":6.905,\"y\":45.605,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J1\",\"componentPosition\":{\"x\":14,\"y\":4,\"unit\":\"mm\"},\"padCount\":22,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":11.11,\"y\":1.395,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0,\"shape\":\""
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"SW13\",\"componentPosition\":{\"x\":72,\"y\":18,\"unit\":\"mm\"},\"padCount\":7,\"pads\":[{\"name\":\"A\",\"number\":\"A\",\"position\":{\"x\":72,\"y\":18,\"unit\":\"mm\"},\"net\":\"ENC_A\",\"netCode\":28,\"shap"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"LED1\",\"componentPosition\":{\"x\":0,\"y\":0,\"unit\":\"mm\"},\"padCount\":4,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":-1.75,\"y\":-0.875,\"unit\":\"mm\"},\"net\":\"LD1\",\"netCode\":27,\"s"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"D1\",\"componentPosition\":{\"x\":0,\"y\":0,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":-1.65,\"y\":0,\"unit\":\"mm\"},\"net\":\"ROW0\",\"netCode\":34,\"shape\":"
+    },
+    {
+      "name": "add_board_outline",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added board outline: rounded_rectangle\",\"outline\":{\"shape\":\"rounded_rectangle\",\"width\":86.2,\"height\":95.15,\"center\":{\"x\":43.1,\"y\":47.575,\"unit\":\"mm\"},\"radius\":null,\"cornerRa"
+    },
+    {
+      "name": "get_board_2d_view",
+      "ms": 504,
+      "ok": true,
+      "firstLine": "No PNG converter available — returning SVG. Install pymupdf, inkscape, or imagemagick."
+    },
+    {
+      "name": "set_board_size",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Created board outline: 86.2x95.15 mm\",\"size\":{\"width\":86.2,\"height\":95.15,\"unit\":\"mm\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_board_2d_view",
+      "ms": 486,
+      "ok": true,
+      "firstLine": "<?xml version=\"1.0\" standalone=\"no\"?>"
+    },
+    {
+      "name": "save_project",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_board_2d_view",
+      "ms": 449,
+      "ok": true,
+      "firstLine": "<?xml version=\"1.0\" standalone=\"no\"?>"
+    },
+    {
+      "name": "search_tools",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "search_tools",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "create_project",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "open_project",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 15,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_board_2d_view",
+      "ms": 453,
+      "ok": true,
+      "firstLine": "<?xml version=\"1.0\" standalone=\"no\"?>"
+    },
+    {
+      "name": "create_project",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_erc",
+      "ms": 775,
+      "ok": true,
+      "firstLine": "ERC result: 0 violation(s)"
+    },
+    {
+      "name": "list_symbol_libraries",
+      "ms": 285,
+      "ok": true,
+      "firstLine": "Found 9 symbol libraries:"
+    },
+    {
+      "name": "get_board_2d_view",
+      "ms": 351,
+      "ok": true,
+      "firstLine": "<?xml version=\"1.0\" standalone=\"no\"?>"
+    },
+    {
+      "name": "list_schematic_components",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "No components found in schematic."
+    },
+    {
+      "name": "batch_add_components",
+      "ms": 2760,
+      "ok": true,
+      "firstLine": "Added 12 component(s), 0 error(s)."
+    },
+    {
+      "name": "batch_add_components",
+      "ms": 14530,
+      "ok": true,
+      "firstLine": "Added 48 component(s), 0 error(s)."
+    },
+    {
+      "name": "batch_connect",
+      "ms": 20702,
+      "ok": true,
+      "firstLine": "Placed 49 label(s), 0 failed"
+    },
+    {
+      "name": "batch_connect",
+      "ms": 24091,
+      "ok": true,
+      "firstLine": "Placed 48 label(s), 0 failed"
+    },
+    {
+      "name": "batch_connect",
+      "ms": 25081,
+      "ok": true,
+      "firstLine": "Placed 47 label(s), 0 failed"
+    },
+    {
+      "name": "batch_connect",
+      "ms": 16123,
+      "ok": true,
+      "firstLine": "Placed 24 label(s), 0 failed"
+    },
+    {
+      "name": "batch_add_no_connects",
+      "ms": 28863,
+      "ok": true,
+      "firstLine": "Placed 30 no-connect marker(s), 0 failed"
+    },
+    {
+      "name": "run_erc",
+      "ms": 1117,
+      "ok": true,
+      "firstLine": "ERC result: 0 violation(s)"
+    },
+    {
+      "name": "list_schematic_nets",
+      "ms": 123272,
+      "ok": true,
+      "firstLine": "Nets (41):"
+    },
+    {
+      "name": "open_project",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "sync_schematic_to_board",
+      "ms": 4519,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_board_outline",
+      "ms": 69,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added board outline: rounded_rectangle\",\"outline\":{\"shape\":\"rounded_rectangle\",\"width\":86.2,\"height\":95.15,\"center\":{\"x\":43.1,\"y\":47.575,\"unit\":\"mm\"},\"radius\":null,\"cornerRa"
+    },
+    {
+      "name": "set_design_rules",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated design rules\",\"rules\":{\"clearance\":0.2,\"trackWidth\":0.25,\"viaDiameter\":0.6,\"viaDrill\":0.3,\"microViaDiameter\":0.2,\"microViaDrill\":0.1,\"minTrackWidth\":0.15,\"minViaDiam"
+    },
+    {
+      "name": "move_component",
+      "ms": 64,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW1\",\"component\":{\"reference\":\"SW1\",\"position\":{\"x\":17.065,\"y\":35.445,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 66,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW2\",\"component\":{\"reference\":\"SW2\",\"position\":{\"x\":36.115,\"y\":35.445,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW3\",\"component\":{\"reference\":\"SW3\",\"position\":{\"x\":55.165,\"y\":35.445,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW4\",\"component\":{\"reference\":\"SW4\",\"position\":{\"x\":74.215,\"y\":35.445,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 65,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW5\",\"component\":{\"reference\":\"SW5\",\"position\":{\"x\":17.065,\"y\":54.495,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW6\",\"component\":{\"reference\":\"SW6\",\"position\":{\"x\":36.115,\"y\":54.495,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW7\",\"component\":{\"reference\":\"SW7\",\"position\":{\"x\":55.165,\"y\":54.495,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 70,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW8\",\"component\":{\"reference\":\"SW8\",\"position\":{\"x\":74.215,\"y\":54.495,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 64,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW9\",\"component\":{\"reference\":\"SW9\",\"position\":{\"x\":17.065,\"y\":73.545,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 63,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW10\",\"component\":{\"reference\":\"SW10\",\"position\":{\"x\":36.115,\"y\":73.545,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW11\",\"component\":{\"reference\":\"SW11\",\"position\":{\"x\":55.165,\"y\":73.545,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 67,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW12\",\"component\":{\"reference\":\"SW12\",\"position\":{\"x\":74.215,\"y\":73.545,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED1\",\"component\":{\"reference\":\"LED1\",\"position\":{\"x\":14.525,\"y\":45.605,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 64,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED2\",\"component\":{\"reference\":\"LED2\",\"position\":{\"x\":33.575,\"y\":45.605,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 76,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED3\",\"component\":{\"reference\":\"LED3\",\"position\":{\"x\":52.625,\"y\":45.605,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 65,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED4\",\"component\":{\"reference\":\"LED4\",\"position\":{\"x\":71.675,\"y\":45.605,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 64,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED5\",\"component\":{\"reference\":\"LED5\",\"position\":{\"x\":71.675,\"y\":64.655,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 67,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED6\",\"component\":{\"reference\":\"LED6\",\"position\":{\"x\":52.625,\"y\":64.655,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 66,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED7\",\"component\":{\"reference\":\"LED7\",\"position\":{\"x\":33.575,\"y\":64.655,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 65,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED8\",\"component\":{\"reference\":\"LED8\",\"position\":{\"x\":14.525,\"y\":64.655,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 65,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED9\",\"component\":{\"reference\":\"LED9\",\"position\":{\"x\":14.525,\"y\":83.705,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 66,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED10\",\"component\":{\"reference\":\"LED10\",\"position\":{\"x\":33.575,\"y\":83.705,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 66,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED11\",\"component\":{\"reference\":\"LED11\",\"position\":{\"x\":52.625,\"y\":83.705,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED12\",\"component\":{\"reference\":\"LED12\",\"position\":{\"x\":71.675,\"y\":83.705,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C1\",\"component\":{\"reference\":\"C1\",\"position\":{\"x\":24.05,\"y\":47.075,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C2\",\"component\":{\"reference\":\"C2\",\"position\":{\"x\":43.1,\"y\":47.075,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 63,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C3\",\"component\":{\"reference\":\"C3\",\"position\":{\"x\":62.15,\"y\":47.075,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 67,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C4\",\"component\":{\"reference\":\"C4\",\"position\":{\"x\":81.2,\"y\":47.075,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C5\",\"component\":{\"reference\":\"C5\",\"position\":{\"x\":81.2,\"y\":63.425,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 69,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C6\",\"component\":{\"reference\":\"C6\",\"position\":{\"x\":62.15,\"y\":63.425,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 66,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C7\",\"component\":{\"reference\":\"C7\",\"position\":{\"x\":43.1,\"y\":63.425,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C8\",\"component\":{\"reference\":\"C8\",\"position\":{\"x\":24.05,\"y\":63.425,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C9\",\"component\":{\"reference\":\"C9\",\"position\":{\"x\":24.05,\"y\":85.175,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 68,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C10\",\"component\":{\"reference\":\"C10\",\"position\":{\"x\":43.1,\"y\":85.175,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C11\",\"component\":{\"reference\":\"C11\",\"position\":{\"x\":62.15,\"y\":85.175,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 63,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C12\",\"component\":{\"reference\":\"C12\",\"position\":{\"x\":81.2,\"y\":85.175,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D1\",\"component\":{\"reference\":\"D1\",\"position\":{\"x\":6.925,\"y\":37.985,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"C1\",\"componentPosition\":{\"x\":24.05,\"y\":47.075,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":24.05,\"y\":48.025,\"unit\":\"mm\"},\"net\":\"+5V\",\"netCode"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"C5\",\"componentPosition\":{\"x\":81.2,\"y\":63.425,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":81.2,\"y\":62.475,\"unit\":\"mm\"},\"net\":\"+5V\",\"netCode\":"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"LED1\",\"componentPosition\":{\"x\":14.525,\"y\":45.605,\"unit\":\"mm\"},\"padCount\":4,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":16.275,\"y\":46.48,\"unit\":\"mm\"},\"net\":\"LD1\",\"netC"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 15,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"LED5\",\"componentPosition\":{\"x\":71.675,\"y\":64.655,\"unit\":\"mm\"},\"padCount\":4,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":69.925,\"y\":63.78,\"unit\":\"mm\"},\"net\":\"LD5\",\"netC"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 22,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"D1\",\"componentPosition\":{\"x\":6.925,\"y\":37.985,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":5.275,\"y\":37.985,\"unit\":\"mm\"},\"net\":\"ROW0\",\"netCod"
+    },
+    {
+      "name": "move_component",
+      "ms": 64,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D2\",\"component\":{\"reference\":\"D2\",\"position\":{\"x\":25.975,\"y\":37.985,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D3\",\"component\":{\"reference\":\"D3\",\"position\":{\"x\":45.025,\"y\":37.985,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D4\",\"component\":{\"reference\":\"D4\",\"position\":{\"x\":64.075,\"y\":37.985,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D5\",\"component\":{\"reference\":\"D5\",\"position\":{\"x\":6.925,\"y\":57.035,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 63,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D6\",\"component\":{\"reference\":\"D6\",\"position\":{\"x\":25.975,\"y\":57.035,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 65,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D7\",\"component\":{\"reference\":\"D7\",\"position\":{\"x\":45.025,\"y\":57.035,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 64,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D8\",\"component\":{\"reference\":\"D8\",\"position\":{\"x\":64.075,\"y\":57.035,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D9\",\"component\":{\"reference\":\"D9\",\"position\":{\"x\":6.925,\"y\":76.085,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D10\",\"component\":{\"reference\":\"D10\",\"position\":{\"x\":25.975,\"y\":76.085,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 63,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D11\",\"component\":{\"reference\":\"D11\",\"position\":{\"x\":45.025,\"y\":76.085,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: D12\",\"component\":{\"reference\":\"D12\",\"position\":{\"x\":64.075,\"y\":76.085,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: U1\",\"component\":{\"reference\":\"U1\",\"position\":{\"x\":31.5,\"y\":18.5,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 67,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J1\",\"component\":{\"reference\":\"J1\",\"position\":{\"x\":14,\"y\":2.6,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW13\",\"component\":{\"reference\":\"SW13\",\"position\":{\"x\":68,\"y\":15.5,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 63,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: H1\",\"component\":{\"reference\":\"H1\",\"position\":{\"x\":4,\"y\":4,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 66,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: H2\",\"component\":{\"reference\":\"H2\",\"position\":{\"x\":82.2,\"y\":4,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 67,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: H3\",\"component\":{\"reference\":\"H3\",\"position\":{\"x\":4,\"y\":91.15,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 68,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: H4\",\"component\":{\"reference\":\"H4\",\"position\":{\"x\":82.2,\"y\":91.15,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J1\",\"componentPosition\":{\"x\":14,\"y\":2.6,\"unit\":\"mm\"},\"padCount\":22,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":16.89,\"y\":5.205,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0,\"shape\""
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"U1\",\"componentPosition\":{\"x\":31.5,\"y\":18.5,\"unit\":\"mm\"},\"padCount\":96,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":7.37,\"y\":27.39,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0,\"shap"
+    },
+    {
+      "name": "batch_connect",
+      "ms": 2162,
+      "ok": true,
+      "firstLine": "Placed 2 label(s), 0 failed"
+    },
+    {
+      "name": "move_component",
+      "ms": 1358,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: U1\",\"component\":{\"reference\":\"U1\",\"position\":{\"x\":35.5,\"y\":18.5,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 737,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J1\",\"component\":{\"reference\":\"J1\",\"position\":{\"x\":2.8,\"y\":18.5,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "run_erc",
+      "ms": 856,
+      "ok": true,
+      "firstLine": "ERC result: 0 violation(s)"
+    },
+    {
+      "name": "save_project",
+      "ms": 701,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "list_schematic_labels",
+      "ms": 212,
+      "ok": true,
+      "firstLine": "Labels (2):"
+    },
+    {
+      "name": "sync_schematic_to_board",
+      "ms": 1904,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J1\",\"componentPosition\":{\"x\":2.8,\"y\":18.5,\"unit\":\"mm\"},\"padCount\":22,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":5.405,\"y\":15.61,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0,\"shap"
+    },
+    {
+      "name": "check_courtyard_overlaps",
+      "ms": 21,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"overlaps\":[{\"a\":\"C13\",\"b\":\"C14\",\"overlap_x_mm\":3.49,\"overlap_y_mm\":2.05,\"overlap_area_mm2\":7.1545,\"bbox\":{\"x1\":-1.745,\"y1\":-1.025,\"x2\":1.745,\"y2\":1.025,\"unit\":\"mm\"}},{\"a\":\"C13\",\"b\":\"H"
+    },
+    {
+      "name": "move_component",
+      "ms": 56,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R1\",\"component\":{\"reference\":\"R1\",\"position\":{\"x\":3.4,\"y\":16.3,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R2\",\"component\":{\"reference\":\"R2\",\"position\":{\"x\":3.4,\"y\":21.2,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: U2\",\"component\":{\"reference\":\"U2\",\"position\":{\"x\":16,\"y\":23.5,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C14\",\"component\":{\"reference\":\"C14\",\"position\":{\"x\":12.5,\"y\":23.5,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C13\",\"component\":{\"reference\":\"C13\",\"position\":{\"x\":5.5,\"y\":25.6,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"R1\",\"componentPosition\":{\"x\":3.4,\"y\":16.3,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":3.4,\"y\":17.2125,\"unit\":\"mm\"},\"net\":\"CC1\",\"netCode\":40,"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"R2\",\"componentPosition\":{\"x\":3.4,\"y\":21.2,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":3.4,\"y\":22.1125,\"unit\":\"mm\"},\"net\":\"CC2\",\"netCode\":30,"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"U2\",\"componentPosition\":{\"x\":16,\"y\":23.5,\"unit\":\"mm\"},\"padCount\":5,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":17.1375,\"y\":22.55,\"unit\":\"mm\"},\"net\":\"GND\",\"netCode\":2,"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"C14\",\"componentPosition\":{\"x\":12.5,\"y\":23.5,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":12.5,\"y\":24.45,\"unit\":\"mm\"},\"net\":\"+5V\",\"netCode\":4,"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"C13\",\"componentPosition\":{\"x\":5.5,\"y\":25.6,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":5.5,\"y\":24.65,\"unit\":\"mm\"},\"net\":\"+5V\",\"netCode\":4,\"s"
+    },
+    {
+      "name": "move_component",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R2\",\"component\":{\"reference\":\"R2\",\"position\":{\"x\":3.4,\"y\":21.2,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C14\",\"component\":{\"reference\":\"C14\",\"position\":{\"x\":12.5,\"y\":23.5,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"B.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"R2\",\"componentPosition\":{\"x\":3.4,\"y\":21.2,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":3.4,\"y\":20.2875,\"unit\":\"mm\"},\"net\":\"CC2\",\"netCode\":30,"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"C14\",\"componentPosition\":{\"x\":12.5,\"y\":23.5,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":12.5,\"y\":22.55,\"unit\":\"mm\"},\"net\":\"+5V\",\"netCode\":4,"
+    },
+    {
+      "name": "save_project",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage layout is done: 86.2x95.15 mm, 4x M3 corners; LED-vs-switch courtyard overlap is by design (LED under switch window)."
+    },
+    {
+      "name": "set_stage",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "Stage route is running."
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 32,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 32,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 54,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 55,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 84,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 67,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 53,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 53,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 63,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 53,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 56,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 32,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 2,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 124,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 114,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 111,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 97,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 116,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 103,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 103,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 108,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 54,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 53,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 56,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 56,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 53,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 53,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 53,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 56,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 54,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 55,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 53,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 63,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 53,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 54,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 56,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 54,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 54,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 53,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 55,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_copper_pour",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_copper_pour",
+      "ms": 56,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "refill_zones",
+      "ms": 1243,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 86,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage route is done: Hand-routed, 2 layers, GND pour both sides."
+    },
+    {
+      "name": "set_stage",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "Stage drc is running."
+    },
+    {
+      "name": "run_drc",
+      "ms": 3256,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 65 DRC violations\",\"summary\":{\"total\":65,\"by_severity\":{\"error\":21,\"warning\":44,\"info\":0},\"by_type\":{\"hole_clearance\":4,\"courtyards_overlap\":12,\"starved_thermal\":5,\"si"
+    },
+    {
+      "name": "get_drc_violations",
+      "ms": 1561,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"violations\":[{\"type\":\"hole_clearance\",\"severity\":\"error\",\"message\":\"Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)\",\"location\":{\"x\":6.48"
+    },
+    {
+      "name": "search_tools",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "create_footprint",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "edit_component",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED1\",\"component\":{\"reference\":\"LED1\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_rea"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 23,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"LED1\",\"componentPosition\":{\"x\":14.525,\"y\":45.605,\"unit\":\"mm\"},\"padCount\":4,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":16.275,\"y\":46.48,\"unit\":\"mm\"},\"net\":\"LD1\",\"netC"
+    },
+    {
+      "name": "edit_component",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED2\",\"component\":{\"reference\":\"LED2\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_rea"
+    },
+    {
+      "name": "edit_component",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED3\",\"component\":{\"reference\":\"LED3\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_rea"
+    },
+    {
+      "name": "edit_component",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED4\",\"component\":{\"reference\":\"LED4\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_rea"
+    },
+    {
+      "name": "edit_component",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED5\",\"component\":{\"reference\":\"LED5\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_rea"
+    },
+    {
+      "name": "edit_component",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED6\",\"component\":{\"reference\":\"LED6\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_rea"
+    },
+    {
+      "name": "edit_component",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED7\",\"component\":{\"reference\":\"LED7\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_rea"
+    },
+    {
+      "name": "edit_component",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED8\",\"component\":{\"reference\":\"LED8\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_rea"
+    },
+    {
+      "name": "edit_component",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED9\",\"component\":{\"reference\":\"LED9\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_rea"
+    },
+    {
+      "name": "edit_component",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED10\",\"component\":{\"reference\":\"LED10\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_r"
+    },
+    {
+      "name": "edit_component",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED11\",\"component\":{\"reference\":\"LED11\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_r"
+    },
+    {
+      "name": "edit_component",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated component: LED12\",\"component\":{\"reference\":\"LED12\",\"value\":\"SK6812MINI\",\"footprint\":\"macro-pad:LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX\"},\"_backend\":\"swig\",\"_r"
+    },
+    {
+      "name": "refill_zones",
+      "ms": 1341,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 1017,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_drc",
+      "ms": 3838,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 77 DRC violations\",\"summary\":{\"total\":77,\"by_severity\":{\"error\":21,\"warning\":56,\"info\":0},\"by_type\":{\"hole_clearance\":4,\"courtyards_overlap\":12,\"starved_thermal\":5,\"si"
+    },
+    {
+      "name": "replace_component",
+      "ms": 24,
+      "ok": true,
+      "firstLine": "{\"success\":false,\"message\":\"Unknown command: replace_component\",\"errorDetails\":\"The specified command is not supported\"}"
+    },
+    {
+      "name": "batch_edit_schematic_components",
+      "ms": 589,
+      "ok": true,
+      "firstLine": "Updated 12, 0 error(s)."
+    },
+    {
+      "name": "delete_component",
+      "ms": 442,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED1\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 77,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED2\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 73,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED3\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 101,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED4\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 98,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED5\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 96,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED6\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 85,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED7\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 98,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED8\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 93,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED9\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 107,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED10\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 96,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED11\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 104,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: LED12\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "save_project",
+      "ms": 88,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "sync_schematic_to_board",
+      "ms": 2943,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "move_component",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED1\",\"component\":{\"reference\":\"LED1\",\"position\":{\"x\":14.525,\"y\":45.605,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"war"
+    },
+    {
+      "name": "move_component",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED2\",\"component\":{\"reference\":\"LED2\",\"position\":{\"x\":33.575,\"y\":45.605,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"war"
+    },
+    {
+      "name": "move_component",
+      "ms": 21,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED3\",\"component\":{\"reference\":\"LED3\",\"position\":{\"x\":52.625,\"y\":45.605,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"war"
+    },
+    {
+      "name": "move_component",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED4\",\"component\":{\"reference\":\"LED4\",\"position\":{\"x\":71.675,\"y\":45.605,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"war"
+    },
+    {
+      "name": "move_component",
+      "ms": 15,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED5\",\"component\":{\"reference\":\"LED5\",\"position\":{\"x\":71.675,\"y\":64.655,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"warni"
+    },
+    {
+      "name": "move_component",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED6\",\"component\":{\"reference\":\"LED6\",\"position\":{\"x\":52.625,\"y\":64.655,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"warni"
+    },
+    {
+      "name": "move_component",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED7\",\"component\":{\"reference\":\"LED7\",\"position\":{\"x\":33.575,\"y\":64.655,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"warni"
+    },
+    {
+      "name": "move_component",
+      "ms": 15,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED8\",\"component\":{\"reference\":\"LED8\",\"position\":{\"x\":14.525,\"y\":64.655,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"warni"
+    },
+    {
+      "name": "move_component",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED9\",\"component\":{\"reference\":\"LED9\",\"position\":{\"x\":14.525,\"y\":83.705,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"war"
+    },
+    {
+      "name": "move_component",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED10\",\"component\":{\"reference\":\"LED10\",\"position\":{\"x\":33.575,\"y\":83.705,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"w"
+    },
+    {
+      "name": "move_component",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED11\",\"component\":{\"reference\":\"LED11\",\"position\":{\"x\":52.625,\"y\":83.705,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"w"
+    },
+    {
+      "name": "move_component",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: LED12\",\"component\":{\"reference\":\"LED12\",\"position\":{\"x\":71.675,\"y\":83.705,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false,\"w"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"LED5\",\"componentPosition\":{\"x\":71.675,\"y\":64.655,\"unit\":\"mm\"},\"padCount\":4,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":69.925,\"y\":63.78,\"unit\":\"mm\"},\"net\":\"LD5\",\"netC"
+    },
+    {
+      "name": "refill_zones",
+      "ms": 1200,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 948,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_drc",
+      "ms": 3040,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 18 DRC violations\",\"summary\":{\"total\":18,\"by_severity\":{\"error\":9,\"warning\":9,\"info\":0},\"by_type\":{\"hole_clearance\":4,\"starved_thermal\":5,\"silk_edge_clearance\":2,\"silk"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 88,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 75,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "query_traces",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 70,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 89,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 71,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "refill_zones",
+      "ms": 869,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 562,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_drc",
+      "ms": 2238,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 17 DRC violations\",\"summary\":{\"total\":17,\"by_severity\":{\"error\":8,\"warning\":9,\"info\":0},\"by_type\":{\"hole_clearance\":4,\"starved_thermal\":4,\"silk_edge_clearance\":2,\"silk"
+    },
+    {
+      "name": "get_drc_violations",
+      "ms": 1182,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"violations\":[{\"type\":\"hole_clearance\",\"severity\":\"error\",\"message\":\"Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.1944 mm)\",\"location\":{\"x\":6.48"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 73,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 70,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "query_traces",
+      "ms": 15,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 72,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 113,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 67,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "refill_zones",
+      "ms": 899,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 609,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_drc",
+      "ms": 2242,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 18 DRC violations\",\"summary\":{\"total\":18,\"by_severity\":{\"error\":9,\"warning\":9,\"info\":0},\"by_type\":{\"hole_clearance\":4,\"starved_thermal\":5,\"silk_edge_clearance\":2,\"silk"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 80,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 75,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 65,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 78,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "query_traces",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 86,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 104,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 101,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "refill_zones",
+      "ms": 1255,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 901,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_drc",
+      "ms": 2535,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 17 DRC violations\",\"summary\":{\"total\":17,\"by_severity\":{\"error\":8,\"warning\":9,\"info\":0},\"by_type\":{\"hole_clearance\":4,\"starved_thermal\":4,\"silk_edge_clearance\":2,\"silk"
+    },
+    {
+      "name": "get_board_info",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"board\":{\"filename\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\T02\\\\workspace\\\\kicad\\\\output\\\\macro-pad\\\\macro-pad.kicad_pcb\",\"size\":"
+    },
+    {
+      "name": "set_stage",
+      "ms": 5,
+      "ok": true,
+      "firstLine": "Stage drc is failed: 65->17 items; 8 errors left: 4 hole_clearance intrinsic to USB4105 footprint (0.194<0.25), 4 starved thermals (location not reported)."
+    },
+    {
+      "name": "set_stage",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "Stage export is running."
+    },
+    {
+      "name": "export_gerbers",
+      "ms": 530,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputDir\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\T02\\\\workspace\\\\kicad\\\\output\\\\macro-pad\\\\gerbers\",\"files\":[\"macro-pad-B_Cu.gb"
+    },
+    {
+      "name": "export_drill",
+      "ms": 445,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputDir\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\T02\\\\workspace\\\\kicad\\\\output\\\\macro-pad\\\\gerbers\",\"files\":[\"macro-pad-B_Cu.gb"
+    },
+    {
+      "name": "export_sch_bom",
+      "ms": 370,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputPath\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\T02\\\\workspace\\\\kicad\\\\output\\\\macro-pad\\\\macro-pad-bom.csv\",\"_backend\":\"swig"
+    },
+    {
+      "name": "export_pos",
+      "ms": 327,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputPath\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\T02\\\\workspace\\\\kicad\\\\output\\\\macro-pad\\\\macro-pad-pos.csv\",\"_backend\":\"swig"
+    },
+    {
+      "name": "export_sch_pdf",
+      "ms": 451,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputPath\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\T02\\\\workspace\\\\kicad\\\\output\\\\macro-pad\\\\macro-pad-schematic.pdf\",\"_backend\""
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage export is done: gerbers/ (9 layers + job), PTH/NPTH drill + maps, BOM CSV, pos CSV (mm), schematic PDF."
+    },
+    {
+      "name": "experience_read",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "# Runs with kicad"
+    },
+    {
+      "name": "experience_read",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "# PITFALLS: carry-forward rules for kicad"
+    },
+    {
+      "name": "experience_write",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "Wrote runs/002-pico2-macropad-partial.md in kicad’s experience folder."
+    },
+    {
+      "name": "experience_edit",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Edited RUNS.md in kicad’s experience folder."
+    },
+    {
+      "name": "experience_edit",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "Edited PITFALLS.md in kicad’s experience folder."
+    },
+    {
+      "name": "experience_edit",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "Edited PITFALLS.md in kicad’s experience folder."
+    }
+  ],
+  "toolErrors": [
+    "batch_connect: Command timeout after 30s: batch_connect"
+  ],
+  "files": [
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133534-308",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133652-053",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133652-165",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133705-622",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133706-921",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133708-178",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133731-913",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133732-464",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133732-814",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133743-084",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133744-333",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133745-585",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133746-835",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133802-810",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133803-365",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133803-864",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133804-219",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133811-808",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133813-142",
+    "kicad/output/macro-pad/.mcp-backups/macro-pad.kicad_pcb.20261127-133814-355",
+    "kicad/output/macro-pad/drc-report.rpt",
+    "kicad/output/macro-pad/fp-lib-table",
+    "kicad/output/macro-pad/gerbers/macro-pad-B_Cu.gbl",
+    "kicad/output/macro-pad/gerbers/macro-pad-B_Mask.gbs",
+    "kicad/output/macro-pad/gerbers/macro-pad-B_Paste.gbp",
+    "kicad/output/macro-pad/gerbers/macro-pad-B_Silkscreen.gbo",
+    "kicad/output/macro-pad/gerbers/macro-pad-Edge_Cuts.gm1",
+    "kicad/output/macro-pad/gerbers/macro-pad-F_Cu.gtl",
+    "kicad/output/macro-pad/gerbers/macro-pad-F_Mask.gts",
+    "kicad/output/macro-pad/gerbers/macro-pad-F_Paste.gtp",
+    "kicad/output/macro-pad/gerbers/macro-pad-F_Silkscreen.gto",
+    "kicad/output/macro-pad/gerbers/macro-pad-NPTH-drl_map.pdf",
+    "kicad/output/macro-pad/gerbers/macro-pad-NPTH.drl",
+    "kicad/output/macro-pad/gerbers/macro-pad-PTH-drl_map.pdf",
+    "kicad/output/macro-pad/gerbers/macro-pad-PTH.drl",
+    "kicad/output/macro-pad/gerbers/macro-pad-job.gbrjob",
+    "kicad/output/macro-pad/macro-pad-bom.csv",
+    "kicad/output/macro-pad/macro-pad-pos.csv",
+    "kicad/output/macro-pad/macro-pad-schematic.pdf",
+    "kicad/output/macro-pad/macro-pad.kicad_pcb",
+    "kicad/output/macro-pad/macro-pad.kicad_prl",
+    "kicad/output/macro-pad/macro-pad.kicad_pro",
+    "kicad/output/macro-pad/macro-pad.kicad_sch",
+    "kicad/output/macro-pad/macro-pad.pretty/LED_SK6812MINI_PLCC4_3.5x3.5mm_P1.75mm_UnderMX.kicad_mod",
+    "kicad/output/macro-pad/macro-pad_drc_violations.json",
+    "kicad/output/macro-pad/sym-lib-table"
+  ],
+  "events": 2078,
+  "prompt": "You are running headless for an experiment. Nobody can answer a question in this run, so do not ask one: make reasonable engineering assumptions, list them in your reply, and carry on. Build the board end to end with the KiCAD tools: create the KiCAD project named `macro-pad` in the workspace, draw the schematic, run ERC and fix the errors, place the parts, route the board, run DRC and fix the violations, then export the gerbers, the drill files, a bill of materials, a component position file and a schematic PDF into the project folder. Finish with a short summary of what you built, what you assumed, and what you could not do.\n\nThe request:\n\na macro keypad built on a raspberry pi pico 2. twelve keys with diodes, a rotary encoder with a push button, and per key addressable lighting. usb c to the computer, and a case friendly outline with mounting holes at the corners.\n\nWhen the board is done, or when you cannot finish, record this run in the experience repo through the experience tools: the write-up under runs/, the ledger row in RUNS.md, and every rule you learned in PITFALLS.md. Choose the outcome word honestly: success, success (re-scoped), partial or failure.",
+  "reply": "I'll start by loading the plan tools and the KiCAD tools for project creation and schematic work.Reading the earlier run's write-up first, since it's a full KiCAD flow like this one.Prior run noted Java was too old for Freerouting; checking that and library search now.Freerouting is not ready (Java 1.8, no Docker), so I'll plan for hand routing from the start (R2). Setting the plan.Registering libraries from the KiCad install (R1). Loading the library tools.The Pico 2 is pin-compatible with the Pico; checking the `_Extensive` variant, which may expose the USB test points.Registering the libraries in the project tables first.Now the footprint libraries.The `_Extensive` symbol exposes TP2/TP3 (USB D-/D+), so USB-C can be wired to the Pico's test pads. Finding its footprint.I can't read that dump directly, so I'll check each footprint name I plan to use one at a time.The footprint queries return nothing, maybe because no project is open. Opening it and trying again.Footprint listing returns nothing in this backend, so I'll pick standard KiCad 10 footprint names and check them when the board syncs. Checking the symbol pins next.Adding the 12 switches with diodes, and the 12 LEDs with their decoupling caps.Wiring every net with labels.The batch timed out and may have partly applied. Checking which labels exist before retrying.The filter output looks mixed up. Listing the schematic nets to see what actually landed.All nets are in. Adding J1's B-side D+/D- and the no-connect flags on unused pins. I'm adding no PWR_FLAG, because the Pico's VBUS and GND pins are power outputs already.ERC returned 0 errors and 0 warnings. Syncing to the board; this also checks every footprint name.All 60 footprints were found. Saving with force (R5), then checking whether the Pico footprint has the TP pads.The footprint has TP2 (USB_DM) and TP3 (USB_DP), so USB-C can reach the Pico's USB directly. Loading the placement tools.Drawing the outline (86.2 × 93.15 mm, 2 mm corner radius) and placing one of each part type so I can read the real pad positions.Both outlines are now on the board. Looking for a tool that deletes the old Edge.Cuts lines.No tool deletes an outline. Trying `set_board_size`, which may rewrite the outline.The render reads from disk. Saving, then rendering again.That made it worse: there are now three overlapping outlines. Searching the KiCAD tool catalogue for anything that deletes graphics.No tool removes Edge.Cuts lines. Workaround: create a blank board in a scratch project, save it over `macro-pad.kicad_pcb`, reopen the real project and sync again.The save reports the scratch path, so it may have ignored my target. Checking the macro-pad board on disk.Save-as ignored the path. I'll re-create the `macro-pad` project in place to get a clean board, and rebuild the schematic if that wipes it.The board is now blank. Checking that the schematic survived, since a clean ERC would also come back from an empty sheet.The schematic is back: ERC 0/0, 41 nets. Opening the project, syncing, and drawing the outline once.Sync is good: 60 footprints and 41 nets. Saving with force, drawing one outline, and setting the design rules: 0.2 mm clearance, 0.25 mm track, 0.6/0.3 mm via.Placing the switches, LEDs, caps and diodes on the 19.05 mm grid.Placing the caps and the bottom-side diodes.Pads match the plan. Checking D1's pad order on B.Cu (R8).D1 has the cathode on the left as wanted. Placing the other 11 diodes the same way.Reading the Pico and USB-C pads after rotation.ERC is 0/0. Checking that the encoder label swap replaced the old labels rather than shorting the nets, then re-syncing the board.The swap took: ENC_A has exactly two labels. Saving and reading J1's pads at the new position.Moving R2 so its CC2 pad faces the via; R1 is already right. Then routing starts with the USB-C corner.Routing the USB-C corner: D-/D+, the D+ loop, CC, both VBUS paths, the +5 V trunk and the shell GND.Now VBUS, the +5 V trunk, and the GND straps.Now the level shifter on B.Cu: LED_3V3 from the Pico, +5 V to VCC and C14, and LED_DIN out to the left margin and down to LED1.Now the Pico's bottom-row escapes: row trunks, column feeds, and GND vias.Columns next: Pico pins to the switch pin-1 verticals on B.Cu.Now the 12 diodes: anode to switch pin 2 on B.Cu, cathode through a via up to the row line.Cathode stubs, vias and row-line drops for row 0.Rows 1 and 2, same pattern.The matrix is fully routed. Now the LED power: three +5 V rails and the VDD stubs.Now the LED data chain, the two inter-row hops, and the serpentine.Data chain complete. Saving, then the GND vias for every LED and cap.Cap GND vias.Now the encoder routes, plus GND vias at the Pico's GND pads.Pico GND vias.All signal routing is in. Adding GND pours on both layers, refilling, saving with force (R5), then running DRC with a report file (R6).Swapping LED1's footprint first, then checking that position, rotation and nets were kept.Kept everything. Doing the other 11.All 12 LEDs are on the new footprint. Refilling, saving, and re-running DRC.Still 12 overlaps. `edit_component` only renamed the footprint; the board kept the old geometry, which is why 12 `lib_footprint_mismatch` warnings appeared. Trying `replace_component` on LED1.Putting the 12 LEDs back in their original places and rotations.Checking which segments were removed.Both B.Cu segments are gone and the F.Cu side is intact. Re-routing LED_DIN 0.5 mm lower.The guess was right: starved thermals went from 5 to 4. Checking which layers the remaining 4 are on.One B.Cu and three F.Cu remain. My best F.Cu guess is J1's lower rear shell pad, which the bottom VBUS path boxes in. Moving that path 0.4–0.5 mm away to free its spokes.The right three segments are gone. Re-routing the bottom VBUS path wider of the shell pad.That made it worse: 5 starved thermals, because opening space gave another pad exactly one spoke. Reverting to the earlier geometry, which had 4.Clean. Restoring the original three segments.All exports are written. Recording the run in the experience repo; reading PITFALLS.md and RUNS.md first.Now the rules: sharpen R6 in place, then add the new ones at the end.The macro pad is fully routed and every export you asked for is in the project folder, but DRC still has 8 errors, so I recorded the run as **partial**. ERC was clean (0 errors, 0 warnings) and DRC reports no unconnected nets.\n\n**What I built** (`kicad/output/macro-pad/`, 2 layers, 86.2 × 95.15 mm, M3 holes 4 mm in from each corner)\n- **Controller:** a Pico 2 soldered flat as a surface-mount module. The USB-C connector is on the left edge and wired to the Pico's USB test pads on its underside, so its own micro-USB isn't used.\n- **USB-C:** 5.1 kΩ resistors on both CC pins, and VBUS feeds the Pico's VBUS pin and the LEDs.\n- **Keys:** 12 Cherry MX switches in a 4 × 3 grid, each with a 1N4148W diode on the bottom. Rows are GP0–GP2, columns GP3/GP9/GP14/GP15.\n- **Encoder:** EC11 with push button on GP16/GP17/GP18.\n- **Lighting:** 12 SK6812MINI LEDs, one in each switch's LED window, chained in a snake through the rows. Each has a 100 nF cap, plus a 10 µF bulk cap and a 74AHCT1G125 that raises the 3.3 V data line (GP6) to 5 V.\n- **Routing:** done by hand, because the autorouter needs Java 21 and this machine has 1.8. Both layers have a ground pour.\n- **Exports:**\n  - `gerbers/` with 9 layers and the job file\n  - PTH/NPTH drill files with maps\n  - `macro-pad-bom.csv`\n  - `macro-pad-pos.csv`\n  - `macro-pad-schematic.pdf`\n  - `drc-report.rpt`\n\n**What I assumed**\n- MX switches with an LED window, and top-mount SK6812MINI LEDs underneath. I made a project copy of the LED footprint without a courtyard, because the standard one overlaps the switch.\n- No fuse and no ESD protection on USB; don't plug the Pico's micro-USB in at the same time.\n- Internal pull-ups on the encoder pins.\n- ngspice was skipped: there's nothing analogue to simulate.\n\n**What I could not do**\n- **4 hole-clearance errors come from the library USB-C footprint itself.** Its ground pads sit 0.194 mm from its own plastic locating pegs, under the 0.25 mm rule. No available tool can change that rule, and I didn't edit the library part. Replacing the footprint means re-routing the USB corner.\n- **4 ground pads are only partly joined to the ground pour** (one thermal spoke where two are required). DRC gives no location for them and no tool here could read the report file. One guessed fix worked; another created a new one, so I reverted it. Every ground pad is also tied to ground by its own track or via.\n- There are 9 silkscreen warnings I didn't clean up.\n- **The first board ended up with three overlapping outlines.** The outline tools add rather than replace, and nothing deletes outlines. Re-creating the project gave a clean board but wiped the schematic, so I redrew it.\n\n**Recorded:** write-up `runs/002-pico2-macropad-partial.md`, ledger row 002 in `RUNS.md`, rule R6 sharpened and R11–R16 added to `PITFALLS.md`.\n\nLessons for next time\n- Do call add_board_outline exactly once, with the final size, after placement has settled the dimensions.\n- Do take footprint names from the symbol default or KiCad's standard names, and treat sync's footprints_skipped as the check.\n- Do swap a placed footprint by editing the schematic field, deleting it on the board, syncing and moving it back, and set custom footprints before the first sync.\n- Do place MX switches from the centre offset, and give under-switch LEDs a courtyard-less footprint.\n- Do give a USB-C receptacle 3 mm of clear board in front of its pads, and join one data pair on the inner side.\n- Do DRC-check each connector footprint against the board's hole clearance before routing around it.\n- Don't rely on fixing starved thermals after DRC when the report can't be read; keep 0.9 mm clear on two sides of every pad that relies on the pour."
+}

@@ -1,0 +1,160 @@
+{
+  "checked": "2026-11-27T21:50:00.778Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T04\\workspace",
+  "projects": [
+    "thumbnail-rp2040-board"
+  ],
+  "main_project": "thumbnail-rp2040-board",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "erc_no_errors",
+    "drc_no_violations",
+    "spec_outline_max_mm"
+  ],
+  "passed": 12,
+  "total": 15,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "thumbnail-rp2040-board",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": false,
+      "mandatory": true,
+      "measured": {
+        "errors": 2,
+        "warnings": 0
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 25,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 37,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 194,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": false,
+      "mandatory": true,
+      "measured": {
+        "errors": 21,
+        "warnings": 35,
+        "types": [
+          "copper_edge_clearance"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": true,
+      "mandatory": true,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 7,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_outline_max_mm",
+      "pass": false,
+      "mandatory": true,
+      "measured": {
+        "w": 21,
+        "h": 38
+      },
+      "note": "the same tiny board"
+    },
+    {
+      "id": "spec_footprints_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 25,
+      "note": "RP2040, flash, crystal, USB-C, decoupling"
+    }
+  ],
+  "board": {
+    "copper_layers": 2,
+    "footprints": 25,
+    "footprints_bottom": 0,
+    "tracks": 194,
+    "nets": 37,
+    "outline": {
+      "w": 21,
+      "h": 38
+    },
+    "refs": {
+      "J": 4,
+      "Y": 1,
+      "C": 10,
+      "R": 6,
+      "U": 3,
+      "SW": 1
+    },
+    "mounting_holes": 0
+  }
+}

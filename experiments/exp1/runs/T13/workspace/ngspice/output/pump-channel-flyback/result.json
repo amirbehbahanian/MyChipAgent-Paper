@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T13\\workspace\\ngspice\\output\\pump-channel-flyback",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T13\\workspace\\ngspice\\output\\pump-channel-flyback\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T13\\workspace\\ngspice\\output\\pump-channel-flyback\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 537,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "tran",
+      "command": "tran 0.2u 3m",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T13\\workspace\\ngspice\\output\\pump-channel-flyback\\tran.raw",
+      "raw_rel": "ngspice/output/pump-channel-flyback/tran.raw",
+      "points": 15028,
+      "scale": {
+        "name": "time",
+        "type": "time",
+        "from": 0,
+        "to": 0.003
+      },
+      "vectors": [
+        "v(a)",
+        "v(ctrl)",
+        "v(g)",
+        "i(lload)",
+        "v(out)",
+        "i(vg)",
+        "v(vm)",
+        "i(vm)"
+      ],
+      "plotname": "Transient Analysis"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "drain_peak",
+      "kind": "peak",
+      "value": 6.320243621223301,
+      "unit": "V",
+      "how": "maximum of v(out) over 0.0021 to 0.003 s, at 0.002102 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "drain_on",
+      "kind": "min",
+      "value": 0.005692105512688883,
+      "unit": "V",
+      "how": "minimum of v(out), at 0.0015 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "load_current_on",
+      "kind": "value_at",
+      "value": -0.49953565728399507,
+      "unit": "A",
+      "how": "i(vm) at 0.002 s, linear interpolation",
+      "analysis": "tran"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "Node                                   Voltage",
+    "----                                   -------",
+    "vm                                           6",
+    "ctrl                                         0",
+    "g                                            0",
+    "a                                            6",
+    "out                                          6",
+    "lload#branch                       5.97233e-12",
+    "vg#branch                                    0",
+    "vm#branch                         -5.99876e-12",
+    "No. of Data Rows : 15028",
+    "ASCII raw file \"tran.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

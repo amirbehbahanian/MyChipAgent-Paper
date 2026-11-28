@@ -7,14 +7,16 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
 
 ## Where we are
 
-- **Phase:** experiment 1 training. The pilot `T01` ran on 2026-11-27 and came out `full`
-  after two harness fixes (see the changelog and the plan's "Changes after the first run").
-- **Next action:** training `T02` to `T15`. Close the IDE window, then
-  `node scripts/run-next.mjs --exp exp1 --all` (about 35 minutes and $12 per run at T01's pace).
-- **Runs done:** 1 of 45 (experiment 1). Experiment 2 not scheduled.
-- **Spent so far:** $11.63, 36 minutes of runs.
-- **Last session:** 2026-11-27, Claude with Amir. Trace copy added to the runner; T01 run;
-  checker net count and the path scrub fixed. Before that, 2026-11-07: docs, scripts, cases,
+- **Phase:** experiment 1 training is done (15 of 15) and the library is frozen. The 30 test
+  runs have not started.
+- **Next action:** the test runs in schedule order, starting with `E09` (experience, ai-camera).
+  Close the IDE window, then `node scripts/run-next.mjs --exp exp1 --all`. Before that, Amir
+  decides on the two open points in the changelog of 2026-11-28 (the rules cut, T14's cost).
+- **Runs done:** 15 of 45 (experiment 1). Experiment 2 not scheduled.
+- **Spent so far:** $134.25 reported, plus T14 whose cost the IDE did not report; 542 minutes
+  of runs.
+- **Last session:** 2026-11-27 into 2026-11-28, Claude with Amir. Trace copy added to the
+  runner; T01 run; checker net count and the path scrub fixed; T02 to T15 run in one series. Before that, 2026-11-07: docs, scripts, cases,
   split and schedule written and committed at `acf768e`.
 
 ## How to pick up
@@ -58,9 +60,13 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
       whole run folder). No change to the timeout or the prompts
 - [x] `--rescrub T01` run and `node scripts/scrub.mjs` clean (2026-11-27, 6 files changed; the first
       attempt was blocked by a permission prompt, Amir asked for a retry)
-- [ ] Training `T02` to `T15`
-- [ ] Library frozen: `experiments/exp1/library/kicad/` and `SHA256SUMS` exist; rule count and
-      ledger rows noted here; size against the 24,000-character cut noted
+- [x] Training `T02` to `T15`, 2026-11-27 19:52 UTC to 2026-11-28 04:20 UTC, in one series:
+      8 full, 7 partial over all 15. T14 hit the 90-minute clock and did not record itself
+- [x] Library frozen: `experiments/exp1/library/kicad/` (17 files: README, RUNS, PITFALLS and 14
+      write-ups) and `SHA256SUMS`; hash `a0efe12cf4bf...`; 53 rules; 14 ledger rows. The rules
+      section is 28,646 characters against the IDE's 24,000-character cut, so the prompt shows
+      R1 to R43 whole, R44 cut mid-way, and not R45 to R53 (the agent can still read them with
+      `experience_read`)
 - [ ] Test runs, 30, in schedule order (`E09 B09 B01 E01 ...`)
 - [ ] `results/exp1-summary.md` and `results/exp1-runs.csv`
 - [ ] Figure script and figures
@@ -86,6 +92,8 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
 | T01, train, usb-native-small-board | `full` 15/15, 36.2 min, $11.63, 420 tool calls, 202 k tokens out, 22.4 M cache read, 387 k cache write | `experiments/exp1/ledger.md` row 1 |
 | Experience after T01 | 4 files, hash `5035a89aa824...`, 10 rules | `experiments/exp1/library/after-T01/` |
 | Freerouting on this machine | Not available (Java 1.8, needs 21; no Docker). The agent hand-routes | T01 trace and write-up |
+| Training, 15 runs | 8 full, 7 partial; 542 min; $134.25 for 14 runs, T14 not reported | `results/exp1-summary.md` |
+| Frozen library | 17 files, 53 rules, rules section 28,646 characters, hash `a0efe12cf4bf...` | `experiments/exp1/library/kicad/` |
 
 ## Changelog
 
@@ -131,3 +139,19 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   spelling in the trace; the runner now scrubs every text file of the run folder after each run
   (`scrubbed_files` in the row) and has a `--rescrub <id>` command; the pre-commit scrub reads
   every text file. `--rescrub T01` ran on Amir's retry: 6 files changed, scrub clean.
+- **2026-11-28. Training done.** T02 to T15 ran in one series from 19:52 UTC to 04:20 UTC with
+  no machine failure. Over all 15: 8 full (T01, T05, T06, T08, T11, T12, T13, T15) and 7
+  partial (T02, T03, T04, T07, T09, T10, T14), mostly on DRC errors or unconnected items; T04
+  also failed ERC and its outline limit, T10 its gerbers. 14 runs recorded themselves (3 to 12
+  experience writes each). Two points for the paper, and for Amir before the test runs:
+  1. **T14 (ct-scanner-data-acquisition) hit the 5,400 s clock.** The IDE stopped it with "The
+     time budget ran out", wrote no cost (no tokens, no dollars, in the report or the trace) and
+     the agent never reached its write-up, so T14 left nothing in the library. The run stands
+     as partial (9 of 15 checks). Its cost is a gap in the record; the plan's limits section
+     should say so.
+  2. **The frozen rules exceed the IDE's prompt cut.** 53 rules, 28,646 characters against
+     24,000: the system prompt carries R1 to R43, part of R44, then "cut here: read PITFALLS.md
+     for the rest". R45 to R53 reach the agent only if it reads the file. The plan foresaw this
+     and says the paper reports which rules were cut; no change is needed unless Amir wants one.
+  The library was frozen automatically after T15 with `SHA256SUMS`; `library/after-T01` to
+  `after-T15` show its growth. Scrub clean. Nothing committed since `633396d`.

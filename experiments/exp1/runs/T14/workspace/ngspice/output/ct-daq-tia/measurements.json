@@ -1,0 +1,69 @@
+{
+  "ngspice": [],
+  "computed": [
+    {
+      "name": "transimpedance_dc_dB",
+      "kind": "dc_gain_db",
+      "value": 119.99998961938785,
+      "unit": "dB",
+      "how": "|v(out)| in dB at the lowest frequency, 10 Hz",
+      "analysis": "ac"
+    },
+    {
+      "name": "tia_bw",
+      "kind": "bandwidth_3db",
+      "value": 15967.32004320775,
+      "unit": "Hz",
+      "how": "first frequency where |v(out)| falls 3 dB below 120 dB (its low-frequency value), linear interpolation",
+      "analysis": "ac"
+    },
+    {
+      "name": "tia_peak_dB",
+      "kind": "peak_gain_db",
+      "value": 119.99998961938785,
+      "unit": "dB",
+      "how": "maximum of |v(out)| in dB, at 10 Hz",
+      "analysis": "ac"
+    },
+    {
+      "name": "prefilter_100k_dB",
+      "kind": "gain_at",
+      "value": -1.8884999713106603,
+      "unit": "dB",
+      "how": "|v(va)| in dB at 100000 Hz, interpolated in log frequency",
+      "analysis": "ac"
+    },
+    {
+      "name": "prefilter_1M_dB",
+      "kind": "gain_at",
+      "value": -45.239011754464514,
+      "unit": "dB",
+      "how": "|v(va)| in dB at 1.000e+6 Hz, interpolated in log frequency",
+      "analysis": "ac"
+    },
+    {
+      "name": "out_before_step",
+      "kind": "value_at",
+      "value": 1.249998750001154,
+      "unit": "V",
+      "how": "v(out) at 9.000e-4 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "out_at_1uA",
+      "kind": "value_at",
+      "value": 0.2499997500001996,
+      "unit": "V",
+      "how": "v(out) at 0.005 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "step_fall",
+      "kind": "fall_time",
+      "value": 0.00002183670737797858,
+      "unit": "s",
+      "how": "90 to 10 percent fall of v(out) (1.15 to 0.35 V), edge 1: 0.001002 to 0.001023 s",
+      "analysis": "tran"
+    }
+  ]
+}

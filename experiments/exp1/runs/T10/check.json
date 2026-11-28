@@ -1,0 +1,156 @@
+{
+  "checked": "2026-11-28T00:18:03.404Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\T10\\workspace",
+  "projects": [
+    "wearable-transcription-device"
+  ],
+  "main_project": "wearable-transcription-device",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "export_gerbers"
+  ],
+  "passed": 13,
+  "total": 15,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "wearable-transcription-device",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 26,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 19,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 106,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 33,
+        "types": []
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": true,
+      "mandatory": true,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": false,
+      "mandatory": true,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_footprints_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 26,
+      "note": "ESP32-S3, microphone, charger, button"
+    },
+    {
+      "id": "spec_outline_max_mm",
+      "pass": false,
+      "mandatory": false,
+      "measured": {
+        "w": 130.91,
+        "h": 140.66
+      },
+      "note": "small and worn on the body"
+    }
+  ],
+  "board": {
+    "copper_layers": 2,
+    "footprints": 26,
+    "footprints_bottom": 0,
+    "tracks": 106,
+    "nets": 19,
+    "outline": {
+      "w": 130.91,
+      "h": 140.66
+    },
+    "refs": {
+      "R": 8,
+      "C": 8,
+      "D": 2,
+      "J": 2,
+      "U": 4,
+      "SW": 2
+    },
+    "mounting_holes": 0
+  }
+}
