@@ -8,8 +8,8 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
 ## Where we are
 
 - **Phase:** experiment 1 test runs under way on 0.1.2. 22 of 30 done at 2026-11-28 21:00 UTC;
-  B03 running; the `--all` loop continues in schedule order.
-- **Next action:** let the loop finish (E13, B13, E10, B10, E08, B08, E02, B02 after B03). If it
+  B13 running; the `--all` loop continues in schedule order.
+- **Next action:** let the loop finish (E13, E10, B10, B08, E08, E02, B02 after B13). If it
   stopped, run `node scripts/run-next.mjs --exp exp1 --all` with the IDE window closed. Then
   `node scripts/exp1/summarise.mjs`, scrub, and update this file.
 - **Runs done:** 37 of 45 (15 training, 22 test). Experiment 2 not scheduled.
