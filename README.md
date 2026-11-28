@@ -65,17 +65,22 @@ beside it:
 - Source commit, build tag and installer hash are in the release notes and below.
 
 Two versions were used. Experiment 1's training runs ran on 0.1.0; its test runs, and
-everything after, run on 0.1.1. The only differences: 0.1.1 carries 32,000 characters of
-experience rules in the system prompt instead of 24,000, and has its own app icon
-(`docs/plan-experiment-1.md`, "Changes after the first run").
+everything after, run on 0.1.2. The only differences: 0.1.2 carries up to 100,000 characters
+of experience rules in the system prompt instead of 24,000, and has its own app icon
+(`docs/plan-experiment-1.md`, "Changes after the first run"). A 0.1.1 with a 32,000 cut was
+built and installed the same evening and replaced before any run; it is listed for completeness.
 
-| Item | 0.1.0 | 0.1.1 |
-|---|---|---|
-| Built | 2026-11-07 | 2026-11-28 |
-| Source repo commit (the private `MyChipAgent` repo) | `6ff453d` | `ed683c1` (the code the installers were built from; its docs gained the hash table after the build) |
-| Public installer SHA256 | `7f5181971bbbeddf3ab930b3c6681298d33a63cccb1de2b9e08230648fca1020` (329,660,299 bytes) | `5f7d4200146d52de2869f9b5240064a0991ef6ff232d048b2e909db7c7e22c02` (330,080,514 bytes) |
-| Research installer SHA256 | `d0edeae1ba66dc9be469cefa884cd40cd1dec514e87aa5cc56f8544b8c1adb53` (329,660,332 bytes) | `7b1b45b16d0b21b94f027208015f12d42f41d4e770d80b8d49f38f368d341474` (330,080,501 bytes) |
-| Installed research `Pallas14.exe` SHA256 | `8bd371687df9ea36312a0d5a347d5ac05379e6652c8c8ff4f132e1d6fedc3e00` | `eaf60f131243d110e259133aaa6bf259172a23b2571689aa658b492a01fdf7dc` |
+| Item | 0.1.0 (training) | 0.1.1 (not used) | 0.1.2 (test runs) |
+|---|---|---|---|
+| Built | 2026-11-07 | 2026-11-28 | 2026-11-28 |
+| Rules cut in the prompt | 24,000 characters | 32,000 | 100,000 |
+| Source repo commit (the private `MyChipAgent` repo) | `6ff453d` | `ed683c1` | `f11aa90` |
+| Public installer SHA256 | `7f5181971bbbeddf3ab930b3c6681298d33a63cccb1de2b9e08230648fca1020` (329,660,299 bytes) | `5f7d4200146d52de2869f9b5240064a0991ef6ff232d048b2e909db7c7e22c02` | `f29a29143931c3d80070129b97134f4f9cae6572807f1472bf2cbedba35812e9` (330,080,634 bytes) |
+| Research installer SHA256 | `d0edeae1ba66dc9be469cefa884cd40cd1dec514e87aa5cc56f8544b8c1adb53` (329,660,332 bytes) | `7b1b45b16d0b21b94f027208015f12d42f41d4e770d80b8d49f38f368d341474` | `011ebe12100e38de4e248fdf313ce06364691da7f94ddd1eb2f5b618569a6510` (330,080,619 bytes) |
+| Installed research `Pallas14.exe` SHA256 | `8bd371687df9ea36312a0d5a347d5ac05379e6652c8c8ff4f132e1d6fedc3e00` | `eaf60f131243d110e259133aaa6bf259172a23b2571689aa658b492a01fdf7dc` | `fe0a15165f98bc1d2e1a125e92d58ddcdd67987214925f16e5dd4ea4d8049d1c` |
+
+The installers were built from each commit's code; the commit's docs gained the hash table
+after the build.
 
 ## What the installer bundles, and under what terms
 

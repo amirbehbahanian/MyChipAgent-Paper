@@ -19,7 +19,7 @@ board more often than the same agent with an empty experience repo.
 
 | Item | Value |
 |---|---|
-| The app | Pallas14 research build, installed at `%LOCALAPPDATA%\Programs\Pallas14\`. Training ran on 0.1.0 (the private repo's commit `6ff453d`); the test runs on 0.1.1 (see "Changes after the first run", 2026-11-28) |
+| The app | Pallas14 research build, installed at `%LOCALAPPDATA%\Programs\Pallas14\`. Training ran on 0.1.0 (the private repo's commit `6ff453d`); the test runs on 0.1.2 (see "Changes after the first run", 2026-11-28) |
 | How a run goes | `Pallas14.exe --run <run.json>`, headless, through the window's own backend. One turn: the agent cannot ask and be answered |
 | Model | `claude-opus-5-5` through Amir's Claude sign-in. One model for the whole experiment |
 | KiCAD | 10.0.7, installed by the IDE; `kicad-cli` 10.0.7 runs the acceptance tests |
@@ -193,9 +193,9 @@ clusters, the split) are in `results/figures/` from `scripts/exp1/figures.py`.
 - Training depends on the agent recording its own run when asked. A run that does not record
   is kept and counted; the library is whatever the 15 runs left.
 - The IDE cuts the pasted rules at a fixed length: 24,000 characters in 0.1.0, which the
-  training runs used, and 32,000 in 0.1.1, which the test runs use. The frozen library is 28,646
-  characters, so under 0.1.0 the last 9 of its 53 rules were not in the prompt; under 0.1.1 all
-  are. Training and test therefore ran on two builds; see "Changes after the first run".
+  training runs used, and 100,000 in 0.1.2, which the test runs use. The frozen library is
+  28,646 characters, so under 0.1.0 the last 9 of its 53 rules were not in the prompt; under
+  0.1.2 all are. Training and test therefore ran on two builds; see "Changes after the first run".
 - T14 hit the 5,400-second clock. The IDE wrote no cost for it, so its tokens and dollars are
   missing from the record, and it left no write-up in the library.
 - The 200-turn budget per message is the IDE's, not the experiment's. If it binds, it binds
@@ -240,3 +240,8 @@ split, the prompts or the run files.
   0.1.0; while the library was under 24,000 characters (through T12) the two builds behave the
   same, and in T13 to T15 the training agents saw a cut rules list. Each ledger row records the
   version and exe hash it ran on.
+- **2026-11-28, later, still before any test run. The app is 0.1.2.** 0.1.1's 32,000 was the
+  agent's pick; Amir had proposed 100,000 and corrected it. 0.1.2 differs from 0.1.1 only in the
+  cut, 100,000 characters. For this library the two give the same prompt, since 28,646
+  characters fits both. No run used 0.1.1. The test runs use 0.1.2; everything said above about
+  0.1.1 holds for 0.1.2.

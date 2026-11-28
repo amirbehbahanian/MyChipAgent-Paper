@@ -10,10 +10,10 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
 - **Phase:** experiment 1 training is done (15 of 15) and the library is frozen. The 30 test
   runs have not started.
 - **Next action:** the 30 test runs in schedule order, starting with `E09` (experience,
-  ai-camera), on the installed 0.1.1. Close the IDE window, then
-  `node scripts/run-next.mjs --exp exp1 --all`. The first ledger row should show version 0.1.1
-  and exe hash `eaf60f131243...`. Both open points of 2026-11-28 are settled: the rules cut is
-  raised in 0.1.1, T14's missing cost is a stated limit in the plan.
+  ai-camera), on the installed 0.1.2. Close the IDE window, then
+  `node scripts/run-next.mjs --exp exp1 --all`. The first ledger row should show version 0.1.2
+  and exe hash `fe0a15165f98...`. Both open points of 2026-11-28 are settled: the rules cut is
+  raised in 0.1.2 to 100,000 characters, T14's missing cost is a stated limit in the plan.
 - **Runs done:** 15 of 45 (experiment 1). Experiment 2 not scheduled.
 - **Spent so far:** $134.25 reported, plus T14 whose cost the IDE did not report; 542 minutes
   of runs.
@@ -167,3 +167,10 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   "Changes after the first run" say training ran on 0.1.0 and the test runs use 0.1.1; the
   README has both versions' hashes. The private repo's change is committed as `ed683c1`,
   named in the README as the source of 0.1.1.
+- **2026-11-28, later still. Pallas14 0.1.2.** Amir had proposed a 100,000-character cut; the
+  agent built 32,000 without asking which he meant, and he corrected it. 0.1.2 sets
+  `RULES_PROMPT_MAX_CHARS` to 100,000 and changes nothing else. Check script PASS, both
+  installers rebuilt (research `011ebe12...`, public `f29a2914...`) and copied to `installer/`,
+  research installed over 0.1.1 in 226 s, installed exe `fe0a1516...`, `--smoke` passed. No run
+  used 0.1.1. The plan, README and this file now name 0.1.2 for the test runs. Committed
+  in the private repo as `f11aa90`, named in the README as the source of 0.1.2.
