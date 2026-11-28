@@ -1,0 +1,38 @@
+** Drc report for matter-radio-board.kicad_pcb **
+** Created on 2026-11-28T13:52:42 **
+** Report includes: Errors, Warnings **
+
+** Found 4 DRC violations **
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(120.9100 mm, 124.0600 mm): Segment of U2 on F.Silkscreen
+    @(119.6000 mm, 124.5700 mm): Reference field of C1
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(119.6000 mm, 124.5700 mm): Reference field of C1
+    @(119.0900 mm, 124.0600 mm): Segment of U2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(122.5000 mm, 129.5000 mm): Reference field of J1
+    @(123.3500 mm, 130.4000 mm): Pad 2 [GND] of SW1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(124.9800 mm, 122.3000 mm): Reference field of C2
+    @(125.0750 mm, 121.3500 mm): Pad 1 [+3V3] of R1 on F.Cu
+
+** Found 1 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(123.3500 mm, 126.6000 mm): Pad 1 [RESET_N] of SW1 on F.Cu
+    @(127.5000 mm, 116.3000 mm): Track [RESET_N] on F.Cu, length 10.3000 mm
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

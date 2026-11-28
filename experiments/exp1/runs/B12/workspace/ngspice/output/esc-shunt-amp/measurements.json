@@ -1,0 +1,37 @@
+{
+  "ngspice": [],
+  "computed": [
+    {
+      "name": "isense_at_40A",
+      "kind": "value_at",
+      "value": 0.9715311086656314,
+      "unit": "V",
+      "how": "v(isense) at 4.000e-4 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "rtn_to_battery_pad",
+      "kind": "value_at",
+      "value": 0.03200000599707673,
+      "unit": "V",
+      "how": "v(rtn) at 4.000e-4 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "gnd_copper_drop",
+      "kind": "value_at",
+      "value": 0.01200000599707673,
+      "unit": "V",
+      "how": "v(gk) at 4.000e-4 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "isense_rise",
+      "kind": "rise_time",
+      "value": 0.00005584228007652295,
+      "unit": "s",
+      "how": "10 to 90 percent rise of v(isense) (0.09715 to 0.8744 V, swing 0 to 0.9715), edge 1: 1.137e-4 to 1.695e-4 s",
+      "analysis": "tran"
+    }
+  ]
+}

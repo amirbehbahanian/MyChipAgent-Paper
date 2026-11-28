@@ -1,0 +1,45 @@
+{
+  "ngspice": [],
+  "computed": [
+    {
+      "name": "vout_avg",
+      "kind": "average",
+      "value": 4.845220350091584,
+      "unit": "V",
+      "how": "time-weighted mean of v(vout) (trapezoidal) over 0.0029 to 0.003 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "vout_ripple",
+      "kind": "peak_to_peak",
+      "value": 0.0033507175255333976,
+      "unit": "V",
+      "how": "max minus min of v(vout) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_ripple",
+      "kind": "peak_to_peak",
+      "value": 0.579353391928018,
+      "unit": "A",
+      "how": "max minus min of i(l1) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_peak",
+      "kind": "peak",
+      "value": 1.258864856728674,
+      "unit": "A",
+      "how": "maximum of i(l1) over 0.0029 to 0.003 s, at 0.002947 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "fb_avg",
+      "kind": "average",
+      "value": 0.7777239727273704,
+      "unit": "V",
+      "how": "time-weighted mean of v(fb) (trapezoidal) over 0.0029 to 0.003 s",
+      "analysis": "tran"
+    }
+  ]
+}

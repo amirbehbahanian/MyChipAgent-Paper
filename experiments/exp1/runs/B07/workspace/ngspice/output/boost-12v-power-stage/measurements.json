@@ -1,0 +1,77 @@
+{
+  "ngspice": [],
+  "computed": [
+    {
+      "name": "vout_avg",
+      "kind": "average",
+      "value": 11.486200595026036,
+      "unit": "V",
+      "how": "time-weighted mean of v(vout) (trapezoidal) over 0.0055 to 0.006 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "vout_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 0.11330186780518048,
+      "unit": "V",
+      "how": "max minus min of v(vout) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_avg",
+      "kind": "average",
+      "value": 4.8003815217512065,
+      "unit": "A",
+      "how": "time-weighted mean of i(vl) (trapezoidal) over 0.0055 to 0.006 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 1.3977071848969436,
+      "unit": "A",
+      "how": "max minus min of i(vl) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_peak_steady",
+      "kind": "peak",
+      "value": 5.498591610891935,
+      "unit": "A",
+      "how": "maximum of i(vl) over 0.0055 to 0.006 s, at 0.005732 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_peak_startup",
+      "kind": "peak",
+      "value": 26.78102470463296,
+      "unit": "A",
+      "how": "maximum of i(vl) over 0 to 0.006 s, at 1.353e-4 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "isupply_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 0.02097826721706042,
+      "unit": "A",
+      "how": "max minus min of i(vsrc) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "vin_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 0.019151332181991165,
+      "unit": "V",
+      "how": "max minus min of v(vin) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "sw_peak",
+      "kind": "peak",
+      "value": 11.99666237768819,
+      "unit": "V",
+      "how": "maximum of v(sw) over 0.0055 to 0.006 s, at 0.00554 s",
+      "analysis": "tran"
+    }
+  ]
+}

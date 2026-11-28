@@ -1,0 +1,30 @@
+5V to 12V 2A boost power stage, open loop D=0.62 at 400 kHz (generic models)
+VS src 0 DC 5
+RSRC src srcl 15m
+LSRC srcl vin 50n
+CIN1 vin cin1 30u
+RCIN1 cin1 0 2m
+CIN3 vin cin3 100u
+RCIN3 cin3 0 25m
+L1 vin lx 4.7u ic=5.8
+RL1 lx sw 10m
+VG drv 0 PULSE(0 5 0 10n 10n 1.54u 2.5u)
+RG drv gate 2.2
+M1 sw gate isen isen NMOD
+.model NMOD VDMOS(Rd=3m Rs=1m Vto=1.5 Kp=60 Cgdmax=0.5n Cgdmin=0.05n Cgs=1.8n Ksubthres=0.1 Rb=5m Is=1e-12)
+RSENSE isen 0 15m
+D1 sw out DSCH
+.model DSCH D(Is=50u N=1.1 Rs=8m Cjo=1.2n Bv=45)
+COUT1 out co1 30u ic=12
+RCO1 co1 0 1.5m
+COUT2 out co2 100u ic=12
+RCO2 co2 0 25m
+RLOAD out 0 6
+.control
+set filetype=ascii
+set noaskquit
+tran 10n 3m 0 10n uic
+write tran.raw
+quit
+.endc
+.end

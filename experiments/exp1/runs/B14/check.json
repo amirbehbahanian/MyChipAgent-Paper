@@ -1,0 +1,150 @@
+{
+  "checked": "2026-11-28T09:41:38.978Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B14\\workspace",
+  "projects": [
+    "interface-tool"
+  ],
+  "main_project": "interface-tool",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "drc_no_violations",
+    "drc_no_unconnected"
+  ],
+  "passed": 12,
+  "total": 14,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "interface-tool",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 71
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 65,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 55,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 200,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": false,
+      "mandatory": true,
+      "measured": {
+        "errors": 4,
+        "warnings": 67,
+        "types": [
+          "hole_clearance"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": false,
+      "mandatory": true,
+      "measured": 2,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 9,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_footprints_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 65,
+      "note": "level shifters, FPGA, USB-C"
+    }
+  ],
+  "board": {
+    "copper_layers": 4,
+    "footprints": 65,
+    "footprints_bottom": 2,
+    "tracks": 200,
+    "nets": 55,
+    "outline": {
+      "w": 66,
+      "h": 46
+    },
+    "refs": {
+      "U": 12,
+      "R": 27,
+      "C": 19,
+      "F": 1,
+      "D": 2,
+      "X": 1,
+      "J": 3
+    },
+    "mounting_holes": 0
+  }
+}

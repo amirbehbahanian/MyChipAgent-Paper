@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B12\\workspace\\ngspice\\output\\esc-shunt-amp",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B12\\workspace\\ngspice\\output\\esc-shunt-amp\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B12\\workspace\\ngspice\\output\\esc-shunt-amp\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 63,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "tran",
+      "command": "tran 0.2u 600u",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B12\\workspace\\ngspice\\output\\esc-shunt-amp\\tran.raw",
+      "raw_rel": "ngspice/output/esc-shunt-amp/tran.raw",
+      "points": 3021,
+      "scale": {
+        "name": "time",
+        "type": "time",
+        "from": 0,
+        "to": 0.0006
+      },
+      "vectors": [
+        "v(ampn)",
+        "v(ampout)",
+        "v(ampp)",
+        "i(eout)",
+        "v(gk)",
+        "v(isense)",
+        "v(rtn)",
+        "v(x)"
+      ],
+      "plotname": "Transient Analysis"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "isense_at_40A",
+      "kind": "value_at",
+      "value": 0.9715311086656314,
+      "unit": "V",
+      "how": "v(isense) at 4.000e-4 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "rtn_to_battery_pad",
+      "kind": "value_at",
+      "value": 0.03200000599707673,
+      "unit": "V",
+      "how": "v(rtn) at 4.000e-4 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "gnd_copper_drop",
+      "kind": "value_at",
+      "value": 0.01200000599707673,
+      "unit": "V",
+      "how": "v(gk) at 4.000e-4 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "isense_rise",
+      "kind": "rise_time",
+      "value": 0.00005584228007652295,
+      "unit": "s",
+      "how": "10 to 90 percent rise of v(isense) (0.09715 to 0.8744 V, swing 0 to 0.9715), edge 1: 1.137e-4 to 1.695e-4 s",
+      "analysis": "tran"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "Node                                   Voltage",
+    "----                                   -------",
+    "rtn                                          0",
+    "gk                                           0",
+    "ampp                                         0",
+    "ampn                                         0",
+    "ampout                                       0",
+    "x                                            0",
+    "isense                                       0",
+    "eout#branch                                  0",
+    "No. of Data Rows : 3021",
+    "ASCII raw file \"tran.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

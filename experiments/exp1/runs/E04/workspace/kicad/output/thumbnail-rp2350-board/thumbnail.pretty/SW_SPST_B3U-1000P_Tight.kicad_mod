@@ -1,0 +1,56 @@
+(footprint "SW_SPST_B3U-1000P_Tight"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Omron B3U-1000P 3.0x2.5 mm tact switch, KiCad land pattern, courtyard at the body edge (y) for dense boards")
+
+  (property "Reference" "REF**" (at 0 -1.8 0)
+    (layer "F.SilkS")
+    (uuid "4a25008c-9153-45b5-b899-1c8d5c1af585")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "SW_SPST_B3U-1000P_Tight" (at 0 1.8 0)
+    (layer "F.Fab")
+    (uuid "2b740d13-cede-49b7-af31-5b1e9bce29e8")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "e545273e-6614-410a-b666-42763084bb42")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -2.3 -1.3)
+    (end 2.3 1.3)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "f585a004-202c-46b5-95ae-944464404c44")
+  )
+
+  (fp_rect
+    (start -1.5 -1.25)
+    (end 1.5 1.25)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "a1e87fe0-9598-4f62-b206-dc4b6608f027")
+  )
+
+  (pad "1" smd rect
+    (at -1.7 0)
+    (size 0.9 1.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "7640870b-cb30-48eb-8ed3-4247b91c3d5a")
+  )
+
+  (pad "2" smd rect
+    (at 1.7 0)
+    (size 0.9 1.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "9dddf1da-38f2-498a-a326-d7f3b5947ba8")
+  )
+
+)

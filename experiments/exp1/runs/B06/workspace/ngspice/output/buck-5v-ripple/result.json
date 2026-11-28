@@ -1,0 +1,98 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B06\\workspace\\ngspice\\output\\buck-5v-ripple",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B06\\workspace\\ngspice\\output\\buck-5v-ripple\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B06\\workspace\\ngspice\\output\\buck-5v-ripple\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 1727,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "tran",
+      "command": "tran 10n 3m 0 10n",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B06\\workspace\\ngspice\\output\\buck-5v-ripple\\tran.raw",
+      "raw_rel": "ngspice/output/buck-5v-ripple/tran.raw",
+      "points": 348007,
+      "scale": {
+        "name": "time",
+        "type": "time",
+        "from": 0,
+        "to": 0.003
+      },
+      "vectors": [
+        "v(vout)",
+        "v(sw)",
+        "v(fb)",
+        "i(l1)"
+      ],
+      "plotname": "Transient Analysis"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "vout_avg",
+      "kind": "average",
+      "value": 4.845220350091584,
+      "unit": "V",
+      "how": "time-weighted mean of v(vout) (trapezoidal) over 0.0029 to 0.003 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "vout_ripple",
+      "kind": "peak_to_peak",
+      "value": 0.0033507175255333976,
+      "unit": "V",
+      "how": "max minus min of v(vout) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_ripple",
+      "kind": "peak_to_peak",
+      "value": 0.579353391928018,
+      "unit": "A",
+      "how": "max minus min of i(l1) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_peak",
+      "kind": "peak",
+      "value": 1.258864856728674,
+      "unit": "A",
+      "how": "maximum of i(l1) over 0.0029 to 0.003 s, at 0.002947 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "fb_avg",
+      "kind": "average",
+      "value": 0.7777239727273704,
+      "unit": "V",
+      "how": "time-weighted mean of v(fb) (trapezoidal) over 0.0029 to 0.003 s",
+      "analysis": "tran"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "sw                                 9.44969e-07",
+    "lx                                 9.44969e-07",
+    "vout                               9.39333e-07",
+    "c4n                                          0",
+    "c5n                                          0",
+    "fb                                 1.50776e-07",
+    "l1#branch                          1.87882e-07",
+    "vg2#branch                                   0",
+    "vg1#branch                                   0",
+    "vin#branch                            -1.2e-05",
+    "No. of Data Rows : 348007",
+    "ASCII raw file \"tran.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

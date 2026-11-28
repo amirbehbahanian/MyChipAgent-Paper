@@ -19,3 +19,25 @@ One row per run, in the order they ran. Written by scripts/run-next.mjs from led
 | 13 | T13 | soft-robot-air-pump-driver | train | 2026-11-28T01:55 | full | done |  | 401 | 0 | 5 | 8 | 1362 | 29.6 | 170 | 186277 | 15606165 | 355072 | 9.69 |  |
 | 14 | T14 | ct-scanner-data-acquisition | train | 2026-11-28T02:25 | partial | stopped: The time budget ran out. | drc_no_unconnected, export_gerbers, export_drill, export_schematic_pdf | 534 | 22 | 2 | 0 | 1762 | 90.0 |  |  |  |  |  |  |
 | 15 | T15 | pocketqube-satellite | train | 2026-11-28T03:55 | full | done |  | 283 | 0 | 2 | 5 | 1114 | 24.3 | 182 | 143524 | 13523326 | 299229 | 7.97 |  |
+| 16 | E09 | ai-camera | experience | 2026-11-28T06:22 | full | done |  | 458 | 3 | 3 | 0 | 1818 | 46.3 | 184 | 257460 | 22862768 | 475907 | 13.53 |  |
+| 17 | B09 | ai-camera | base | 2026-11-28T07:09 | partial | done | drc_no_violations, drc_no_unconnected | 440 | 0 | 0 | 0 | 1657 | 33.3 | 196 | 202664 | 19632560 | 402486 | 11.20 |  |
+| 18 | B01 | usb-avr-development-board | base | 2026-11-28T07:43 | partial | done | drc_no_unconnected | 391 | 1 | 0 | 0 | 1531 | 29.5 | 220 | 171375 | 17995106 | 353911 | 9.86 |  |
+| 19 | E01 | usb-avr-development-board | experience | 2026-11-28T08:12 | partial | done | drc_no_unconnected | 292 | 0 | 2 | 0 | 1203 | 34.2 | 138 | 202213 | 12178644 | 338540 | 9.19 |  |
+| 20 | B14 | interface-tool | base | 2026-11-28T08:47 | partial | done | drc_no_violations, drc_no_unconnected | 824 | 3 | 0 | 0 | 2469 | 54.2 | 290 | 333040 | 39130694 | 592040 | 19.23 |  |
+| 21 | E14 | interface-tool | experience | 2026-11-28T09:41 | partial | done | drc_no_unconnected | 856 | 4 | 2 | 0 | 2917 | 65.9 | 334 | 369170 | 59604450 | 687636 | 24.81 |  |
+| 22 | B11 | mega-shield | base | 2026-11-28T10:47 | partial | done | drc_no_violations | 403 | 2 | 0 | 0 | 1645 | 26.6 | 212 | 154077 | 16071706 | 312944 | 8.80 |  |
+| 23 | E11 | mega-shield | experience | 2026-11-28T11:14 | full | done |  | 147 | 0 | 3 | 0 | 731 | 16.4 | 70 | 110821 | 4818343 | 210015 | 4.86 |  |
+| 24 | E05 | wifi-and-ble-iot-board | experience | 2026-11-28T11:31 | partial | done | drc_no_unconnected | 449 | 4 | 4 | 0 | 1670 | 56.0 | 208 | 296536 | 29494452 | 503754 | 15.86 |  |
+| 25 | B05 | wifi-and-ble-iot-board | base | 2026-11-28T12:27 | partial | done | drc_no_violations, drc_no_unconnected | 663 | 3 | 0 | 0 | 2420 | 63.2 | 290 | 368802 | 34906335 | 613371 | 19.27 |  |
+| 26 | E12 | quadcopter-speed-controller | experience | 2026-11-28T13:30 | partial | done | drc_no_violations, drc_no_unconnected | 746 | 3 | 1 | 0 | 2582 | 86.6 | 322 | 510053 | 65628538 | 1353638 | 34.16 |  |
+| 27 | B12 | quadcopter-speed-controller | base | 2026-11-28T14:57 | partial | stopped: The time budget ran out. | drc_no_violations, drc_no_unconnected, export_gerbers, export_drill, export_schematic_pdf | 808 | 1 | 0 | 0 | 2507 | 90.0 |  |  |  |  |  |  |
+| 28 | B04 | thumbnail-rp2350-board | base | 2026-11-28T16:27 | partial | done | drc_no_violations, drc_no_unconnected | 508 | 4 | 0 | 0 | 1927 | 52.1 | 264 | 302209 | 30393729 | 528828 | 16.36 |  |
+| 29 | E04 | thumbnail-rp2350-board | experience | 2026-11-28T17:20 | partial | done | drc_no_violations, drc_no_unconnected | 580 | 0 | 4 | 0 | 2260 | 72.4 | 262 | 412613 | 48805782 | 677004 | 23.43 |  |
+| 30 | E07 | higher-current-boost-to-12-volts | experience | 2026-11-28T18:32 | full | done |  | 181 | 0 | 2 | 0 | 867 | 13.8 | 100 | 77969 | 5827639 | 205926 | 4.37 |  |
+| 31 | B07 | higher-current-boost-to-12-volts | base | 2026-11-28T18:46 | full | done |  | 211 | 1 | 0 | 0 | 1106 | 16.7 | 188 | 92204 | 12063261 | 236381 | 6.15 |  |
+| 32 | E15 | cubesat-mainboard | experience | 2026-11-28T19:03 | full | done |  | 308 | 0 | 1 | 0 | 1206 | 22.8 | 110 | 134591 | 7991340 | 280918 | 6.54 |  |
+| 33 | B15 | cubesat-mainboard | base | 2026-11-28T19:26 | partial | done | drc_no_violations | 569 | 4 | 0 | 0 | 2025 | 59.1 | 220 | 360002 | 28899751 | 581318 | 17.63 |  |
+| 34 | B06 | 5-volt-step-down-module | base | 2026-11-28T20:26 | full | done |  | 123 | 0 | 0 | 0 | 730 | 6.1 | 110 | 35068 | 3474408 | 136891 | 2.49 |  |
+| 35 | E06 | 5-volt-step-down-module | experience | 2026-11-28T20:32 | full | done |  | 127 | 0 | 2 | 0 | 754 | 9.8 | 102 | 54120 | 5107584 | 164232 | 3.42 |  |
+| 36 | E03 | matter-radio-board | experience | 2026-11-28T20:42 | partial | done | drc_no_unconnected | 142 | 0 | 3 | 0 | 695 | 10.9 | 88 | 65201 | 4754347 | 172336 | 3.64 |  |
+| 37 | B03 | matter-radio-board | base | 2026-11-28T20:53 | partial | done | drc_no_unconnected | 180 | 0 | 0 | 0 | 918 | 12.2 | 134 | 69968 | 6216284 | 168690 | 3.99 |  |

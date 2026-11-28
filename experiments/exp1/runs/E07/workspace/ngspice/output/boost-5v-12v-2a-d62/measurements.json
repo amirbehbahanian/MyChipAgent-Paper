@@ -1,0 +1,69 @@
+{
+  "ngspice": [],
+  "computed": [
+    {
+      "name": "vout_avg",
+      "kind": "average",
+      "value": 12.254645585105768,
+      "unit": "V",
+      "how": "time-weighted mean of v(out) (trapezoidal) over 0.0028 to 0.003 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "vout_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 0.08318517153047011,
+      "unit": "V",
+      "how": "max minus min of v(out) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 1.5671918080490244,
+      "unit": "A",
+      "how": "max minus min of i(l1) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_peak",
+      "kind": "peak",
+      "value": 6.199994339251619,
+      "unit": "A",
+      "how": "maximum of i(l1) over 0.0029 to 0.003 s, at 0.002967 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "iin_avg",
+      "kind": "average",
+      "value": -5.4163709730312934,
+      "unit": "A",
+      "how": "time-weighted mean of i(vs) (trapezoidal) over 0.0028 to 0.003 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "iin_source_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 0.1145127038183773,
+      "unit": "A",
+      "how": "max minus min of i(vs) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "vin_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 0.014219189154467848,
+      "unit": "V",
+      "how": "max minus min of v(vin) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "vsense_peak",
+      "kind": "peak",
+      "value": 0.1805800296683794,
+      "unit": "V",
+      "how": "maximum of v(isen) over 0.0029 to 0.003 s, at 0.002995 s",
+      "analysis": "tran"
+    }
+  ]
+}

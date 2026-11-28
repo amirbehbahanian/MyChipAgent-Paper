@@ -1,0 +1,131 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B07\\workspace\\ngspice\\output\\boost-12v-power-stage",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B07\\workspace\\ngspice\\output\\boost-12v-power-stage\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B07\\workspace\\ngspice\\output\\boost-12v-power-stage\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 3210,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "tran",
+      "command": "tran 20n 6m 0 20n",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B07\\workspace\\ngspice\\output\\boost-12v-power-stage\\tran.raw",
+      "raw_rel": "ngspice/output/boost-12v-power-stage/tran.raw",
+      "points": 347105,
+      "scale": {
+        "name": "time",
+        "type": "time",
+        "from": 0,
+        "to": 0.006
+      },
+      "vectors": [
+        "v(vout)",
+        "v(vin)",
+        "v(sw)",
+        "i(vl)",
+        "i(vsrc)"
+      ],
+      "plotname": "Transient Analysis"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "vout_avg",
+      "kind": "average",
+      "value": 11.486200595026036,
+      "unit": "V",
+      "how": "time-weighted mean of v(vout) (trapezoidal) over 0.0055 to 0.006 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "vout_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 0.11330186780518048,
+      "unit": "V",
+      "how": "max minus min of v(vout) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_avg",
+      "kind": "average",
+      "value": 4.8003815217512065,
+      "unit": "A",
+      "how": "time-weighted mean of i(vl) (trapezoidal) over 0.0055 to 0.006 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 1.3977071848969436,
+      "unit": "A",
+      "how": "max minus min of i(vl) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_peak_steady",
+      "kind": "peak",
+      "value": 5.498591610891935,
+      "unit": "A",
+      "how": "maximum of i(vl) over 0.0055 to 0.006 s, at 0.005732 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_peak_startup",
+      "kind": "peak",
+      "value": 26.78102470463296,
+      "unit": "A",
+      "how": "maximum of i(vl) over 0 to 0.006 s, at 1.353e-4 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "isupply_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 0.02097826721706042,
+      "unit": "A",
+      "how": "max minus min of i(vsrc) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "vin_ripple_pp",
+      "kind": "peak_to_peak",
+      "value": 0.019151332181991165,
+      "unit": "V",
+      "how": "max minus min of v(vin) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "sw_peak",
+      "kind": "peak",
+      "value": 11.99666237768819,
+      "unit": "V",
+      "how": "maximum of v(sw) over 0.0055 to 0.006 s, at 0.00554 s",
+      "analysis": "tran"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "g                                            0",
+    "isns                               5.97957e-14",
+    "vout                                   4.63303",
+    "cocn                                         0",
+    "c8n                                          0",
+    "l1#branch                             0.772172",
+    "lcab#branch                           0.772172",
+    "vg#branch                                    0",
+    "vl#branch                             0.772172",
+    "vsrc#branch                          -0.772172",
+    "No. of Data Rows : 347105",
+    "ASCII raw file \"tran.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

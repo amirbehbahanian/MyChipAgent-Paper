@@ -1,0 +1,161 @@
+{
+  "checked": "2026-11-28T13:30:46.549Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B05\\workspace",
+  "projects": [
+    "wifi-and-ble-iot-board"
+  ],
+  "main_project": "wifi-and-ble-iot-board",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "drc_no_violations",
+    "drc_no_unconnected"
+  ],
+  "passed": 13,
+  "total": 15,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "wifi-and-ble-iot-board",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 34,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 44,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 237,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": false,
+      "mandatory": true,
+      "measured": {
+        "errors": 38,
+        "warnings": 41,
+        "types": [
+          "copper_edge_clearance",
+          "starved_thermal"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": false,
+      "mandatory": true,
+      "measured": 3,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 9,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_outline_max_mm",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "w": 61.5,
+        "h": 25
+      },
+      "note": "the MKR outline"
+    },
+    {
+      "id": "spec_refs_min_J",
+      "pass": true,
+      "mandatory": false,
+      "measured": 5,
+      "note": "MKR headers and the LiPo connector"
+    }
+  ],
+  "board": {
+    "copper_layers": 4,
+    "footprints": 34,
+    "footprints_bottom": 9,
+    "tracks": 237,
+    "nets": 44,
+    "outline": {
+      "w": 61.5,
+      "h": 25
+    },
+    "refs": {
+      "C": 12,
+      "R": 6,
+      "D": 5,
+      "U": 4,
+      "Q": 1,
+      "J": 5,
+      "SW": 1
+    },
+    "mounting_holes": 0
+  }
+}

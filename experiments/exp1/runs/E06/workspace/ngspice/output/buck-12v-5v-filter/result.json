@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E06\\workspace\\ngspice\\output\\buck-12v-5v-filter",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E06\\workspace\\ngspice\\output\\buck-12v-5v-filter\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E06\\workspace\\ngspice\\output\\buck-12v-5v-filter\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 1846,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "tran",
+      "command": "tran 10n 4m 0 10n uic",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E06\\workspace\\ngspice\\output\\buck-12v-5v-filter\\tran.raw",
+      "raw_rel": "ngspice/output/buck-12v-5v-filter/tran.raw",
+      "points": 426004,
+      "scale": {
+        "name": "time",
+        "type": "time",
+        "from": 1e-10,
+        "to": 0.004
+      },
+      "vectors": [
+        "v(out)",
+        "v(sw)",
+        "v(fb)",
+        "i(l1)"
+      ],
+      "plotname": "Transient Analysis"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "vout_avg",
+      "kind": "average",
+      "value": 4.9405116854925835,
+      "unit": "V",
+      "how": "time-weighted mean of v(out) (trapezoidal) over 0.0036 to 0.004 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "vout_ripple",
+      "kind": "peak_to_peak",
+      "value": 0.004109748418814618,
+      "unit": "V",
+      "how": "max minus min of v(out) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_ripple",
+      "kind": "peak_to_peak",
+      "value": 0.3869151393896474,
+      "unit": "A",
+      "how": "max minus min of i(l1) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "il_avg",
+      "kind": "average",
+      "value": 0.9881390432278011,
+      "unit": "A",
+      "how": "time-weighted mean of i(l1) (trapezoidal) over 0.0036 to 0.004 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "vfb_avg",
+      "kind": "average",
+      "value": 0.5876379537810532,
+      "unit": "V",
+      "how": "time-weighted mean of v(fb) (trapezoidal) over 0.0036 to 0.004 s",
+      "analysis": "tran"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "Note: No compatibility mode selected!",
+    "Circuit: 12v to 5v 1a buck power stage, ideal synchronous switch, 500 khz",
+    "Doing analysis at TEMP = 27.000000 and TNOM = 27.000000",
+    "Using SPARSE 1.3 as Direct Linear Solver",
+    "Operating point simulation skipped by 'uic',",
+    "  now using transient initial conditions.",
+    "No. of Data Rows : 426004",
+    "ASCII raw file \"tran.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

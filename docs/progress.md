@@ -7,19 +7,17 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
 
 ## Where we are
 
-- **Phase:** experiment 1 training is done (15 of 15) and the library is frozen. The 30 test
-  runs have not started.
-- **Next action:** the 30 test runs in schedule order, starting with `E09` (experience,
-  ai-camera), on the installed 0.1.2. Close the IDE window, then
-  `node scripts/run-next.mjs --exp exp1 --all`. The first ledger row should show version 0.1.2
-  and exe hash `fe0a15165f98...`. Both open points of 2026-11-28 are settled: the rules cut is
-  raised in 0.1.2 to 100,000 characters, T14's missing cost is a stated limit in the plan.
-- **Runs done:** 15 of 45 (experiment 1). Experiment 2 not scheduled.
-- **Spent so far:** $134.25 reported, plus T14 whose cost the IDE did not report; 542 minutes
-  of runs.
-- **Last session:** 2026-11-27 into 2026-11-28, Claude with Amir. Trace copy added to the
-  runner; T01 run; checker net count and the path scrub fixed; T02 to T15 run in one series. Before that, 2026-11-07: docs, scripts, cases,
-  split and schedule written and committed at `acf768e`.
+- **Phase:** experiment 1 test runs under way on 0.1.2. 22 of 30 done at 2026-11-28 21:00 UTC;
+  B03 running; the `--all` loop continues in schedule order.
+- **Next action:** let the loop finish (E13, B13, E10, B10, E08, B08, E02, B02 after B03). If it
+  stopped, run `node scripts/run-next.mjs --exp exp1 --all` with the IDE window closed. Then
+  `node scripts/exp1/summarise.mjs`, scrub, and update this file.
+- **Runs done:** 37 of 45 (15 training, 22 test). Experiment 2 not scheduled.
+- **Test runs so far:** with experience 5 full of 11 (95% of checks passed), without 2 full of
+  10 (88%). No machine failures. B12 timed out at 90 min with no cost reported, as T14 did.
+- **Spent so far:** $393.04 reported, plus T14 and B12; 1,420 minutes of runs.
+- **Last session:** 2026-11-27 to 2026-11-28, Claude with Amir. Training done, 0.1.2 built and
+  installed, test runs started.
 
 ## How to pick up
 
@@ -174,3 +172,12 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   research installed over 0.1.1 in 226 s, installed exe `fe0a1516...`, `--smoke` passed. No run
   used 0.1.1. The plan, README and this file now name 0.1.2 for the test runs. Committed
   in the private repo as `f11aa90`, named in the README as the source of 0.1.2.
+- **2026-11-28** Test runs started on 0.1.2 at 06:23 UTC with `--all`, in schedule order from
+  E09. By 21:00 UTC 22 of 30 are done with no machine failures. Every experience row has the
+  frozen library (a0efe12cf4bf) before and after; every base row starts from no folder and ends
+  with the empty skeleton (0007f5cff15c). B12 hit the 90 min clock and the IDE reported no cost.
+  Two facts for the paper from the agents' replies: the IDE's DRC tool does not report
+  unconnected pads (E05), and Freerouting could not run because the agent found Java 8 on the path, not 21
+  (B05), so boards were routed by hand in both conditions. Most partial runs fail on a few
+  unconnected pads or DRC errors. Committed mid-run at Amir's request, without B03's
+  unfinished files.

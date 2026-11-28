@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B09\\workspace\\ngspice\\output\\ai-camera-sleep",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B09\\workspace\\ngspice\\output\\ai-camera-sleep\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B09\\workspace\\ngspice\\output\\ai-camera-sleep\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 354,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "op",
+      "command": "op",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B09\\workspace\\ngspice\\output\\ai-camera-sleep\\op.raw",
+      "raw_rel": "ngspice/output/ai-camera-sleep/op.raw",
+      "points": 1,
+      "scale": {
+        "name": "v(bat)",
+        "type": "voltage",
+        "from": 3.8,
+        "to": 3.8
+      },
+      "vectors": [
+        "v(sense)",
+        "v(v33)",
+        "v(v33a)",
+        "v(vb)",
+        "i(vbat)",
+        "i(vldo)",
+        "i(vm)",
+        "i(vmo)"
+      ],
+      "plotname": "Operating Point"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "sleep_current_A",
+      "kind": "final_value",
+      "value": 0.00003140755531914893,
+      "unit": "A",
+      "how": "i(vm) at the single point of the Operating Point plot (an operating point has one row, so final_value is that value)",
+      "analysis": "op"
+    },
+    {
+      "name": "vbat_sense_V",
+      "kind": "final_value",
+      "value": 1.9,
+      "unit": "V",
+      "how": "v(sense) at the single point of the Operating Point plot (an operating point has one row, so final_value is that value)",
+      "analysis": "op"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "Note: No compatibility mode selected!",
+    "Circuit: ai-camera sleep current budget (always-on network)",
+    "Doing analysis at TEMP = 27.000000 and TNOM = 27.000000",
+    "Using SPARSE 1.3 as Direct Linear Solver",
+    "No. of Data Rows : 1",
+    "ASCII raw file \"op.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

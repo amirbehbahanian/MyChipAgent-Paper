@@ -1,0 +1,43 @@
+(footprint "Pad_Wire_TH_3.5x5"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Through-hole solder pad for a motor or battery wire, 3.5x5 mm, 1.6 mm drill, both copper layers")
+  (tags "wire pad solder")
+
+  (property "Reference" "REF**" (at 0 -3.3 0)
+    (layer "F.SilkS")
+    (uuid "34cec2d6-2764-4883-bbe0-7ab46dd36da4")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "Pad_Wire_TH_3.5x5" (at 0 3.3 0)
+    (layer "F.Fab")
+    (uuid "398eaaa5-f009-4b2d-94b4-7bc46310633f")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "71753d2b-6a2b-4911-a4e8-ef0415c48eca")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -2 -2.75)
+    (end 2 2.75)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "a6a586ee-0073-486f-8dbd-f7c3ee65c7ed")
+  )
+
+  (pad "1" thru_hole roundrect
+    (at 0 0)
+    (size 3.5 5)
+    (drill 1.6)
+    (layers "*.Cu" "*.Mask")
+    (roundrect_rratio 0.15)
+    (uuid "7b731c6b-8191-4cac-bd11-fbc380999dfc")
+  )
+
+)

@@ -1,0 +1,26 @@
+ai-camera sleep current budget (always-on network)
+Vbat bat 0 DC 3.8
+Vm bat vb DC 0
+* battery-sense divider R4/R5
+R4 vb sense 4.7meg
+R5 sense 0 4.7meg
+* XC6220 ground current (datasheet typ 8uA)
+Iq vb 0 DC 8u
+* LDO pass element: battery supplies the full output current
+Vldo v33a 0 DC 3.3
+Vmo v33a v33 DC 0
+Fldo vb 0 Vmo 1
+* ESP32-S3 deep sleep, ext0 wake (datasheet typ ~8uA)
+Iesp v33 0 DC 8u
+* AM312 PIR module standby (datasheet typ ~15uA)
+Ipir v33 0 DC 15u
+* Q1 off: R1 pull-up holds gate at source, AO3401A IDSS 1uA max -> modelled as 1G leakage
+Rq v33 0 1g
+.control
+set filetype=ascii
+set noaskquit
+op
+write op.raw
+quit
+.endc
+.end

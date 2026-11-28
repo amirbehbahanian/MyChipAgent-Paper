@@ -1,0 +1,17 @@
+ESC current sense: 0.5 mOhm Kelvin shunt + OPA333 non-inverting gain 48 (generic op-amp, 1e5 gain, 350 kHz GBW)
+* 0..40 A step: bridge current enters RTN, crosses the shunt, then 0.3 mOhm of GND copper back to the battery pad (node 0)
+I1 0 rtn PULSE(0 40 100u 10u 10u 400u 1m)
+Rsh rtn gk 0.5m
+Rcu gk 0 0.3m
+* Kelvin taps: ISNS_P = rtn (pad 2), ISNS_N = gk (pad 3)
+R21 rtn ampp 1k
+C20 ampp gk 1n
+R22 ampn gk 1k
+R23 ampn ampout 47k
+Gop 0 x ampp ampn 1m
+Rx x 0 100meg
+Cx x 0 455p
+Eout ampout 0 x 0 1
+R24 ampout isense 1k
+C21 isense 0 10n
+.end

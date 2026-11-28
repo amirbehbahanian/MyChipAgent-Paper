@@ -1,0 +1,37 @@
+Boost 5V to 12V 2A power stage, open loop, 300kHz D=0.6
+* supply with 20 mOhm + 0.5 uH of cable
+VSRC src 0 DC 5
+RCAB src cab 0.02
+LCAB cab vin 0.5u
+* input caps: 220uF electrolytic (ESR 0.1) + 2x22uF X7R (about 30uF left at 5V)
+C1 vin c1n 220u
+RC1 c1n 0 0.1
+CIN vin cinn 30u
+RCIN cinn 0 3m
+* inductor 6.8uH, DCR 15 mOhm, measured through VL
+VL vin la 0
+L1 la lb 6.8u
+RL lb sw 0.015
+* switch: logic-level NMOS through 12 mOhm sense resistor
+VG g 0 PULSE(0 5 0 20n 20n 1.98u 3.3333u)
+M1 sw g isns isns NSW
+.model NSW NMOS (LEVEL=1 VTO=1.8 KP=60 LAMBDA=0)
+RS isns 0 0.012
+* Schottky 40V 5A (generic B540-class parameters)
+D1 sw vout DSCH
+.model DSCH D (IS=5u N=1.05 RS=0.02 CJO=400p BV=40)
+* output: 3x22uF X7R (about 30uF left at 12V) + 220uF 25V (ESR 50 mOhm)
+COC vout cocn 30u
+RCOC cocn 0 3m
+C8 vout c8n 220u
+RC8 c8n 0 0.05
+RLOAD vout 0 6
+.tran 20n 6m 0 20n
+.control
+set filetype=ascii
+set noaskquit
+tran 20n 6m 0 20n
+write tran.raw v(vout) v(vin) v(sw) i(vl) i(vsrc)
+quit
+.endc
+.end

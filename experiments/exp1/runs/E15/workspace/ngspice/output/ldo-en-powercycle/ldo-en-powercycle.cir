@@ -1,0 +1,11 @@
+CubeSat ground-commanded power cycle: LDO EN one-shot (R5/C12/Q1)
+VSYS vsys 0 DC 3.7
+R5 vsys en 100k
+C12 en 0 10u
+M1 en gate 0 0 N2N7002
+R6 gate 0 100k
+* MCU GPIO PWR_CYCLE: 3.3 V pulse at 2 s, held 10 ms until the 3V3 rail collapses
+VG gpio 0 PULSE(0 3.3 2 1u 1u 10m 100)
+RG gpio gate 100
+.model N2N7002 NMOS (LEVEL=1 VTO=1.6 KP=0.2 LAMBDA=0.01)
+.tran 1m 4

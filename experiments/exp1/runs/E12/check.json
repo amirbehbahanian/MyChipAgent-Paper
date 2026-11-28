@@ -1,0 +1,157 @@
+{
+  "checked": "2026-11-28T14:57:35.000Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E12\\workspace",
+  "projects": [
+    "quadcopter-speed-controller"
+  ],
+  "main_project": "quadcopter-speed-controller",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "drc_no_violations",
+    "drc_no_unconnected"
+  ],
+  "passed": 13,
+  "total": 15,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "quadcopter-speed-controller",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 59,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 38,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 243,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": false,
+      "mandatory": true,
+      "measured": {
+        "errors": 3,
+        "warnings": 90,
+        "types": [
+          "zones_intersect"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": false,
+      "mandatory": true,
+      "measured": 3,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 7,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_footprints_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 59,
+      "note": "gate drivers, six switches, shunt, controller"
+    },
+    {
+      "id": "spec_refs_min_Q",
+      "pass": true,
+      "mandatory": false,
+      "measured": 6,
+      "note": "three half bridges"
+    }
+  ],
+  "board": {
+    "copper_layers": 2,
+    "footprints": 59,
+    "footprints_bottom": 0,
+    "tracks": 243,
+    "nets": 38,
+    "outline": {
+      "w": 161.08,
+      "h": 139.13
+    },
+    "refs": {
+      "RS": 1,
+      "Q": 6,
+      "C": 20,
+      "J": 7,
+      "U": 7,
+      "R": 14,
+      "TP": 4
+    },
+    "mounting_holes": 0
+  }
+}

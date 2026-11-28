@@ -1,0 +1,23 @@
+12V to 5V 1A buck power stage, ideal synchronous switch, 500 kHz
+* switch node: ideal sync buck, D = 5/12 (ton 0.8333 us of 2 us)
+VSW sw 0 PULSE(0 12 0 10n 10n 0.8233u 2u)
+L1 sw lx 15u
+RDCR lx out 0.06
+* 2 x 22 uF X5R, about 12 uF each effective at 5 V DC bias, 5 mOhm ESR each
+C4 out c4e 12u
+R4E c4e 0 5m
+C5 out c5e 12u
+R5E c5e 0 5m
+RLOAD out 0 5
+* feedback divider 120k / 16.2k
+R1 out fb 120k
+R2 fb 0 16.2k
+.ic v(out)=5
+.control
+set filetype=ascii
+set noaskquit
+tran 10n 4m 0 10n uic
+write tran.raw v(out) v(sw) v(fb) i(l1)
+quit
+.endc
+.end

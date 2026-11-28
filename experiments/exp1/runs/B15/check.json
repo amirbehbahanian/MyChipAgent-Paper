@@ -1,0 +1,152 @@
+{
+  "checked": "2026-11-28T20:25:59.874Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B15\\workspace",
+  "projects": [
+    "cubesat-mainboard"
+  ],
+  "main_project": "cubesat-mainboard",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "drc_no_violations"
+  ],
+  "passed": 13,
+  "total": 14,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "cubesat-mainboard",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 2
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 49,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 39,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 189,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": false,
+      "mandatory": true,
+      "measured": {
+        "errors": 1,
+        "warnings": 10,
+        "types": [
+          "starved_thermal"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": true,
+      "mandatory": true,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 7,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_outline_max_mm",
+      "pass": true,
+      "mandatory": false,
+      "measured": {
+        "w": 90,
+        "h": 96
+      },
+      "note": "a CubeSat board"
+    }
+  ],
+  "board": {
+    "copper_layers": 2,
+    "footprints": 49,
+    "footprints_bottom": 0,
+    "tracks": 189,
+    "nets": 39,
+    "outline": {
+      "w": 90,
+      "h": 96
+    },
+    "refs": {
+      "J": 6,
+      "C": 16,
+      "MH": 4,
+      "U": 9,
+      "D": 1,
+      "R": 10,
+      "Q": 3
+    },
+    "mounting_holes": 4
+  }
+}

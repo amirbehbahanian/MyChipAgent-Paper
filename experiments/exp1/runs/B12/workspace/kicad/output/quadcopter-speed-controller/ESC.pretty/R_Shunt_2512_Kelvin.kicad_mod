@@ -1,0 +1,71 @@
+(footprint "R_Shunt_2512_Kelvin"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "2512 current-sense resistor, 4-terminal Kelvin land: 1/4 force, 2/3 sense (WSK2512-style)")
+  (tags "shunt kelvin 2512 4-terminal")
+
+  (property "Reference" "REF**" (at 0 -2.6 0)
+    (layer "F.SilkS")
+    (uuid "1237399b-3469-49f2-b6d5-1e1784907e3a")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "R_Shunt_2512_Kelvin" (at 0 2.8 0)
+    (layer "F.Fab")
+    (uuid "9f903798-1ac9-417e-b1c3-961ea6cc26f5")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "ab82f5d1-35b7-4efe-9670-4da3c8713fb6")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -4.3 -2)
+    (end 4.3 2.1)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "04b9e23c-e939-42f2-b710-ec9210c3e94a")
+  )
+
+  (fp_rect
+    (start -3.2 -1.6)
+    (end 3.2 1.6)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "d0b75fe4-52ba-407b-b83b-62e9e2b69e16")
+  )
+
+  (pad "1" smd rect
+    (at -3 -0.5)
+    (size 2 2.4)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "766cc5cb-92fa-4140-bf4c-7f237bc72c83")
+  )
+
+  (pad "2" smd rect
+    (at -3 1.45)
+    (size 2 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "2473a344-1f49-40b4-a2c8-a739887cf954")
+  )
+
+  (pad "3" smd rect
+    (at 3 1.45)
+    (size 2 0.7)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "773e6f00-cda0-4984-9d3d-2550cd053403")
+  )
+
+  (pad "4" smd rect
+    (at 3 -0.5)
+    (size 2 2.4)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (uuid "cc813469-41db-4dd5-af32-80f947a7d355")
+  )
+
+)

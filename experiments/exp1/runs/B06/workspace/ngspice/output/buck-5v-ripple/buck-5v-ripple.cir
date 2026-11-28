@@ -1,0 +1,18 @@
+AP63200 power stage, open loop, ideal sync switches, 12V to 5V at 1A
+VIN vin 0 DC 12
+VG1 g1 0 PULSE(0 5 0 10n 10n 0.82u 2u)
+VG2 g2 0 PULSE(5 0 0 10n 10n 0.82u 2u)
+S1 vin sw g1 0 SWH
+S2 sw 0 g2 0 SWL
+.model SWH SW(Ron=0.15 Roff=1meg Vt=2.5 Vh=0.1)
+.model SWL SW(Ron=0.08 Roff=1meg Vt=2.5 Vh=0.1)
+L1 sw lx 10u
+RDCR lx vout 0.03
+C4 vout c4n 22u
+RESR4 c4n 0 3m
+C5 vout c5n 22u
+RESR5 c5n 0 3m
+RLOAD vout 0 5
+R1 vout fb 52.3k
+R2 fb 0 10k
+.end
