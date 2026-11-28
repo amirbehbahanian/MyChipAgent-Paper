@@ -19,7 +19,7 @@ board more often than the same agent with an empty experience repo.
 
 | Item | Value |
 |---|---|
-| The app | Pallas14 0.1.0, research build, installed at `%LOCALAPPDATA%\Programs\Pallas14\`, built from the private repo's commit `6ff453d` |
+| The app | Pallas14 research build, installed at `%LOCALAPPDATA%\Programs\Pallas14\`. Training ran on 0.1.0 (the private repo's commit `6ff453d`); the test runs on 0.1.1 (see "Changes after the first run", 2026-11-28) |
 | How a run goes | `Pallas14.exe --run <run.json>`, headless, through the window's own backend. One turn: the agent cannot ask and be answered |
 | Model | `claude-opus-5-5` through Amir's Claude sign-in. One model for the whole experiment |
 | KiCAD | 10.0.7, installed by the IDE; `kicad-cli` 10.0.7 runs the acceptance tests |
@@ -192,8 +192,12 @@ clusters, the split) are in `results/figures/` from `scripts/exp1/figures.py`.
   plus that sentence.
 - Training depends on the agent recording its own run when asked. A run that does not record
   is kept and counted; the library is whatever the 15 runs left.
-- The IDE cuts the pasted rules at 24,000 characters. The frozen library's size is measured and
-  reported; if it is cut, the paper says which rules the agent could not see in the prompt.
+- The IDE cuts the pasted rules at a fixed length: 24,000 characters in 0.1.0, which the
+  training runs used, and 32,000 in 0.1.1, which the test runs use. The frozen library is 28,646
+  characters, so under 0.1.0 the last 9 of its 53 rules were not in the prompt; under 0.1.1 all
+  are. Training and test therefore ran on two builds; see "Changes after the first run".
+- T14 hit the 5,400-second clock. The IDE wrote no cost for it, so its tokens and dollars are
+  missing from the record, and it left no write-up in the library.
 - The 200-turn budget per message is the IDE's, not the experiment's. If it binds, it binds
   equally in all conditions and is reported.
 - The engineering and hardness features were read from the prompts by one reader (Claude,
@@ -226,3 +230,13 @@ split, the prompts or the run files.
   text file of the run folder after each run, and records how many files it changed; the
   pre-commit scrub check reads every text file instead of an extension list. T01 was treated
   with `--rescrub T01`; its ledger row carries the time. Only the path string changes.
+- **2026-11-28, after training, before any test run. The app is 0.1.1.** The frozen library's
+  rules (53 rules, 28,646 characters) exceeded the 24,000-character cut of 0.1.0, so the system
+  prompt would have carried R1 to R43 and part of R44 only. Amir chose to change the IDE rather
+  than trim the library: 0.1.1 raises the cut to 32,000 characters and adds an app icon; nothing
+  else differs (source commit, installer hashes and exe hash in the README; the change is in the
+  private repo's `docs/phases/phase-7.md`, "0.1.1"). All 30 test runs, base and experience
+  alike, run on 0.1.1, so the comparison between them is on one build. The training runs ran on
+  0.1.0; while the library was under 24,000 characters (through T12) the two builds behave the
+  same, and in T13 to T15 the training agents saw a cut rules list. Each ledger row records the
+  version and exe hash it ran on.

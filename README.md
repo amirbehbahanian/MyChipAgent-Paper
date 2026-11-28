@@ -64,12 +64,18 @@ beside it:
   app. The two builds come from the same source commit and differ in nothing else.
 - Source commit, build tag and installer hash are in the release notes and below.
 
-| Item | Value |
-|---|---|
-| Version | 0.1.0, built 2026-11-07 |
-| Source repo commit | `6ff453d` (the private `MyChipAgent` repo, 2026-11-07) |
-| Public installer SHA256 | `7f5181971bbbeddf3ab930b3c6681298d33a63cccb1de2b9e08230648fca1020` (329,660,299 bytes) |
-| Research installer SHA256 | `d0edeae1ba66dc9be469cefa884cd40cd1dec514e87aa5cc56f8544b8c1adb53` (329,660,332 bytes) |
+Two versions were used. Experiment 1's training runs ran on 0.1.0; its test runs, and
+everything after, run on 0.1.1. The only differences: 0.1.1 carries 32,000 characters of
+experience rules in the system prompt instead of 24,000, and has its own app icon
+(`docs/plan-experiment-1.md`, "Changes after the first run").
+
+| Item | 0.1.0 | 0.1.1 |
+|---|---|---|
+| Built | 2026-11-07 | 2026-11-28 |
+| Source repo commit (the private `MyChipAgent` repo) | `6ff453d` | `ed683c1` (the code the installers were built from; its docs gained the hash table after the build) |
+| Public installer SHA256 | `7f5181971bbbeddf3ab930b3c6681298d33a63cccb1de2b9e08230648fca1020` (329,660,299 bytes) | `5f7d4200146d52de2869f9b5240064a0991ef6ff232d048b2e909db7c7e22c02` (330,080,514 bytes) |
+| Research installer SHA256 | `d0edeae1ba66dc9be469cefa884cd40cd1dec514e87aa5cc56f8544b8c1adb53` (329,660,332 bytes) | `7b1b45b16d0b21b94f027208015f12d42f41d4e770d80b8d49f38f368d341474` (330,080,501 bytes) |
+| Installed research `Pallas14.exe` SHA256 | `8bd371687df9ea36312a0d5a347d5ac05379e6652c8c8ff4f132e1d6fedc3e00` | `eaf60f131243d110e259133aaa6bf259172a23b2571689aa658b492a01fdf7dc` |
 
 ## What the installer bundles, and under what terms
 
