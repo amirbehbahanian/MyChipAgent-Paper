@@ -1,0 +1,37 @@
+{
+  "ngspice": [],
+  "computed": [
+    {
+      "name": "linein_low_3dB",
+      "kind": "low_cutoff_3db",
+      "value": 3.5905634825188217,
+      "unit": "Hz",
+      "how": "first frequency where |v(laux)| rises to 3 dB below -0.1048 dB (its peak)",
+      "analysis": "ac"
+    },
+    {
+      "name": "linein_20Hz",
+      "kind": "gain_at",
+      "value": -0.24189757046160643,
+      "unit": "dB",
+      "how": "|v(laux)| in dB at 20 Hz, interpolated in log frequency",
+      "analysis": "ac"
+    },
+    {
+      "name": "linein_20kHz",
+      "kind": "gain_at",
+      "value": -0.10748097117166265,
+      "unit": "dB",
+      "how": "|v(laux)| in dB at 20000 Hz, interpolated in log frequency",
+      "analysis": "ac"
+    },
+    {
+      "name": "linein_1MHz",
+      "kind": "gain_at",
+      "value": -4.161281007315437,
+      "unit": "dB",
+      "how": "|v(laux)| in dB at 1.000e+6 Hz, interpolated in log frequency",
+      "analysis": "ac"
+    }
+  ]
+}

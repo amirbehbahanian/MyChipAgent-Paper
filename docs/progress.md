@@ -7,17 +7,18 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
 
 ## Where we are
 
-- **Phase:** experiment 1 test runs under way on 0.1.2. 22 of 30 done at 2026-11-28 21:00 UTC;
-  B13 running; the `--all` loop continues in schedule order.
-- **Next action:** let the loop finish (E13, E10, B10, B08, E08, E02, B02 after B13). If it
-  stopped, run `node scripts/run-next.mjs --exp exp1 --all` with the IDE window closed. Then
-  `node scripts/exp1/summarise.mjs`, scrub, and update this file.
-- **Runs done:** 37 of 45 (15 training, 22 test). Experiment 2 not scheduled.
-- **Test runs so far:** with experience 5 full of 11 (95% of checks passed), without 2 full of
-  10 (88%). No machine failures. B12 timed out at 90 min with no cost reported, as T14 did.
-- **Spent so far:** $393.04 reported, plus T14 and B12; 1,420 minutes of runs.
-- **Last session:** 2026-11-27 to 2026-11-28, Claude with Amir. Training done, 0.1.2 built and
-  installed, test runs started.
+- **Phase:** experiment 1 is run in full: 45 of 45 (15 training, 30 test), finished
+  2026-11-29 01:51 UTC on 0.1.2. No machine failures, no retries.
+- **Result, one pass:** with experience 8 full of 15 (96% of checks passed), without 3 full of
+  15 (88%). In 5 cases only the experience run was full; in no case only the base run. Exact
+  sign test on those 5 discordant pairs: one-sided p = 0.031, two-sided p = 0.0625. Details in
+  `results/exp1-summary.md`.
+- **Next action:** figures from `results/exp1-runs.csv`; the paper's experiment 1 section; then
+  experiment 2 (tasks, prompts, run files).
+- **Spent so far:** $479.29 reported, plus T14 and B12 (both timed out with no cost reported);
+  1,704 minutes of runs.
+- **Last session:** 2026-11-27 to 2026-11-29, Claude with Amir. Training done, 0.1.2 built and
+  installed, all 30 test runs run. Repo pushed to a private GitHub repo.
 
 ## How to pick up
 
@@ -181,3 +182,10 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   (B05), so boards were routed by hand in both conditions. Most partial runs fail on a few
   unconnected pads or DRC errors. Committed mid-run at Amir's request, without B03's
   unfinished files.
+- **2026-11-29** The 30 test runs finished at 01:51 UTC, all on 0.1.2, in one `--all` loop with
+  no machine failures. Every experience row has the frozen library (a0efe12cf4bf) before and
+  after with 0 writes; every base row starts with no folder and ends with the empty skeleton
+  (0007f5cff15c). Experience 8 full, base 3 full; checks passed 214 of 223 against 196 of 223.
+  Experience cost more on average ($12.75 against $10.26 a run) and took 40 against 37.5 min.
+  The repo was pushed to a private GitHub repo (`amirbehbahanian/MyChipAgent-Paper`) on
+  2026-11-28; no Release yet.

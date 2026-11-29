@@ -1,0 +1,22 @@
+robot-brain logic hold-up during battery sag (behavioural)
+* Battery: 12 V, a 100 ms shallow sag to 7 V (motor start), then a 5 ms deep dip to 4 V
+VBAT bat 0 PWL(0 12 10m 12 11m 7 110m 7 111m 12 150m 12 151m 4 156m 4 157m 12 200m 12)
+* Polyfuse + two SUD50P06-15 (15 mOhm each) as one series resistance
+RPATH bat vin_sw 0.08
+* D3 hold-up Schottky (generic Schottky model, SS510-class)
+D3 vin_sw vhold DSS
+.model DSS D(is=5u n=1.1 rs=0.02 bv=100 cjo=300p)
+* C1 470 uF bulk with 50 mOhm ESR, C2 1 uF ceramic
+C1 vhold c1n 470u
+RESR c1n 0 0.05
+C2 vhold 0 1u
+* LM2576 + P2 Edge + sensors as a constant-power load: 5 V x 0.6 A / 0.8 efficiency = 3.75 W
+BLOAD vhold 0 I = 3.75 / max(V(vhold), 3)
+.control
+set filetype=ascii
+set noaskquit
+tran 10u 200m
+write tran.raw
+quit
+.endc
+.end

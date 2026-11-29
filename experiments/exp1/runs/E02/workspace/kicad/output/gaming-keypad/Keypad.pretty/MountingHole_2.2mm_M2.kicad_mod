@@ -1,0 +1,41 @@
+(footprint "MountingHole_2.2mm_M2"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "M2 NPTH mounting hole, courtyard at screw-head size")
+
+  (property "Reference" "REF**" (at 0 -3 0)
+    (layer "F.SilkS")
+    (uuid "02057c4b-47c5-48ca-8e12-0148f1184f70")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "MountingHole_2.2mm_M2" (at 0 3 0)
+    (layer "F.Fab")
+    (uuid "500b59ee-adfc-4119-86fe-ed1ba6af3844")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "36690d3e-90ea-45e5-992c-65e194a302bd")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -2.2 -2.2)
+    (end 2.2 2.2)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "9503e977-65c5-4e81-afcd-fbded9e04313")
+  )
+
+  (pad "" np_thru_hole circle
+    (at 0 0)
+    (size 2.2 2.2)
+    (drill 2.2)
+    (layers "*.Cu" "*.Mask")
+    (uuid "7491ab54-7cae-4427-bed1-46e8d1130045")
+  )
+
+)

@@ -1,0 +1,45 @@
+{
+  "ngspice": [],
+  "computed": [
+    {
+      "name": "A_vhold_min",
+      "kind": "min",
+      "value": 5.631538305241135,
+      "unit": "V",
+      "how": "minimum of v(holda), at 0.01408 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "A_5V_min",
+      "kind": "min",
+      "value": 4.831538305241136,
+      "unit": "V",
+      "how": "minimum of v(out5a), at 0.01407 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "B_vhold_min",
+      "kind": "min",
+      "value": 2.548499550399949,
+      "unit": "V",
+      "how": "minimum of v(holdb), at 0.0134 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "B_5V_min",
+      "kind": "min",
+      "value": 1.748499550399949,
+      "unit": "V",
+      "how": "minimum of v(out5b), at 0.0134 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "A_5V_before",
+      "kind": "value_at",
+      "value": 5,
+      "unit": "V",
+      "how": "v(out5a) at 0.009 s, linear interpolation",
+      "analysis": "tran"
+    }
+  ]
+}

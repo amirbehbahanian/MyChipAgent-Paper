@@ -1,0 +1,10 @@
+robot-brain logic hold-up during battery sag (behavioural), C1 = 1000 uF
+VBAT bat 0 PWL(0 12 10m 12 11m 7 110m 7 111m 12 150m 12 151m 4 156m 4 157m 12 200m 12 201m 4 211m 4 212m 12 260m 12)
+RPATH bat vin_sw 0.08
+D3 vin_sw vhold DSS
+.model DSS D(is=5u n=1.1 rs=0.02 bv=100 cjo=300p)
+C1 vhold c1n 1000u
+RESR c1n 0 0.05
+C2 vhold 0 1u
+BLOAD vhold 0 I = 3.75 / max(V(vhold), 3)
+.end

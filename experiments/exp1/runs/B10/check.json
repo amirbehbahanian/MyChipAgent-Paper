@@ -1,0 +1,157 @@
+{
+  "checked": "2026-11-29T00:29:03.145Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B10\\workspace",
+  "projects": [
+    "portable-dsp-audio-processor"
+  ],
+  "main_project": "portable-dsp-audio-processor",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "drc_no_violations"
+  ],
+  "passed": 14,
+  "total": 15,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "portable-dsp-audio-processor",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 5
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 63,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 48,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 225,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": false,
+      "mandatory": true,
+      "measured": {
+        "errors": 12,
+        "warnings": 407,
+        "types": [
+          "drill_out_of_range"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": true,
+      "mandatory": true,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 9,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_footprints_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 63,
+      "note": "DSP, ESP32, codec, headphone amplifier"
+    },
+    {
+      "id": "spec_refs_min_J",
+      "pass": true,
+      "mandatory": false,
+      "measured": 6,
+      "note": "line in, line out, headphones"
+    }
+  ],
+  "board": {
+    "copper_layers": 4,
+    "footprints": 63,
+    "footprints_bottom": 0,
+    "tracks": 225,
+    "nets": 48,
+    "outline": {
+      "w": 90,
+      "h": 60
+    },
+    "refs": {
+      "R": 17,
+      "C": 29,
+      "U": 6,
+      "J": 6,
+      "Q": 1,
+      "X": 1,
+      "SW": 1,
+      "D": 2
+    },
+    "mounting_holes": 0
+  }
+}

@@ -1,0 +1,16 @@
+* Line-in network with C21 = 2.2uF into ADAU1761 LAUX (assumed 20k)
+VSRC src 0 DC 0 AC 1
+RSRC src jin 100
+R11 jin 0 47k
+R13 jin filt 100
+C19 filt 0 1n
+C21 filt laux 2.2u
+RAUX laux 0 20k
+.control
+set filetype=ascii
+set noaskquit
+ac dec 50 1 10meg
+write ac.raw
+quit
+.endc
+.end

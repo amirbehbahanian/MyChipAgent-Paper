@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B13\\workspace\\ngspice\\output\\robot-brain-sag",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B13\\workspace\\ngspice\\output\\robot-brain-sag\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B13\\workspace\\ngspice\\output\\robot-brain-sag\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 148,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "tran",
+      "command": "tran 10u 200m",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B13\\workspace\\ngspice\\output\\robot-brain-sag\\tran.raw",
+      "raw_rel": "ngspice/output/robot-brain-sag/tran.raw",
+      "points": 20032,
+      "scale": {
+        "name": "time",
+        "type": "time",
+        "from": 0,
+        "to": 0.2
+      },
+      "vectors": [
+        "v(bat)",
+        "v(c1n)",
+        "i(vbat)",
+        "v(vhold)",
+        "v(vin_sw)"
+      ],
+      "plotname": "Transient Analysis"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "vhold_before_sag",
+      "kind": "value_at",
+      "value": 11.652796412342653,
+      "unit": "V",
+      "how": "v(vhold) at 0.009 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "vhold_min_shallow_7V_100ms",
+      "kind": "min",
+      "value": 6.612142205051253,
+      "unit": "V",
+      "how": "minimum of v(vhold), at 0.01741 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "vhold_min_deep_4V_5ms",
+      "kind": "min",
+      "value": 5.948039085753642,
+      "unit": "V",
+      "how": "minimum of v(vhold), at 0.1563 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "bat_min_deep",
+      "kind": "min",
+      "value": 4,
+      "unit": "V",
+      "how": "minimum of v(bat), at 0.151 s",
+      "analysis": "tran"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "Using SPARSE 1.3 as Direct Linear Solver",
+    "Initial Transient Solution",
+    "--------------------------",
+    "Node                                   Voltage",
+    "----                                   -------",
+    "bat                                         12",
+    "vin_sw                                 11.9743",
+    "vhold                                  11.6523",
+    "c1n                                          0",
+    "vbat#branch                          -0.321824",
+    "No. of Data Rows : 20032",
+    "ASCII raw file \"tran.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

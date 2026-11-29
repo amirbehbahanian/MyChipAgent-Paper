@@ -41,3 +41,11 @@ One row per run, in the order they ran. Written by scripts/run-next.mjs from led
 | 35 | E06 | 5-volt-step-down-module | experience | 2026-11-28T20:32 | full | done |  | 127 | 0 | 2 | 0 | 754 | 9.8 | 102 | 54120 | 5107584 | 164232 | 3.42 |  |
 | 36 | E03 | matter-radio-board | experience | 2026-11-28T20:42 | partial | done | drc_no_unconnected | 142 | 0 | 3 | 0 | 695 | 10.9 | 88 | 65201 | 4754347 | 172336 | 3.64 |  |
 | 37 | B03 | matter-radio-board | base | 2026-11-28T20:53 | partial | done | drc_no_unconnected | 180 | 0 | 0 | 0 | 918 | 12.2 | 134 | 69968 | 6216284 | 168690 | 3.99 |  |
+| 38 | B13 | robot-brain | base | 2026-11-28T21:05 | full | done |  | 409 | 2 | 0 | 0 | 1409 | 24.5 | 172 | 145233 | 12492838 | 313672 | 7.91 |  |
+| 39 | E13 | robot-brain | experience | 2026-11-28T21:30 | full | done |  | 492 | 3 | 2 | 0 | 1789 | 40.0 | 204 | 215734 | 23803358 | 421969 | 12.45 |  |
+| 40 | E10 | portable-dsp-audio-processor | experience | 2026-11-28T22:10 | partial | done | drc_no_unconnected | 652 | 6 | 3 | 0 | 2589 | 83.8 | 304 | 427133 | 50352995 | 712060 | 24.31 |  |
+| 41 | B10 | portable-dsp-audio-processor | base | 2026-11-28T23:34 | partial | done | drc_no_violations | 683 | 4 | 0 | 0 | 2422 | 54.4 | 330 | 307768 | 40451981 | 564036 | 18.76 |  |
+| 42 | B08 | temperature-and-humidity-sensor-node | base | 2026-11-29T00:29 | partial | done | drc_no_violations | 190 | 0 | 0 | 0 | 923 | 10.3 | 132 | 58221 | 6297203 | 162013 | 3.72 |  |
+| 43 | E08 | temperature-and-humidity-sensor-node | experience | 2026-11-29T00:39 | full | done |  | 139 | 0 | 1 | 0 | 787 | 10.0 | 84 | 59654 | 4048846 | 148897 | 3.20 |  |
+| 44 | E02 | gaming-keypad | experience | 2026-11-29T00:49 | full | done |  | 402 | 4 | 2 | 0 | 1364 | 31.1 | 122 | 142836 | 10448110 | 310782 | 7.43 |  |
+| 45 | B02 | gaming-keypad | base | 2026-11-29T01:21 | partial | done | drc_no_violations, export_gerbers, export_drill, export_schematic_pdf | 432 | 13 | 0 | 0 | 1558 | 30.3 | 204 | 145899 | 15627544 | 300709 | 8.45 |  |

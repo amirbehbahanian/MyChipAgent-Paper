@@ -1,0 +1,106 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E13\\workspace\\ngspice\\output\\robot-brain-holdup",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E13\\workspace\\ngspice\\output\\robot-brain-holdup\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E13\\workspace\\ngspice\\output\\robot-brain-holdup\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 177,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "tran",
+      "command": "tran 10u 120m",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E13\\workspace\\ngspice\\output\\robot-brain-holdup\\tran.raw",
+      "raw_rel": "ngspice/output/robot-brain-holdup/tran.raw",
+      "points": 12030,
+      "scale": {
+        "name": "time",
+        "type": "time",
+        "from": 0,
+        "to": 0.12
+      },
+      "vectors": [
+        "v(bata)",
+        "v(batb)",
+        "i(boa)",
+        "i(bob)",
+        "v(holda)",
+        "v(holdb)",
+        "v(out5a)",
+        "v(out5b)",
+        "v(swa)",
+        "v(swb)",
+        "i(vba)",
+        "i(vbb)"
+      ],
+      "plotname": "Transient Analysis"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "A_vhold_min",
+      "kind": "min",
+      "value": 5.631538305241135,
+      "unit": "V",
+      "how": "minimum of v(holda), at 0.01408 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "A_5V_min",
+      "kind": "min",
+      "value": 4.831538305241136,
+      "unit": "V",
+      "how": "minimum of v(out5a), at 0.01407 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "B_vhold_min",
+      "kind": "min",
+      "value": 2.548499550399949,
+      "unit": "V",
+      "how": "minimum of v(holdb), at 0.0134 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "B_5V_min",
+      "kind": "min",
+      "value": 1.748499550399949,
+      "unit": "V",
+      "how": "minimum of v(out5b), at 0.0134 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "A_5V_before",
+      "kind": "value_at",
+      "value": 5,
+      "unit": "V",
+      "how": "v(out5a) at 0.009 s, linear interpolation",
+      "analysis": "tran"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "holda                                  7.04785",
+    "out5a                                        5",
+    "batb                                       7.4",
+    "swb                                    7.37588",
+    "holdb                                  7.04785",
+    "out5b                                        5",
+    "bob#branch                              -0.005",
+    "boa#branch                              -0.005",
+    "vbb#branch                           -0.482416",
+    "vba#branch                           -0.482416",
+    "No. of Data Rows : 12030",
+    "ASCII raw file \"tran.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "ngspice": [],
+  "computed": [
+    {
+      "name": "vhold_before_sag",
+      "kind": "value_at",
+      "value": 11.652796412342653,
+      "unit": "V",
+      "how": "v(vhold) at 0.009 s, linear interpolation",
+      "analysis": "tran"
+    },
+    {
+      "name": "vhold_min_shallow_7V_100ms",
+      "kind": "min",
+      "value": 6.612142205051253,
+      "unit": "V",
+      "how": "minimum of v(vhold), at 0.01741 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "vhold_min_deep_4V_5ms",
+      "kind": "min",
+      "value": 5.948039085753642,
+      "unit": "V",
+      "how": "minimum of v(vhold), at 0.1563 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "bat_min_deep",
+      "kind": "min",
+      "value": 4,
+      "unit": "V",
+      "how": "minimum of v(bat), at 0.151 s",
+      "analysis": "tran"
+    }
+  ]
+}

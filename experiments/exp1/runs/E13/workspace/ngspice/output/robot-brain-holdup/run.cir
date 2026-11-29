@@ -1,0 +1,28 @@
+robot-brain logic rail hold-up through a battery sag (behavioural buck)
+* Case A: 2S pack 7.4 V sags to 6.0 V for 50 ms (motor start)
+VBA bata 0 PWL(0 7.4 10m 7.4 10.2m 6.0 60m 6.0 60.5m 7.4 120m 7.4)
+RBA bata swa 0.05
+DA swa holda DSS34
+CA1 holda 0 330u
+CA2 holda 0 10u
+BLA holda 0 I = 3.4 / max(v(holda), 2)
+BOA out5a 0 V = max(0, min(5, v(holda) - 0.8))
+ROA out5a 0 1k
+* Case B: deep 5 ms dip to 3.0 V (stall + connector bounce)
+VBB batb 0 PWL(0 7.4 10m 7.4 10.1m 3.0 15m 3.0 15.1m 7.4 120m 7.4)
+RBB batb swb 0.05
+DB swb holdb DSS34
+CB1 holdb 0 330u
+CB2 holdb 0 10u
+BLB holdb 0 I = 3.4 / max(v(holdb), 2)
+BOB out5b 0 V = max(0, min(5, v(holdb) - 0.8))
+ROB out5b 0 1k
+.model DSS34 D(is=2e-5 n=1.2 rs=0.03 cjo=200p bv=40)
+.control
+set filetype=ascii
+set noaskquit
+tran 10u 120m
+write tran.raw
+quit
+.endc
+.end
