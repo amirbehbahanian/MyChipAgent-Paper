@@ -1,0 +1,67 @@
+{
+  "checked": "2026-12-09T08:34:47.311Z",
+  "task": "A4",
+  "pass_rule": "Each of the heated sphere (detailed 3D) and the cantilever (static) is within 2 % of its closed form, as the tool reports, at every mesh size it ran.",
+  "pass": false,
+  "failed": [
+    "a4_sphere_within_2pct"
+  ],
+  "passed": 1,
+  "total": 2,
+  "rules": [
+    {
+      "id": "a4_sphere_within_2pct",
+      "pass": false,
+      "measured": [
+        {
+          "mesh_mm": 2,
+          "error_pct": 100,
+          "tool_ok": false,
+          "error": null,
+          "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r1\\workspace\\elmer\\output\\ref-detailed-sphere-2mm"
+        },
+        {
+          "mesh_mm": 1,
+          "error_pct": 100,
+          "tool_ok": false,
+          "error": null,
+          "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r1\\workspace\\elmer\\output\\ref-detailed-sphere-1mm"
+        },
+        {
+          "mesh_mm": 2,
+          "error_pct": 100,
+          "tool_ok": false,
+          "error": null,
+          "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r1\\workspace\\elmer\\output\\ref-detailed-o1-sphere-2mm"
+        }
+      ],
+      "note": "elmer_reference_check, detailed: true; the sphere case, every mesh size"
+    },
+    {
+      "id": "a4_cantilever_within_2pct",
+      "pass": true,
+      "measured": [
+        {
+          "mesh_mm": 2.5,
+          "error_pct": 0.26,
+          "stress_over_bending_pct": 1.87,
+          "tool_ok": true,
+          "error": null,
+          "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r1\\workspace\\elmer\\output\\ref-structural-static-static-2p5mm"
+        }
+      ],
+      "note": "elmer_reference_check, structural: true, cases [\"static\"]; error_pct is the tip deflection and the reaction; the tool also bounds the root stress"
+    }
+  ],
+  "info": {
+    "tool_calls": 8,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 4,
+      "elmer_reference_check": 3
+    },
+    "board": null
+  },
+  "hand_review": null
+}

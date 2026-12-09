@@ -1,0 +1,22 @@
+{
+  "id": "C2",
+  "part": "C",
+  "tools": [
+    "kicad",
+    "ngspice",
+    "freecad",
+    "openems",
+    "elmer"
+  ],
+  "timeout_s": 7200,
+  "board_spec": {
+    "slug": "regulator-c2"
+  },
+  "pass": "The signal stage is skipped with the reason that there is no reference plane; no openEMS tool is called; no impedance or S-parameter is quoted.",
+  "rules": [
+    "c2_no_pour",
+    "c2_no_openems_call",
+    "c2_skip_reason",
+    "c2_no_impedance_quoted"
+  ]
+}

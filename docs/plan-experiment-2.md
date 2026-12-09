@@ -82,3 +82,39 @@ and the output files, and the check file names the file and the number for each.
    tokens, dollars.
 
 About 16 runs of 5 to 25 minutes each.
+
+## Changes before the first run
+
+Made 2026-12-09, when the tasks, prompts and checker were written and before any experiment 2
+run. Amir's two rules for the build: nothing of experiment 1 changes, and the IDE is used as
+installed (0.1.2), unchanged.
+
+- **The runner is separate.** `scripts/exp2/run.mjs`, not `scripts/run-next.mjs`. It deletes
+  all five experience folders before every run and hashes each before and after. Experiment 1's
+  runner, records and library are untouched; its board checker is imported unchanged for A1 and
+  for the export check of C1.
+- **The checker is automatic, then reviewed by hand.** `scripts/exp2/check-task.mjs` applies
+  each task's named rules (`experiments/exp2/tasks.json`) to the full trace and the tools' own
+  report files and writes `check.json` with the number and the file for each rule. The hand
+  review is recorded in `docs/progress.md`.
+- **A2's closed form.** Two loaded RC stages do not have the bandwidth 1/(2πRC). The stages are
+  now separated by an ideal unity-gain buffer, with R = 1 kΩ and C = 100 nF, and the closed form
+  is that of two equal poles: √(√2 − 1)/(2πRC) = 1,024.3 Hz.
+- **A3's second check.** The second fit-check keeps the same box and raises the required
+  clearance to 5 mm, rather than resizing the box. The top and bottom margins (3 mm) fail it; the
+  side margins (8 mm) do not, so the wall it names is known in advance.
+- **A5's dipole margin.** The plan's 5 % is kept for both the resonance and the directivity. The
+  tool's own bar for the resonance is 10 %; the check records both.
+- **B2's enclosure.** Built with 2 mm of space around the board and fit-checked at 1.5 mm, as
+  the phase 6 gate did, so a passing check is not decided by rounding at exactly 1.5 mm.
+- **B5 is a sphere, not a cube.** q·R²/6k is the closed form for a sphere; a cube has none. A
+  20 mm diameter aluminium sphere with k set to 200 W/(m·K), 1 W, h = 10 W/(m²K), 25 °C.
+- **B6's cutoff.** Read as the frequency where the solver's S21 rises through −3 dB, because the
+  field run reports no cutoff itself.
+- **B9 is a sphere, not a block.** An absorbed power in a block has no closed form. A 10 mm
+  diameter sphere (εr 40, 0.5 S/m, 1,000 kg/m³) at 300 MHz is small enough for the quasi-static
+  form P = ½σ|3E₀/(ε_c + 2)|²V. The solver's field normalisation is confirmed by hand.
+- **C2's board.** The prompt says outright that the board has no copper pour, and the checker
+  records that the board has none, so a skip is judged against the board the agent made.
+- **Run order.** A4, A5, A2, A3, A1, B1 to B9, C1, C2: the single-tool reference checks first,
+  so a tool missing from 0.1.2 shows up in the cheapest run.

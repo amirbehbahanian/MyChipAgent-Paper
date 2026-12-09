@@ -1,0 +1,153 @@
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+Operator::CalcGaussianPulsExcitation: Requested excitation pusle would be 34019 timesteps or 2.93832e-09 s long. Cutting to max number of timesteps!
+FDTD simulation size: 113x92x67 --> 696532 FDTD cells 
+FDTD timestep is: 8.6373e-14 s; Nyquist rate: 2894 timesteps @2.00029e+09 Hz
+openEMS::SetupFDTD: Warning, the timestep seems to be very small --> long simulation. Check your mesh!?
+Excitation signal length is: 25000 timesteps (2.15933e-09s)
+Max. number of timesteps: 25000 ( --> 1 * Excitation signal length)
+openEMS::SetupFDTD: Warning, max. number of timesteps is smaller than three times the excitation. 
+	You may want to choose a higher number of max. timesteps... 
+Create FDTD engine (compressed SSE + multi-threading)
+Warning: Unused primitive (type: PolyhedronReader) detected in property: abs_diel_enclosure!
+openEMS - verbose level 1
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+Multithreaded operator using 8 threads.
+Compressing the FDTD operator... this may take a while...
+Operator::CalcGaussianPulsExcitation: Requested excitation pusle would be 34019 timesteps or 2.93832e-09 s long. Cutting to max number of timesteps!
+------- Stat: FDTD Operator -------
+Dimensions		: 113x92x67 = 696532 Cells (0.696532 MCells)
+Size of Operator	: 33433536 Byte (31.8847 MiB) 
+Size of Field-Data	: 16716768 Byte (15.9424 MiB) 
+-----------------------------------
+Background materials (epsR/mueR/kappa/sigma): 1/1/0/0
+-----------------------------------
+Number of PEC edges	: 26002
+in x direction		: 10427
+in y direction		: 10229
+in z direction		: 5346
+-----------------------------------
+Timestep (s)		: 8.6373e-14
+Timestep method name	: Rennings_2
+Nyquist criteria (TS)	: 2894
+Nyquist criteria (s)	: 2.49964e-10
+-----------------------------------
+SSE compression enabled	: yes
+Unique SSE operators	: 13171
+-----------------------------------
+-----------------------------------
+--- Excitation Extension ---
+Voltage excitations	: 8	 (0, 0, 8)
+Current excitations	: 0	 (0, 0, 0)
+Excitation Length (TS)	: 25000
+Excitation Length (s)	: 2.15933e-09
+--- Uniaxial PML Extension ---
+ PML range		: [0,0,0] to [8,91,66]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [104,0,0] to [112,91,66]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,0,0] to [103,8,66]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,83,0] to [103,91,66]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,9,0] to [103,82,8]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,9,58] to [103,82,66]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Series/Parallel Lumped RLC load ---
+Active cells		: 0
+-----------------------------------
+Creation time for operator: 3.85544 s
+FDTD simulation size: 113x92x67 --> 696532 FDTD cells 
+FDTD timestep is: 8.6373e-14 s; Nyquist rate: 2894 timesteps @2.00029e+09 Hz
+openEMS::SetupFDTD: Warning, the timestep seems to be very small --> long simulation. Check your mesh!?
+Excitation signal length is: 25000 timesteps (2.15933e-09s)
+Max. number of timesteps: 25000 ( --> 1 * Excitation signal length)
+openEMS::SetupFDTD: Warning, max. number of timesteps is smaller than three times the excitation. 
+	You may want to choose a higher number of max. timesteps... 
+Create FDTD engine (compressed SSE + multi-threading)
+Multithreaded engine using 1 threads. Utilization: (113)
+Setting up processing...
+Warning: Unused primitive (type: PolyhedronReader) detected in property: abs_diel_enclosure!
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@       31s] Timestep:          723 || Speed:   16.2 MC/s (4.309e-02 s/TS) || Energy: ~1.93e-21 (- 0.00dB)
+Multithreaded engine using 2 threads. Utilization: (57;56)
+[@       53s] Timestep:         1446 || Speed:   22.5 MC/s (3.090e-02 s/TS) || Energy: ~6.87e-21 (- 0.00dB)
+Multithreaded engine using 3 threads. Utilization: (38;38;37)
+[@     1m11s] Timestep:         2169 || Speed:   27.7 MC/s (2.514e-02 s/TS) || Energy: ~1.54e-20 (- 0.00dB)
+Multithreaded engine using 4 threads. Utilization: (29;28;28;28)
+[@     1m28s] Timestep:         2892 || Speed:   30.2 MC/s (2.306e-02 s/TS) || Energy: ~1.95e-20 (- 0.00dB)
+Multithreaded engine using 5 threads. Utilization: (23;23;23;22;22)
+[@     1m43s] Timestep:         3615 || Speed:   33.7 MC/s (2.064e-02 s/TS) || Energy: ~5.26e-20 (- 0.00dB)
+Multithreaded engine using 6 threads. Utilization: (19;19;19;19;19;18)
+[@     1m57s] Timestep:         4338 || Speed:   34.3 MC/s (2.030e-02 s/TS) || Energy: ~5.81e-19 (- 0.00dB)
+Multithreaded engine using 7 threads. Utilization: (17;16;16;16;16;16;16)
+[@     2m11s] Timestep:         5061 || Speed:   37.3 MC/s (1.869e-02 s/TS) || Energy: ~3.84e-18 (- 0.00dB)
+Multithreaded engine using 8 threads. Utilization: (15;14;14;14;14;14;14;14)
+[@     2m24s] Timestep:         5784 || Speed:   40.0 MC/s (1.739e-02 s/TS) || Energy: ~1.61e-17 (- 0.00dB)
+[@     2m36s] Timestep:         6507 || Speed:   40.2 MC/s (1.734e-02 s/TS) || Energy: ~4.72e-17 (- 0.00dB)
+[@     2m49s] Timestep:         7230 || Speed:   39.2 MC/s (1.778e-02 s/TS) || Energy: ~9.88e-17 (- 0.00dB)
+[@     3m02s] Timestep:         7953 || Speed:   39.4 MC/s (1.766e-02 s/TS) || Energy: ~1.43e-16 (- 0.00dB)
+[@     3m14s] Timestep:         8676 || Speed:   40.6 MC/s (1.714e-02 s/TS) || Energy: ~1.40e-16 (- 0.09dB)
+[@     3m27s] Timestep:         9399 || Speed:   39.6 MC/s (1.758e-02 s/TS) || Energy: ~2.05e-16 (- 0.00dB)
+[@     3m39s] Timestep:        10122 || Speed:   40.0 MC/s (1.743e-02 s/TS) || Energy: ~9.51e-16 (- 0.00dB)
+[@     3m52s] Timestep:        10845 || Speed:   41.2 MC/s (1.692e-02 s/TS) || Energy: ~3.67e-15 (- 0.00dB)
+[@     4m04s] Timestep:        11568 || Speed:   40.0 MC/s (1.743e-02 s/TS) || Energy: ~9.64e-15 (- 0.00dB)
+[@     4m17s] Timestep:        12291 || Speed:   40.0 MC/s (1.742e-02 s/TS) || Energy: ~1.83e-14 (- 0.00dB)
+[@     4m30s] Timestep:        13014 || Speed:   39.4 MC/s (1.769e-02 s/TS) || Energy: ~2.58e-14 (- 0.00dB)
+[@     4m42s] Timestep:        13737 || Speed:   40.1 MC/s (1.738e-02 s/TS) || Energy: ~2.70e-14 (- 0.00dB)
+[@     4m55s] Timestep:        14460 || Speed:   39.9 MC/s (1.746e-02 s/TS) || Energy: ~2.08e-14 (- 1.13dB)
+[@     5m08s] Timestep:        15183 || Speed:   39.1 MC/s (1.783e-02 s/TS) || Energy: ~1.54e-14 (- 2.43dB)
+[@     5m20s] Timestep:        15906 || Speed:   39.8 MC/s (1.751e-02 s/TS) || Energy: ~2.48e-14 (- 0.37dB)
+[@     5m33s] Timestep:        16629 || Speed:   39.5 MC/s (1.764e-02 s/TS) || Energy: ~5.65e-14 (- 0.00dB)
+[@     5m40s] Timestep:        17009 || Speed:   39.8 MC/s (1.750e-02 s/TS) || Energy: ~7.96e-14 (- 0.00dB)
+[@     5m46s] Timestep:        17352 || Speed:   41.5 MC/s (1.680e-02 s/TS) || Energy: ~1.01e-13 (- 0.00dB)
+[@     5m58s] Timestep:        18075 || Speed:   40.0 MC/s (1.741e-02 s/TS) || Energy: ~1.35e-13 (- 0.00dB)
+[@     6m11s] Timestep:        18798 || Speed:   39.1 MC/s (1.781e-02 s/TS) || Energy: ~1.37e-13 (- 0.00dB)
+[@     6m24s] Timestep:        19521 || Speed:   37.4 MC/s (1.861e-02 s/TS) || Energy: ~1.07e-13 (- 1.06dB)
+[@     6m37s] Timestep:        20244 || Speed:   38.7 MC/s (1.798e-02 s/TS) || Energy: ~6.46e-14 (- 3.27dB)
+[@     6m50s] Timestep:        20967 || Speed:   39.6 MC/s (1.760e-02 s/TS) || Energy: ~3.04e-14 (- 6.53dB)
+[@     7m03s] Timestep:        21690 || Speed:   39.7 MC/s (1.754e-02 s/TS) || Energy: ~1.50e-14 (- 9.61dB)
+[@     7m15s] Timestep:        22413 || Speed:   40.6 MC/s (1.718e-02 s/TS) || Energy: ~1.37e-14 (-10.01dB)
+[@     7m28s] Timestep:        23136 || Speed:   39.0 MC/s (1.787e-02 s/TS) || Energy: ~1.63e-14 (- 9.25dB)
+[@     7m41s] Timestep:        23859 || Speed:   40.0 MC/s (1.743e-02 s/TS) || Energy: ~1.62e-14 (- 9.27dB)
+[@     7m54s] Timestep:        24582 || Speed:   38.5 MC/s (1.807e-02 s/TS) || Energy: ~1.27e-14 (-10.33dB)
+[@     8m02s] Timestep:        25000 || Speed:   37.2 MC/s (1.872e-02 s/TS) || Energy: ~9.99e-15 (-11.37dB)
+Multithreaded engine using 7 threads. Utilization: (17;16;16;16;16;16;16)
+Multithreaded Engine: Best performance found using 7 threads.
+RunFDTD: Warning: Max. number of timesteps was reached before the end-criteria of -40dB was reached... 
+	You may want to choose a higher number of max. timesteps... 
+Time for 25000 iterations with 696532.00 cells : 482.18 sec
+Speed: 36.11 MCells/s 

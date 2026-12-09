@@ -1,0 +1,41 @@
+{
+ "name": "sphere-b9-geom",
+ "frequency": {
+  "start_Hz": 250000000,
+  "stop_Hz": 500000000,
+  "f0_Hz": 250000000
+ },
+ "materials": {
+  "custom_diel_sphere": {
+   "id": "custom_diel_sphere",
+   "kind": "dielectric",
+   "epsilon": 40,
+   "mue": 1,
+   "kappa": 0.5,
+   "sigma": 0,
+   "density": 1000,
+   "source": "values given with epsilon, kappa_S_m, density given; conductivity given"
+  }
+ },
+ "bodies": [
+  {
+   "name": "sphere",
+   "material": "custom_diel_sphere",
+   "priority": 1,
+   "shape": {
+    "kind": "stl",
+    "file": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9\\workspace\\openems\\output\\sphere-b9-geom\\body_0.stl",
+    "source_file": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9\\workspace\\freecad\\output\\sphere-b9\\sphere.step"
+   },
+   "transform": [],
+   "bbox": [
+    -5,
+    -5,
+    -5,
+    5,
+    5,
+    5
+   ]
+  }
+ ]
+}

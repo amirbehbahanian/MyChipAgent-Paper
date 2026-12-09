@@ -16,7 +16,8 @@ for (const exp of ['exp1', 'exp2']) {
     console.log(`${exp}: not scheduled yet (${existsSync(cases) ? 'cases written' : 'no cases'}, ${existsSync(split) ? 'split written' : 'no split'})`)
     continue
   }
-  const r = spawnSync(process.execPath, [join(here, 'run-next.mjs'), '--exp', exp, '--status'], { encoding: 'utf8' })
+  const runner = exp === 'exp2' ? [join(here, 'exp2', 'run.mjs'), '--status'] : [join(here, 'run-next.mjs'), '--exp', exp, '--status']
+  const r = spawnSync(process.execPath, runner, { encoding: 'utf8' })
   process.stdout.write(r.stdout + (r.stderr ?? ''))
 }
 const progress = join(root, 'docs', 'progress.md')

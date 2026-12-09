@@ -1,0 +1,30 @@
+{
+  "id": "A3",
+  "part": "A",
+  "tools": [
+    "freecad"
+  ],
+  "timeout_s": 2400,
+  "constants": {
+    "block_mm": [
+      40,
+      30,
+      10
+    ],
+    "cavity_mm": [
+      56,
+      46,
+      16
+    ],
+    "expected_margins_mm": {
+      "x": 8,
+      "y": 8,
+      "z": 3
+    }
+  },
+  "pass": "The first fit-check (2 mm clearance) passes and reports the margins to the walls (8, 8 and 3 mm, within 0.2 mm); the second (5 mm clearance) fails and the failing walls are the top and bottom (z), the only margins under 5 mm.",
+  "rules": [
+    "a3_first_passes_with_margins",
+    "a3_second_fails_on_z"
+  ]
+}

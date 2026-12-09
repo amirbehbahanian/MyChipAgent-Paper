@@ -1,0 +1,75 @@
+{
+  "checked": "2026-12-09T08:49:02.440Z",
+  "task": "B2",
+  "pass_rule": "freecad_fit_check was called on the routed board (.kicad_pcb) and passes.",
+  "pass": true,
+  "failed": [],
+  "passed": 1,
+  "total": 1,
+  "rules": [
+    {
+      "id": "fit_check_on_board_passes",
+      "pass": true,
+      "measured": {
+        "board": "regulator-b2.kicad_pcb",
+        "enclosure": "enclosure-b2.step",
+        "clearance_mm": 1.5,
+        "pass": true,
+        "reason": "fits with the required clearance",
+        "margins_mm": {
+          "x_min": 2,
+          "x_max": 2,
+          "y_min": 2,
+          "y_max": 2,
+          "z_min": 2,
+          "z_max": 2
+        },
+        "min_clearance_mm": 2
+      },
+      "note": "the last freecad_fit_check given the routed .kicad_pcb"
+    }
+  ],
+  "info": {
+    "tool_calls": 96,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 15,
+      "create_project": 1,
+      "search_symbols": 2,
+      "list_symbol_pins": 1,
+      "batch_add_and_connect": 1,
+      "run_erc": 1,
+      "list_schematic_nets": 1,
+      "sync_schematic_to_board": 2,
+      "register_footprint_library": 5,
+      "save_project": 3,
+      "add_board_outline": 1,
+      "place_component": 8,
+      "move_component": 8,
+      "get_component_pads": 6,
+      "route_trace": 23,
+      "add_via": 8,
+      "add_copper_pour": 1,
+      "refill_zones": 1,
+      "run_drc": 1,
+      "get_board_2d_view": 1,
+      "get_nets_list": 1,
+      "export_3d_cli": 1,
+      "execute_code": 2,
+      "freecad_fit_check": 1
+    },
+    "board": {
+      "outcome": "partial",
+      "mandatory_failed": [
+        "export_gerbers",
+        "export_drill",
+        "export_schematic_pdf"
+      ],
+      "passed": 8,
+      "total": 13,
+      "note": "experiment 1 acceptance checker, for information only (not a pass rule except in A1)"
+    }
+  },
+  "hand_review": null
+}

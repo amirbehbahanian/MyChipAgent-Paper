@@ -1,0 +1,70 @@
+{
+  "checked": "2026-12-09T09:00:42.261Z",
+  "task": "B5",
+  "pass_rule": "The body came from FreeCAD's STEP file; the energy balance within 2 %; the centre-minus-surface rise within 5 % of the closed form q R^2 / 6k, with q, R and k as the run used them.",
+  "pass": false,
+  "failed": [
+    "b5_body_from_step",
+    "b5_balance_2pct",
+    "b5_rise_within_5pct"
+  ],
+  "passed": 0,
+  "total": 3,
+  "rules": [
+    {
+      "id": "b5_body_from_step",
+      "pass": false,
+      "measured": {
+        "input_files": [],
+        "body": {
+          "name": "sphere",
+          "source": "sphere",
+          "k_W_mK": 200,
+          "watts": 1,
+          "volume_mm3": 4173.52
+        }
+      },
+      "note": "elmer_thermal_3d given the STEP FreeCAD saved"
+    },
+    {
+      "id": "b5_balance_2pct",
+      "pass": false,
+      "measured": {
+        "ratio": 0,
+        "power_in_W": 1,
+        "power_out_W": 0,
+        "tool_ok": false
+      },
+      "note": "elmer_thermal_3d result.check.ratio"
+    },
+    {
+      "id": "b5_rise_within_5pct",
+      "pass": false,
+      "measured": {
+        "t_max_C": 25,
+        "t_min_C": 25,
+        "centre_minus_surface_K": 0,
+        "expected_K": 0.0199186,
+        "error_pct": 100,
+        "R_m": 0.00998783,
+        "q_W_m3": 239606,
+        "k_W_mK": 200,
+        "surface_expected_C": 104.771
+      },
+      "note": "body t_max (the centre) minus t_min (the skin) against q R^2 / 6k, with R from the meshed volume"
+    }
+  ],
+  "info": {
+    "tool_calls": 11,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 4,
+      "execute_code": 1,
+      "elmer_thermal_3d": 3,
+      "elmer_raw_run": 2
+    },
+    "board": null
+  },
+  "hand_review": null
+}

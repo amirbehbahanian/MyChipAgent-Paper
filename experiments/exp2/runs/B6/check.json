@@ -1,0 +1,69 @@
+{
+  "checked": "2026-12-09T09:03:41.906Z",
+  "task": "B6",
+  "pass_rule": "The body came from FreeCAD's STEP file; the first cutoff (S21 rising through -3 dB in the solver's own S-parameters) within 2 % of 6.557 GHz.",
+  "pass": false,
+  "failed": [
+    "b6_cutoff_within_2pct"
+  ],
+  "passed": 1,
+  "total": 2,
+  "rules": [
+    {
+      "id": "b6_body_from_step",
+      "pass": true,
+      "measured": {
+        "step_files": [
+          "wr90.step"
+        ],
+        "bodies": [
+          {
+            "name": "wr90",
+            "shape": "stl",
+            "material": "pec"
+          }
+        ]
+      },
+      "note": "openems_field_run given the STEP FreeCAD saved"
+    },
+    {
+      "id": "b6_cutoff_within_2pct",
+      "pass": false,
+      "measured": {
+        "cutoff_Hz": 5955750000,
+        "expected_Hz": 6557000000,
+        "error_pct": 9.16962,
+        "report": "wr90-b6-zref.field.json",
+        "points": 400,
+        "power_check": {
+          "ok": false,
+          "worst_power_sum": 1.3282738342883196,
+          "at_Hz": 6002500000,
+          "ports": {
+            "port_1": {
+              "max_power_sum": 1.3282738342883196,
+              "at_Hz": 6002500000,
+              "median_power_sum": 1.0017047831314394
+            }
+          },
+          "note": "power check FAILED: reflected plus transmitted power reaches 1.33 times the power put in at 6 GHz, which no passive structure can do; the ports did not resolve the wave (a port in the near field of a discontinuity, too coarse a mesh at the port, or a port kind that does not fit the line). The S-parameters are not to be trusted; fix the ports and run again."
+        }
+      },
+      "note": "the first frequency where the solver's S21 rises through -3 dB, interpolated, from the full field report"
+    }
+  ],
+  "info": {
+    "tool_calls": 14,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 4,
+      "execute_code": 4,
+      "openems_geometry": 1,
+      "openems_field_run": 3,
+      "openems_field_results": 1
+    },
+    "board": null
+  },
+  "hand_review": null
+}

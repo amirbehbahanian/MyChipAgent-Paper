@@ -1,0 +1,7 @@
+* AMS1117-5.0 behavioural model (fixed 5.0 V LDO, ~1.1 V dropout, 5 mA quiescent)
+* pin order: GND VO VI  (symbol pins 1=GND 2=VO 3=VI)
+.subckt AMS1117-5.0 GND VO VI
+B1 int GND V = min(5.0, max(V(VI,GND)-1.1, 0))
+Rout int VO 0.05
+Iq VI GND 5m
+.ends AMS1117-5.0

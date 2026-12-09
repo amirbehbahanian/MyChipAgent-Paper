@@ -1,0 +1,98 @@
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+FDTD simulation size: 27x27x119 --> 86751 FDTD cells 
+FDTD timestep is: 2.46567e-13 s; Nyquist rate: 405 timesteps @5.00702e+09 Hz
+Excitation signal length is: 5810 timesteps (1.43256e-09s)
+Max. number of timesteps: 20000 ( --> 3.44234 * Excitation signal length)
+Create FDTD engine (compressed SSE + multi-threading)
+Warning: Unused primitive (type: Cylinder) detected in property: pec!
+Warning: Unused primitive (type: CylindricalShell) detected in property: pec!
+Warning: Unused primitive (type: Cylinder) detected in property: pec!
+Warning: Unused primitive (type: CylindricalShell) detected in property: pec!
+openEMS - verbose level 1
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+Multithreaded operator using 8 threads.
+Compressing the FDTD operator... this may take a while...
+------- Stat: FDTD Operator -------
+Dimensions		: 27x27x119 = 86751 Cells (0.086751 MCells)
+Size of Operator	: 4164048 Byte (3.97115 MiB) 
+Size of Field-Data	: 2082024 Byte (1.98557 MiB) 
+-----------------------------------
+Background materials (epsR/mueR/kappa/sigma): 1/1/0/0
+-----------------------------------
+Number of PEC edges	: 76534
+in x direction		: 25228
+in y direction		: 25228
+in z direction		: 26078
+-----------------------------------
+Timestep (s)		: 2.46567e-13
+Timestep method name	: Rennings_2
+Nyquist criteria (TS)	: 405
+Nyquist criteria (s)	: 9.98597e-11
+-----------------------------------
+SSE compression enabled	: yes
+Unique SSE operators	: 3141
+-----------------------------------
+-----------------------------------
+--- Excitation Extension ---
+Voltage excitations	: 556	 (278, 278, 0)
+Current excitations	: 0	 (0, 0, 0)
+Excitation Length (TS)	: 5810
+Excitation Length (s)	: 1.43256e-09
+--- Uniaxial PML Extension ---
+ PML range		: [0,0,0] to [26,26,8]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [0,0,110] to [26,26,118]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+-----------------------------------
+Creation time for operator: 0.546102 s
+FDTD simulation size: 27x27x119 --> 86751 FDTD cells 
+FDTD timestep is: 2.46567e-13 s; Nyquist rate: 405 timesteps @5.00702e+09 Hz
+Excitation signal length is: 5810 timesteps (1.43256e-09s)
+Max. number of timesteps: 20000 ( --> 3.44234 * Excitation signal length)
+Create FDTD engine (compressed SSE + multi-threading)
+Multithreaded engine using 1 threads. Utilization: (27)
+Setting up processing...
+Warning: Unused primitive (type: Cylinder) detected in property: pec!
+Warning: Unused primitive (type: CylindricalShell) detected in property: pec!
+Warning: Unused primitive (type: Cylinder) detected in property: pec!
+Warning: Unused primitive (type: CylindricalShell) detected in property: pec!
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@        4s] Timestep:         1616 || Speed:   34.4 MC/s (2.520e-03 s/TS) || Energy: ~8.00e-16 (- 0.00dB)
+Multithreaded engine using 2 threads. Utilization: (14;13)
+[@        8s] Timestep:         4545 || Speed:   61.9 MC/s (1.402e-03 s/TS) || Energy: ~5.46e-16 (-18.19dB)
+Multithreaded engine using 3 threads. Utilization: (9;9;9)
+[@       12s] Timestep:         6969 || Speed:   52.3 MC/s (1.658e-03 s/TS) || Energy: ~2.89e-20 (-60.95dB)
+Multithreaded engine using 2 threads. Utilization: (14;13)
+Multithreaded Engine: Best performance found using 2 threads.
+RunFDTD: end-criteria of -40.00dB reached after 6969 timesteps (-60.95dB)
+Time for 6969 iterations with 86751.00 cells : 12.20 sec
+Speed: 49.57 MCells/s 

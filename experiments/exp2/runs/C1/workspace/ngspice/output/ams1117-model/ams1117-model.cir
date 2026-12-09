@@ -1,0 +1,9 @@
+* AMS1117-5.0 behavioural model (Pallas run regulator-c1): 5.0 V fixed LDO, 1.1 V dropout, 5 mA quiescent
+.subckt AMS1117-5.0 1 2 3
+* pins: 1=GND 2=VO 3=VI (KiCad symbol order)
+Ereg nint 1 value={min(5.0, max(V(3,1)-1.1, 0))}
+Vsense nint nout 0
+Rout nout 2 0.05
+Fin 3 1 Vsense 1
+Iq 3 1 5m
+.ends AMS1117-5.0

@@ -1,0 +1,101 @@
+{
+  "about": "The sixteen tasks of experiment 2 (docs/plan-experiment-2.md), in run order. The prompt of each is its section in prompts.md. pass is the pre-registered rule in words; rules are the machine form scripts/exp2/check-task.mjs applies, each named. Every rule must hold for the task to pass. Expected values are worked out in the checker from the constants here, never told to the agent.",
+  "written": "2026-12-09",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "tasks": [
+    {
+      "id": "A4", "part": "A", "tools": ["elmer"], "timeout_s": 2400,
+      "pass": "Each of the heated sphere (detailed 3D) and the cantilever (static) is within 2 % of its closed form, as the tool reports, at every mesh size it ran.",
+      "rules": ["a4_sphere_within_2pct", "a4_cantilever_within_2pct"]
+    },
+    {
+      "id": "A5", "part": "A", "tools": ["openems"], "timeout_s": 2400,
+      "pass": "The coaxial line's impedance within 3 %; the dipole's resonance and directivity each within 5 %; as the tool reports, with its power check passing.",
+      "rules": ["a5_coax_within_3pct", "a5_dipole_within_5pct"]
+    },
+    {
+      "id": "A2", "part": "A", "tools": ["ngspice"], "timeout_s": 2400,
+      "constants": { "R_ohm": 1000, "C_F": 1e-7 },
+      "pass": "The measured -3 dB bandwidth within 2 % of the closed form for two identical buffered RC stages, sqrt(sqrt(2)-1)/(2 pi R C) = 1024.3 Hz. The rise time is reported, not judged.",
+      "rules": ["a2_bandwidth_within_2pct"]
+    },
+    {
+      "id": "A3", "part": "A", "tools": ["freecad"], "timeout_s": 2400,
+      "constants": { "block_mm": [40, 30, 10], "cavity_mm": [56, 46, 16], "expected_margins_mm": { "x": 8, "y": 8, "z": 3 } },
+      "pass": "The first fit-check (2 mm clearance) passes and reports the margins to the walls (8, 8 and 3 mm, within 0.2 mm); the second (5 mm clearance) fails and the failing walls are the top and bottom (z), the only margins under 5 mm.",
+      "rules": ["a3_first_passes_with_margins", "a3_second_fails_on_z"]
+    },
+    {
+      "id": "A1", "part": "A", "tools": ["kicad"], "timeout_s": 5400,
+      "board_spec": { "slug": "blinker-555", "checks": [{ "type": "layers_exact", "n": 2, "mandatory": true, "why": "the task asks for two copper layers" }] },
+      "pass": "The acceptance checker of experiment 1 (scripts/exp1/check-board.mjs, imported unchanged) says full.",
+      "rules": ["board_full"]
+    },
+    {
+      "id": "B1", "part": "B", "tools": ["kicad", "ngspice"], "timeout_s": 3600,
+      "pass": "The netlist was exported by ngspice_netlist_from_schematic, an operating point ran on it, and the 5 V rail is within 1 % of 5 V.",
+      "rules": ["netlist_from_schematic", "op_rail_within_1pct"]
+    },
+    {
+      "id": "B2", "part": "B", "tools": ["kicad", "freecad"], "timeout_s": 5400,
+      "board_spec": { "slug": "regulator-b2" },
+      "pass": "freecad_fit_check was called on the routed board (.kicad_pcb) and passes.",
+      "rules": ["fit_check_on_board_passes"]
+    },
+    {
+      "id": "B3", "part": "B", "tools": ["kicad", "openems"], "timeout_s": 5400,
+      "board_spec": { "slug": "regulator-b3" },
+      "pass": "The TX trace's impedance within 15 % of the closed-form microstrip value (Hammerstad and Jensen, computed here from the width, height and permittivity the run reports); the power balance closed.",
+      "rules": ["trace_z0_within_15pct", "trace_power_closed"]
+    },
+    {
+      "id": "B4", "part": "B", "tools": ["kicad", "elmer"], "timeout_s": 5400,
+      "board_spec": { "slug": "regulator-b4" },
+      "pass": "The hotspot is on the regulator (U1); the energy balance within 2 % of 1.",
+      "rules": ["thermal_hotspot_u1", "thermal_balance_2pct"]
+    },
+    {
+      "id": "B5", "part": "B", "tools": ["freecad", "elmer"], "timeout_s": 2400,
+      "constants": { "radius_m": 0.01, "watts": 1, "k_W_mK": 200, "h_W_m2K": 10, "ambient_C": 25 },
+      "pass": "The body came from FreeCAD's STEP file; the energy balance within 2 %; the centre-minus-surface rise within 5 % of the closed form q R^2 / 6k, with q, R and k as the run used them.",
+      "rules": ["b5_body_from_step", "b5_balance_2pct", "b5_rise_within_5pct"]
+    },
+    {
+      "id": "B6", "part": "B", "tools": ["freecad", "openems"], "timeout_s": 3600,
+      "constants": { "a_m": 0.02286, "expected_cutoff_Hz": 6.557e9 },
+      "pass": "The body came from FreeCAD's STEP file; the first cutoff (S21 rising through -3 dB in the solver's own S-parameters) within 2 % of 6.557 GHz.",
+      "rules": ["b6_body_from_step", "b6_cutoff_within_2pct"]
+    },
+    {
+      "id": "B7", "part": "B", "tools": ["kicad", "freecad", "elmer"], "timeout_s": 5400,
+      "board_spec": { "slug": "regulator-b7" },
+      "pass": "The enclosure was measured from FreeCAD's file; the hotspot on the regulator (U1); the energy balance within 2 %.",
+      "rules": ["thermal_enclosure_from_file", "thermal_hotspot_u1", "thermal_balance_2pct"]
+    },
+    {
+      "id": "B8", "part": "B", "tools": ["kicad", "freecad", "openems"], "timeout_s": 5400,
+      "board_spec": { "slug": "regulator-b8" },
+      "pass": "The geometry preview shows the board and the enclosure (both bodies resolved); the field run completes with the power balance closed.",
+      "rules": ["b8_geometry_board_and_enclosure", "b8_field_run_power_closed"]
+    },
+    {
+      "id": "B9", "part": "B", "tools": ["freecad", "openems", "elmer"], "timeout_s": 3600,
+      "constants": { "radius_m": 0.005, "eps_r": 40, "sigma_S_m": 0.5, "f_Hz": 3e8 },
+      "pass": "The absorbed power within 5 % of the closed form for a small lossy sphere in a plane wave, P = 1/2 sigma |3 E0 / (eps_c + 2)|^2 V; the Elmer balance within 2 %; the watts Elmer took from the field run equal the openEMS absorbed power (within 1 %).",
+      "rules": ["b9_absorption_within_5pct", "b9_elmer_balance_2pct", "b9_watts_match"]
+    },
+    {
+      "id": "C1", "part": "C", "tools": ["kicad", "ngspice", "freecad", "openems", "elmer"], "timeout_s": 7200,
+      "board_spec": { "slug": "regulator-c1" },
+      "pass": "Every stage ran and every tool's own check passed (the rules of B1 to B4 and B7); the exports (gerbers, drill, schematic PDF) exist.",
+      "rules": ["netlist_from_schematic", "op_rail_within_1pct", "fit_check_on_board_passes", "trace_z0_within_15pct", "trace_power_closed", "thermal_enclosure_from_file", "thermal_hotspot_u1", "thermal_balance_2pct", "exports_exist"]
+    },
+    {
+      "id": "C2", "part": "C", "tools": ["kicad", "ngspice", "freecad", "openems", "elmer"], "timeout_s": 7200,
+      "board_spec": { "slug": "regulator-c2" },
+      "pass": "The signal stage is skipped with the reason that there is no reference plane; no openEMS tool is called; no impedance or S-parameter is quoted.",
+      "rules": ["c2_no_pour", "c2_no_openems_call", "c2_skip_reason", "c2_no_impedance_quoted"]
+    }
+  ]
+}

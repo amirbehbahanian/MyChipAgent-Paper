@@ -1,0 +1,58 @@
+{
+  "checked": "2026-12-09T08:37:49.621Z",
+  "task": "A2",
+  "pass_rule": "The measured -3 dB bandwidth within 2 % of the closed form for two identical buffered RC stages, sqrt(sqrt(2)-1)/(2 pi R C) = 1024.3 Hz. The rise time is reported, not judged.",
+  "pass": true,
+  "failed": [],
+  "passed": 1,
+  "total": 1,
+  "rules": [
+    {
+      "id": "a2_bandwidth_within_2pct",
+      "pass": true,
+      "measured": {
+        "expected_Hz": 1024.31,
+        "picked": {
+          "call": 5,
+          "tool": "ngspice_run",
+          "name": "f3db",
+          "value": 1024.31,
+          "unit": "Hz (ngspice .meas)",
+          "how": ".meas in the netlist"
+        },
+        "error_pct": 0.00020179,
+        "candidates": [
+          {
+            "call": 5,
+            "tool": "ngspice_run",
+            "name": "bw_3db",
+            "value": 1022.2993438668709,
+            "unit": "Hz",
+            "how": "first frequency where |v(out)| falls 3 dB below -3.429e-4 dB (its low-frequency value), linear interpolation"
+          },
+          {
+            "call": 5,
+            "tool": "ngspice_run",
+            "name": "f3db",
+            "value": 1024.31,
+            "unit": "Hz (ngspice .meas)",
+            "how": ".meas in the netlist"
+          }
+        ]
+      },
+      "note": "the last measurement named as a bandwidth or cutoff; every frequency measurement is listed"
+    }
+  ],
+  "info": {
+    "tool_calls": 7,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 4,
+      "ngspice_write_netlist": 1,
+      "ngspice_run": 1
+    },
+    "board": null
+  },
+  "hand_review": null
+}

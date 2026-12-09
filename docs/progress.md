@@ -13,12 +13,22 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   15 (88%). In 5 cases only the experience run was full; in no case only the base run. Exact
   sign test on those 5 discordant pairs: one-sided p = 0.031, two-sided p = 0.0625. Details in
   `results/exp1-summary.md`.
-- **Next action:** figures from `results/exp1-runs.csv`; the paper's experiment 1 section; then
-  experiment 2 (tasks, prompts, run files).
-- **Spent so far:** $479.29 reported, plus T14 and B12 (both timed out with no cost reported);
-  1,704 minutes of runs.
-- **Last session:** 2026-11-27 to 2026-11-29, Claude with Amir. Training done, 0.1.2 built and
-  installed, all 30 test runs run. Repo pushed to a private GitHub repo.
+- **Experiment 2 is run in full:** 16 of 16 tasks on 0.1.2, 2026-12-09, plus one machine
+  failure (A4, sign-in lapsed) retried as A4r1. 9 of 16 pass: part A 3 of 5, part B 5 of 9,
+  part C 1 of 2. Details in `results/exp2-summary.md` and each run's `check.json`.
+- **Experiment 2's failures, by cause:** three are defects in the installed app, which per
+  Amir's rule was not changed: `elmer_thermal_3d` writes no heat source (A4r1's sphere, B5, B9's
+  Elmer half); `openems_field_run` reads a STEP solid as a surface, so a dielectric STEP body
+  absorbs nothing (B9); the IDE cuts every tool call at 600 s, below the field run's own budget
+  (B8). Two fail the plan's strict margins: A5's dipole resonance 8.2 % against 5 % (the tool's
+  own bar is 10 %), and C2, which skipped the signal stage for the right reason but first called
+  `openems_board_ports` to look. B6's main run brackets the cutoff at 6.5425 to 6.5575 GHz, but
+  its S21 has no −3 dB crossing, as the rule asks for.
+- **Next action:** Amir's hand review of the experiment 2 checks; figures for both experiments;
+  the paper's sections.
+- **Spent so far:** experiment 1 $479.29 (plus T14 and B12, no cost reported), 1,704 minutes;
+  experiment 2 $21.58, 100 minutes.
+- **Last session:** 2026-12-09, Claude with Amir. Experiment 2 built (new files only) and run.
 
 ## How to pick up
 
@@ -76,12 +86,12 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
 ## Experiment 2 checklist
 
 - [x] `docs/plan-experiment-2.md`: the sixteen tasks and their pass rules
-- [ ] `experiments/exp2/tasks.json` and `prompts.md`
-- [ ] Make-runs for exp2; the runner's empty-folders rule for all five tools
-- [ ] Part A runs (5)
-- [ ] Part B runs (9)
-- [ ] Part C runs (2)
-- [ ] `results/exp2-summary.md`
+- [x] `experiments/exp2/tasks.json` and `prompts.md`
+- [x] Make-runs for exp2; the runner's empty-folders rule for all five tools (`scripts/exp2/`)
+- [x] Part A runs (5)
+- [x] Part B runs (9)
+- [x] Part C runs (2)
+- [x] `results/exp2-summary.md`
 
 ## Measured so far
 
@@ -189,3 +199,38 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   Experience cost more on average ($12.75 against $10.26 a run) and took 40 against 37.5 min.
   The repo was pushed to a private GitHub repo (`amirbehbahanian/MyChipAgent-Paper`) on
   2026-11-28; no Release yet.
+- **2026-12-09** Experiment 2 built and started. Amir's rules for it: nothing of experiment 1
+  changes, and the IDE is used as installed (0.1.2), unchanged. New files only:
+  `experiments/exp2/tasks.json` (16 tasks with named pass rules), `prompts.md`, the run files and
+  `schedule.json`; `scripts/exp2/` holds its own runner (`run.mjs`, which deletes all five
+  experience folders before each run), `make-runs.mjs` and the checker `check-task.mjs`.
+  `scripts/status.mjs` now calls the exp2 runner for exp2's line; its exp1 line is unchanged. The
+  plan's closed forms for A2, B5 and B9 did not fit their geometry and were fixed before the
+  first run, with the other clarifications, under "Changes before the first run" in the plan.
+- **2026-12-09** A4, the first experiment 2 run, never reached the model: the Claude sign-in
+  had expired ("OAuth session expired and could not be refreshed"), 0 tool calls, $0. The
+  runner then still scored it as a failed task, so its ledger row reads `fail`; read it as a
+  machine failure. The runner now records such a run as `machine` and stops. A4r1 was added to
+  the schedule to run once Amir signs in again through the IDE window.
+- **2026-12-09** A4r1 ran: the cantilever passed (tip and reaction 0.26 %, stress 1.87 %), the
+  heated sphere failed at every mesh size with error 100 % and energy ratio 0. Cause, read from
+  the run's own `thermal3d.sif`: the solver input that 0.1.2's `elmer_thermal_3d` writes has no
+  Body Force section, so the 1 W never enters the solve (the report's power in is 0.838 W, the
+  heat out 0). A defect in the installed app, not the run. Per Amir's rule the IDE is not
+  changed; B5 and B9, which use the same tool, are expected to show it too.
+- **2026-12-09** B1 was first scored `fail` by a checker bug: `ngspice_netlist_from_schematic`
+  reports ok false whenever the export still needs a source and an analysis, which every
+  schematic export does. The export did happen; the agent added a 12 V source to it and ran the
+  operating point: 4.99985 V on the 5 V rail. The checker now counts a call that wrote a netlist;
+  B1 rechecked with `--check` (the ledger row carries the recheck time).
+- **2026-12-09** Experiment 2 ran in one `--all` loop, 08:33 to 10:16 UTC: 9 of 16 pass, $21.58.
+  The hand review, run by run: A2 1,024.31 Hz against 1,024.3; A3 margins 8, 8, 3 mm and the
+  5 mm check names z; A1 full (14 of 14); B1 and C1 rail 4.99985 V; B3 and C1 trace 117 and
+  118 Ω against 134.7 Ω closed form (13 % and 12 %; the tool's own reference, with copper
+  thickness, is 129 Ω); B4, B7 and C1 hotspot on U1, balance 1.00. B5's agent solved the sphere
+  itself through `elmer_raw_run` after `elmer_thermal_3d` dropped the heat; that is not the
+  pass rule's path, so B5 stays a fail. C1 was first scored `fail` by the same checker bug as B1
+  (the loop had loaded the old checker) and rechecked to `pass`. The scrub found the user name
+  in B4, B7 and B8's traces, split across streamed reply chunks; the exp2 scrub now also
+  replaces the user folder after "Users" alone, and the three were rescrubbed (`--rescrub`,
+  ledger hashes updated).

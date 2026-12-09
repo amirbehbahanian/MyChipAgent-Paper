@@ -1,0 +1,209 @@
+{
+ "ok": true,
+ "kind": "geometry",
+ "name": "b8-tx-enclosure",
+ "what": "3 bodies resolved for a field run (STEP files through Gmsh, boards through KiCAD's Python); nothing solved. The preview model shows them; the wavelengths say how fine a mesh the band needs.",
+ "bodies": [
+  {
+   "name": "board_dielectric",
+   "shape": {
+    "kind": "linpoly",
+    "points": [
+     [
+      40,
+      0,
+      0,
+      40
+     ],
+     [
+      0,
+      0,
+      30,
+      30
+     ]
+    ],
+    "norm_dir": "z",
+    "elevation": 0,
+    "length": 1.6
+   },
+   "material": {
+    "id": "fr4_diel_board_dielectric",
+    "kind": "dielectric",
+    "epsilon": 4.5,
+    "kappa_S_m": 0.0049,
+    "conductivity_S_m": null,
+    "density": 1850,
+    "source": "fr4 table with epsilon given; the table's conductivity 0.0049 S/m (a typical value at about 1 GHz)"
+   },
+   "bbox_mm": [
+    0,
+    0,
+    0,
+    40,
+    30,
+    1.6
+   ],
+   "priority": 1,
+   "source": "board %USERPROFILE%/Documents/Amir/SideProjects/MyChipAgent-Paper/experiments/exp2/runs/B8/workspace/kicad/output/regulator-b8/regulator-b8.kicad_pcb: the dielectric as one slab (1 stackup layer, εr 4.50 averaged, from a default built from the board thickness)"
+  },
+  {
+   "name": "board",
+   "shape": {
+    "kind": "copper",
+    "layers": [
+     {
+      "name": "F.Cu",
+      "z": 1.565,
+      "thickness": 0.035,
+      "polygons": 13
+     },
+     {
+      "name": "B.Cu",
+      "z": 0,
+      "thickness": 0.035,
+      "polygons": 8
+     }
+    ]
+   },
+   "material": {
+    "id": "fr4_diel_board",
+    "kind": "dielectric",
+    "epsilon": 4.4,
+    "kappa_S_m": 0.0049,
+    "conductivity_S_m": null,
+    "density": 1850,
+    "source": "fr4 table; the table's conductivity 0.0049 S/m (a typical value at about 1 GHz)"
+   },
+   "bbox_mm": [
+    0,
+    0,
+    0,
+    40,
+    30,
+    1.6
+   ],
+   "priority": 1,
+   "source": "board %USERPROFILE%/Documents/Amir/SideProjects/MyChipAgent-Paper/experiments/exp2/runs/B8/workspace/kicad/output/regulator-b8/regulator-b8.kicad_pcb: the copper of F.Cu, B.Cu as 21 polygons"
+  },
+  {
+   "name": "enclosure",
+   "shape": {
+    "kind": "stl",
+    "file": "%USERPROFILE%/Documents/Amir/SideProjects/MyChipAgent-Paper/experiments/exp2/runs/B8/workspace/freecad/output/regulator-b8-enclosure/regulator-b8-enclosure.step"
+   },
+   "material": {
+    "id": "abs_diel_enclosure",
+    "kind": "dielectric",
+    "epsilon": 2.7,
+    "kappa_S_m": 0.00105,
+    "conductivity_S_m": null,
+    "density": 1040,
+    "source": "abs table; the table's conductivity 0.00105 S/m (a typical value at about 1 GHz)"
+   },
+   "bbox_mm": [
+    -4,
+    -4,
+    -5.405,
+    44,
+    34,
+    14.135
+   ],
+   "priority": 1,
+   "source": "file %USERPROFILE%/Documents/Amir/SideProjects/MyChipAgent-Paper/experiments/exp2/runs/B8/workspace/freecad/output/regulator-b8-enclosure/regulator-b8-enclosure.step"
+  }
+ ],
+ "bbox_mm": [
+  -4,
+  -4,
+  -5.405,
+  44,
+  34,
+  14.135
+ ],
+ "size_mm": [
+  48,
+  38,
+  19.54
+ ],
+ "wavelengths_mm_at_f_stop": {
+  "fr4_diel_board": {
+   "epsilon": 4.4,
+   "wavelength_mm": 71.46022331024511
+  },
+  "fr4_diel_board_dielectric": {
+   "epsilon": 4.5,
+   "wavelength_mm": 70.66176000012774
+  },
+  "abs_diel_enclosure": {
+   "epsilon": 2.7,
+   "wavelength_mm": 91.2239398980667
+  },
+  "air": {
+   "epsilon": 1,
+   "wavelength_mm": 149.896229
+  }
+ },
+ "mesh_hint": {
+  "res_air_mm": 7.4948,
+  "cells_per_wavelength": 20,
+  "f_stop_Hz": 2000000000
+ },
+ "materials": {
+  "fr4_diel_board_dielectric": {
+   "kind": "dielectric",
+   "epsilon": 4.5,
+   "kappa_S_m": 0.0049,
+   "conductivity_S_m": null,
+   "density": 1850,
+   "source": "fr4 table with epsilon given; the table's conductivity 0.0049 S/m (a typical value at about 1 GHz)"
+  },
+  "fr4_diel_board": {
+   "kind": "dielectric",
+   "epsilon": 4.4,
+   "kappa_S_m": 0.0049,
+   "conductivity_S_m": null,
+   "density": 1850,
+   "source": "fr4 table; the table's conductivity 0.0049 S/m (a typical value at about 1 GHz)"
+  },
+  "abs_diel_enclosure": {
+   "kind": "dielectric",
+   "epsilon": 2.7,
+   "kappa_S_m": 0.00105,
+   "conductivity_S_m": null,
+   "density": 1040,
+   "source": "abs table; the table's conductivity 0.00105 S/m (a typical value at about 1 GHz)"
+  }
+ },
+ "view": {
+  "vertices": 9934,
+  "triangles": 7520,
+  "fields": [
+   {
+    "id": "body",
+    "label": "body",
+    "unit": "",
+    "min": 0,
+    "max": 2
+   }
+  ],
+  "morphs": [],
+  "suggested_scale": 1,
+  "extent_mm": 48,
+  "cut": null
+ },
+ "files": {
+  "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B8\\workspace\\openems\\output\\b8-tx-enclosure",
+  "spec": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B8\\workspace\\openems\\output\\b8-tx-enclosure\\geometry_spec.json",
+  "glb": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B8\\workspace\\openems\\output\\b8-tx-enclosure\\b8-tx-enclosure.preview.glb",
+  "glb_rel": "openems/output/b8-tx-enclosure/b8-tx-enclosure.preview.glb"
+ },
+ "timings_s": {
+  "total": 0.969
+ },
+ "notes": [
+  "board board: the board has no stackup definition; 2 copper layers of 35 um and 1 dielectric gap(s) of 1.530 mm FR4 (epsilon 4.5, loss tangent 0.02) assumed from the 1.60 mm board thickness",
+  "Body \"board\": the stackup states a loss tangent of 0.02 for its dielectric; the solver takes a conductivity, so the fr4 table with epsilon given; the table's conductivity 0.0049 S/m (a typical value at about 1 GHz); give kappa_S_m (κ = tan δ · 2π · f · ε0 · εr at the frequency of interest, worked out and stated) to use the stackup's own loss",
+  "Body \"board\" is the board %USERPROFILE%/Documents/Amir/SideProjects/MyChipAgent-Paper/experiments/exp2/runs/B8/workspace/kicad/output/regulator-b8/regulator-b8.kicad_pcb: its outline extruded as one dielectric slab and every copper polygon of F.Cu, B.Cu at its stackup height; components are not modelled."
+ ],
+ "open": "The IDE opens the preview model beside this conversation."
+}

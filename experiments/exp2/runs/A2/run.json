@@ -1,0 +1,8 @@
+{
+  "name": "A2",
+  "prompt": "You are running headless for an experiment. Nobody can answer a question in this run, so do not ask one: every constant you need is stated below; if something is still missing, make a reasonable engineering assumption, list it in your reply, and carry on. Use the tools this task names and keep every file in the workspace. Finish with a short summary: what you ran with each tool, the headline numbers with their units, what you could not do, and the files that matter.\n\nTask A2, ngspice alone, run name `rc-filter`. Write the netlist of a two-stage RC low-pass filter with the stages separated by an ideal buffer: V1 drives R1 = 1 kΩ to node n1, with C1 = 100 nF from n1 to ground; an ideal unity-gain buffer (a voltage-controlled voltage source of gain 1) copies n1 to node n2; R2 = 1 kΩ runs from n2 to the output node out, with C2 = 100 nF from out to ground. V1 is a 1 V AC source for the AC analysis and a 0 to 1 V step with a 1 µs rise for the transient. Run (a) a transient over 5 ms and measure the 10 % to 90 % rise time at out, and (b) an AC analysis from 10 Hz to 1 MHz with at least 100 points per decade and measure the −3 dB bandwidth of out relative to its low-frequency gain. Report both numbers with units.",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "workspace": "workspace",
+  "timeout_s": 2400
+}

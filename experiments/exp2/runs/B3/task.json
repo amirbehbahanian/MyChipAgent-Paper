@@ -1,0 +1,17 @@
+{
+  "id": "B3",
+  "part": "B",
+  "tools": [
+    "kicad",
+    "openems"
+  ],
+  "timeout_s": 5400,
+  "board_spec": {
+    "slug": "regulator-b3"
+  },
+  "pass": "The TX trace's impedance within 15 % of the closed-form microstrip value (Hammerstad and Jensen, computed here from the width, height and permittivity the run reports); the power balance closed.",
+  "rules": [
+    "trace_z0_within_15pct",
+    "trace_power_closed"
+  ]
+}

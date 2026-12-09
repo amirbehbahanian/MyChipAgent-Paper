@@ -1,0 +1,71 @@
+{
+  "checked": "2026-12-09T08:45:46.980Z",
+  "task": "B1",
+  "pass_rule": "The netlist was exported by ngspice_netlist_from_schematic, an operating point ran on it, and the 5 V rail is within 1 % of 5 V.",
+  "pass": true,
+  "failed": [],
+  "passed": 2,
+  "total": 2,
+  "rules": [
+    {
+      "id": "netlist_from_schematic",
+      "pass": true,
+      "measured": {
+        "exports": 1,
+        "netlist": "ngspice/output/regulator-b1-op/regulator-b1-op.cir",
+        "substitutions": [],
+        "op_runs": 1,
+        "op_runs_on_that_file": 0
+      },
+      "note": "ngspice_netlist_from_schematic, then an ngspice_run with an operating point"
+    },
+    {
+      "id": "op_rail_within_1pct",
+      "pass": true,
+      "measured": {
+        "picked": {
+          "call": 24,
+          "name": "V_5V_rail",
+          "value": 4.999854623732884,
+          "how": "v(/+5v) at the single point of the Operating Point plot (an operating point has one row, so final_value is that value)"
+        },
+        "error_pct": 0.00290753,
+        "candidates": [
+          {
+            "call": 24,
+            "name": "V_5V_rail",
+            "value": 4.999854623732884,
+            "how": "v(/+5v) at the single point of the Operating Point plot (an operating point has one row, so final_value is that value)"
+          },
+          {
+            "call": 24,
+            "name": "V_LED_anode",
+            "value": 2.09232928141554,
+            "how": "v(/led_a) at the single point of the Operating Point plot (an operating point has one row, so final_value is that value)"
+          }
+        ]
+      },
+      "note": "the last operating-point voltage named as the 5 V rail"
+    }
+  ],
+  "info": {
+    "tool_calls": 26,
+    "tool_errors": 1,
+    "calls_by_name": {
+      "set_plan": 1,
+      "create_project": 1,
+      "search_symbols": 2,
+      "set_stage": 7,
+      "batch_list_symbol_pins": 1,
+      "batch_add_components": 1,
+      "ngspice_write_netlist": 2,
+      "set_schematic_component_property": 7,
+      "batch_connect": 1,
+      "run_erc": 1,
+      "ngspice_netlist_from_schematic": 1,
+      "ngspice_run": 1
+    },
+    "board": null
+  },
+  "hand_review": null
+}

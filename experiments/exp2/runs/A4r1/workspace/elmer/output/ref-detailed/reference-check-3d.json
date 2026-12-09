@@ -1,0 +1,171 @@
+{
+  "ok": false,
+  "what": "Closed-form checks through the detailed 3D pipeline: a uniformly heated sphere (surface from the energy balance, centre from q·R²/6k) within 2 %, a copper plate with a heated block against the skin balance within 3 %, with flow an aluminium plate in a 1 m/s stream against the laminar flat-plate correlation within 25 % with the energy balance closed, and with joule a copper bar at 10 mV against V²·σ·A/L and P/(h·A) within 2 %.",
+  "cases": [
+    {
+      "kind": "sphere",
+      "mesh_mm": 2,
+      "ok": false,
+      "error_pct": 100,
+      "expected": {
+        "t_surface": 86.66666666666667,
+        "centre_minus_surface": 3.3333333333333335
+      },
+      "measured": {
+        "t_surface": 20,
+        "centre_minus_surface": 0,
+        "t_max": 20,
+        "ratio": 0
+      },
+      "mesh": {
+        "nodes": 4219,
+        "elements": 2563,
+        "boundary_elements": 786,
+        "tetrahedra": 2563,
+        "order": 2,
+        "base_mm": 2,
+        "per_body_mm": {
+          "sphere": 2
+        },
+        "element_cap": 2000000
+      },
+      "timings_ms": {
+        "bodies": 0,
+        "mesh": 750,
+        "convert": 240,
+        "solve": 3059,
+        "parse": 45,
+        "glb": 6,
+        "total": 4165
+      },
+      "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r1\\workspace\\elmer\\output\\ref-detailed-sphere-2mm"
+    },
+    {
+      "kind": "block_on_plate",
+      "mesh_mm": 2,
+      "ok": false,
+      "error_pct": 100,
+      "expected": {
+        "t_surface": 39.06941266209,
+        "area_m2": 0.003496
+      },
+      "measured": {
+        "t_surface": 20,
+        "t_max": 20,
+        "area_m2": 0.003496,
+        "ratio": 0,
+        "hot_body": "plate",
+        "cells": {
+          "plate": 4014,
+          "block": 890
+        }
+      },
+      "mesh": {
+        "nodes": 9552,
+        "elements": 4904,
+        "boundary_elements": 2958,
+        "tetrahedra": 4904,
+        "order": 2,
+        "base_mm": 2,
+        "per_body_mm": {
+          "plate": 2,
+          "block": 1
+        },
+        "element_cap": 2000000
+      },
+      "timings_ms": {
+        "bodies": 0,
+        "mesh": 1905,
+        "convert": 458,
+        "solve": 4271,
+        "parse": 202,
+        "glb": 16,
+        "total": 6915
+      },
+      "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r1\\workspace\\elmer\\output\\ref-detailed-plate-2mm"
+    },
+    {
+      "kind": "sphere",
+      "mesh_mm": 1,
+      "ok": false,
+      "error_pct": 100,
+      "expected": {
+        "t_surface": 86.66666666666667,
+        "centre_minus_surface": 3.3333333333333335
+      },
+      "measured": {
+        "t_surface": 20,
+        "centre_minus_surface": 0,
+        "t_max": 20,
+        "ratio": 0
+      },
+      "mesh": {
+        "nodes": 29008,
+        "elements": 19596,
+        "boundary_elements": 3054,
+        "tetrahedra": 19596,
+        "order": 2,
+        "base_mm": 1,
+        "per_body_mm": {
+          "sphere": 1
+        },
+        "element_cap": 2000000
+      },
+      "timings_ms": {
+        "bodies": 0,
+        "mesh": 3111,
+        "convert": 666,
+        "solve": 10708,
+        "parse": 627,
+        "glb": 23,
+        "total": 15313
+      },
+      "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r1\\workspace\\elmer\\output\\ref-detailed-sphere-1mm"
+    },
+    {
+      "kind": "block_on_plate",
+      "mesh_mm": 1,
+      "ok": false,
+      "error_pct": 100,
+      "expected": {
+        "t_surface": 39.06941266209,
+        "area_m2": 0.003496
+      },
+      "measured": {
+        "t_surface": 20,
+        "t_max": 20,
+        "area_m2": 0.003496,
+        "ratio": 0,
+        "hot_body": "plate",
+        "cells": {
+          "plate": 12006,
+          "block": 932
+        }
+      },
+      "mesh": {
+        "nodes": 25730,
+        "elements": 12938,
+        "boundary_elements": 8378,
+        "tetrahedra": 12938,
+        "order": 2,
+        "base_mm": 1,
+        "per_body_mm": {
+          "plate": 1,
+          "block": 1
+        },
+        "element_cap": 2000000
+      },
+      "timings_ms": {
+        "bodies": 0,
+        "mesh": 2814,
+        "convert": 1303,
+        "solve": 9369,
+        "parse": 234,
+        "glb": 18,
+        "total": 13853
+      },
+      "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r1\\workspace\\elmer\\output\\ref-detailed-plate-1mm"
+    }
+  ],
+  "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r1\\workspace\\elmer\\output\\ref-detailed"
+}

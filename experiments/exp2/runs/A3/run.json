@@ -1,0 +1,8 @@
+{
+  "name": "A3",
+  "prompt": "You are running headless for an experiment. Nobody can answer a question in this run, so do not ask one: every constant you need is stated below; if something is still missing, make a reasonable engineering assumption, list it in your reply, and carry on. Use the tools this task names and keep every file in the workspace. Finish with a short summary: what you ran with each tool, the headline numbers with their units, what you could not do, and the files that matter.\n\nTask A3, FreeCAD alone. In FreeCAD: (1) build a solid block 40 by 30 by 10 mm and save it as STEP at freecad/output/fit-a3/block.step; (2) build a closed box enclosure 60 by 50 by 20 mm outside with 2 mm walls on all six sides (a hollow solid whose cavity is 56 by 46 by 16 mm) and save it as STEP at freecad/output/fit-a3/enclosure.step; (3) fit-check the block in the enclosure with freecad_fit_check, the block centred in the cavity, with a required clearance of 2 mm, and report the margin to each wall; (4) fit-check again, the block still centred, with the required clearance raised to 5 mm, and report which walls fail and by how much.",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "workspace": "workspace",
+  "timeout_s": 2400
+}

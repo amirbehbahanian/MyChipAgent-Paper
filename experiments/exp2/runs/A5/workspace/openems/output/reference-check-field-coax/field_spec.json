@@ -1,0 +1,247 @@
+{
+ "name": "reference-check-field-coax",
+ "kind": "transmission_line",
+ "unit": 0.001,
+ "frequency": {
+  "start_Hz": 1000000000,
+  "stop_Hz": 5000000000,
+  "points": 801,
+  "f0_Hz": 3000000000,
+  "fc_Hz": 2000000000,
+  "interest_Hz": []
+ },
+ "pulse": {
+  "type": "gauss",
+  "f0_Hz": 3000000000,
+  "fc_Hz": 2000000000,
+  "source": "a Gaussian pulse covering the band"
+ },
+ "materials": {
+  "pec": {
+   "id": "pec",
+   "kind": "pec",
+   "source": "a perfect conductor"
+  },
+  "ptfe_diel_dielectric": {
+   "id": "ptfe_diel_dielectric",
+   "kind": "dielectric",
+   "epsilon": 2.1,
+   "mue": 1,
+   "kappa": 0.000023,
+   "sigma": 0,
+   "density": 2200,
+   "source": "ptfe table; the table's conductivity 0.000023 S/m (a typical value at about 1 GHz)"
+  }
+ },
+ "bodies": [
+  {
+   "name": "shield",
+   "material": "pec",
+   "priority": 10,
+   "shape": {
+    "kind": "cylindrical_shell",
+    "start": [
+     0,
+     0,
+     0
+    ],
+    "stop": [
+     0,
+     0,
+     20
+    ],
+    "radius": 1.825,
+    "shell_width": 0.3500000000000001,
+    "outer_radius": 2
+   },
+   "transform": [],
+   "bbox": [
+    -2,
+    -2,
+    0,
+    2,
+    2,
+    20
+   ],
+   "mesh_edges": null,
+   "mesh_across": null,
+   "mesh_mm": null
+  },
+  {
+   "name": "dielectric",
+   "material": "ptfe_diel_dielectric",
+   "priority": 1,
+   "shape": {
+    "kind": "cylinder",
+    "start": [
+     0,
+     0,
+     0
+    ],
+    "stop": [
+     0,
+     0,
+     20
+    ],
+    "radius": 1.65
+   },
+   "transform": [],
+   "bbox": [
+    -1.65,
+    -1.65,
+    0,
+    1.65,
+    1.65,
+    20
+   ],
+   "mesh_edges": null,
+   "mesh_across": null,
+   "mesh_mm": null
+  },
+  {
+   "name": "core",
+   "material": "pec",
+   "priority": 20,
+   "shape": {
+    "kind": "cylinder",
+    "start": [
+     0,
+     0,
+     0
+    ],
+    "stop": [
+     0,
+     0,
+     20
+    ],
+    "radius": 0.5
+   },
+   "transform": [],
+   "bbox": [
+    -0.5,
+    -0.5,
+    0,
+    0.5,
+    0.5,
+    20
+   ],
+   "mesh_edges": null,
+   "mesh_across": null,
+   "mesh_mm": null
+  }
+ ],
+ "ports": [
+  {
+   "nr": 1,
+   "kind": "coax",
+   "label": null,
+   "start": [
+    0,
+    0,
+    3
+   ],
+   "stop": [
+    0,
+    0,
+    5
+   ],
+   "excite": false,
+   "priority": 5,
+   "ref_impedance": null,
+   "metal": "pec",
+   "prop_dir": "z",
+   "r_i_mm": 0.5,
+   "r_o_mm": 1.65,
+   "r_os_mm": 2,
+   "dielectric": "ptfe_diel_dielectric"
+  },
+  {
+   "nr": 2,
+   "kind": "coax",
+   "label": null,
+   "start": [
+    0,
+    0,
+    17
+   ],
+   "stop": [
+    0,
+    0,
+    15
+   ],
+   "excite": false,
+   "priority": 5,
+   "ref_impedance": null,
+   "metal": "pec",
+   "prop_dir": "z",
+   "r_i_mm": 0.5,
+   "r_o_mm": 1.65,
+   "r_os_mm": 2,
+   "dielectric": "ptfe_diel_dielectric"
+  }
+ ],
+ "excite": [
+  1
+ ],
+ "lumped": [],
+ "plane_wave": null,
+ "walls": [
+  "PEC",
+  "PEC",
+  "PEC",
+  "PEC",
+  "PML_8",
+  "PML_8"
+ ],
+ "box": {
+  "start": [
+   -2,
+   -2,
+   0
+  ],
+  "stop": [
+   2,
+   2,
+   20
+  ],
+  "source": "the structure plus 0.5 wavelengths at 3.000 GHz and the absorber's 8 cells on each open face, except along z where the structure runs into the absorber"
+ },
+ "mesh": {
+  "cells_per_wavelength": 20,
+  "ratio": 1.4,
+  "metal_edge": true,
+  "lines": null,
+  "max_res_mm": 0.25
+ },
+ "probes": [],
+ "dumps": [],
+ "nf2ff": null,
+ "sar": null,
+ "solver": {
+  "max_steps": 20000,
+  "end_criteria": 0.0001,
+  "oversampling": null,
+  "timestep_factor": null,
+  "cell_constant_material": false,
+  "threads": 0,
+  "max_time": null,
+  "timestep_method": null,
+  "timestep_s": null,
+  "coordinate_system": null,
+  "multigrid": null
+ },
+ "background": null,
+ "api_calls": [],
+ "shielding_reference": null,
+ "loss": null,
+ "budget": {
+  "budget_s": 1800,
+  "cell_cap": 4000000,
+  "estimate_only": false,
+  "assumed_mcells_per_s": 15,
+  "speed_file": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A5\\workspace\\openems\\output\\.solver-speed.json"
+ },
+ "view": {
+  "max_vertices": 60000
+ }
+}

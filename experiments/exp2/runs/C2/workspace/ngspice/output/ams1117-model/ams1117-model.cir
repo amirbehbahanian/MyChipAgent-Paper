@@ -1,0 +1,8 @@
+* AMS1117-5.0 behavioural model (Pallas stand-in: 5.0 V out, 1.1 V dropout, 50 mohm out, 5 mA quiescent)
+.subckt AMS1117_5V0 GND VO VI
+Bout x GND V = min(5.0, max(V(VI,GND)-1.1, 0))
+Rout x int 0.05
+Vs int VO 0
+Bin VI GND I = max(I(Vs),0)
+Iq VI GND 5m
+.ends AMS1117_5V0

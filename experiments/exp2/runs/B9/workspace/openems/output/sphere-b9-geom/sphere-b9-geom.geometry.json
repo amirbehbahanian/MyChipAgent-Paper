@@ -1,0 +1,100 @@
+{
+ "ok": true,
+ "kind": "geometry",
+ "name": "sphere-b9-geom",
+ "what": "1 body resolved for a field run (STEP files through Gmsh, boards through KiCAD's Python); nothing solved. The preview model shows them; the wavelengths say how fine a mesh the band needs.",
+ "bodies": [
+  {
+   "name": "sphere",
+   "shape": {
+    "kind": "stl",
+    "file": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9\\workspace\\freecad\\output\\sphere-b9\\sphere.step"
+   },
+   "material": {
+    "id": "custom_diel_sphere",
+    "kind": "dielectric",
+    "epsilon": 40,
+    "kappa_S_m": 0.5,
+    "conductivity_S_m": null,
+    "density": 1000,
+    "source": "values given with epsilon, kappa_S_m, density given; conductivity given"
+   },
+   "bbox_mm": [
+    -5,
+    -5,
+    -5,
+    5,
+    5,
+    5
+   ],
+   "priority": 1,
+   "source": "file %USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9\\workspace\\freecad\\output\\sphere-b9\\sphere.step"
+  }
+ ],
+ "bbox_mm": [
+  -5,
+  -5,
+  -5,
+  5,
+  5,
+  5
+ ],
+ "size_mm": [
+  10,
+  10,
+  10
+ ],
+ "wavelengths_mm_at_f_stop": {
+  "custom_diel_sphere": {
+   "epsilon": 40,
+   "wavelength_mm": 94.8026992620367
+  },
+  "air": {
+   "epsilon": 1,
+   "wavelength_mm": 599.584916
+  }
+ },
+ "mesh_hint": {
+  "res_air_mm": 29.979,
+  "cells_per_wavelength": 20,
+  "f_stop_Hz": 500000000
+ },
+ "materials": {
+  "custom_diel_sphere": {
+   "kind": "dielectric",
+   "epsilon": 40,
+   "kappa_S_m": 0.5,
+   "conductivity_S_m": null,
+   "density": 1000,
+   "source": "values given with epsilon, kappa_S_m, density given; conductivity given"
+  }
+ },
+ "view": {
+  "vertices": 984,
+  "triangles": 328,
+  "fields": [
+   {
+    "id": "body",
+    "label": "body",
+    "unit": "",
+    "min": 0,
+    "max": 0
+   }
+  ],
+  "morphs": [],
+  "suggested_scale": 1,
+  "extent_mm": 10,
+  "cut": null
+ },
+ "files": {
+  "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9\\workspace\\openems\\output\\sphere-b9-geom",
+  "spec": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9\\workspace\\openems\\output\\sphere-b9-geom\\geometry_spec.json",
+  "glb": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9\\workspace\\openems\\output\\sphere-b9-geom\\sphere-b9-geom.preview.glb",
+  "glb_rel": "openems/output/sphere-b9-geom/sphere-b9-geom.preview.glb"
+ },
+ "timings_s": {
+  "total": 0.496
+ },
+ "notes": [],
+ "open": "The IDE opens the preview model beside this conversation."
+}

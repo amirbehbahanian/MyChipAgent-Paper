@@ -1,0 +1,94 @@
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+FDTD simulation size: 30x17x66 --> 33660 FDTD cells 
+FDTD timestep is: 1.06962e-12 s; Nyquist rate: 46 timesteps @1.01621e+10 Hz
+Excitation signal length is: 893 timesteps (9.55168e-10s)
+Max. number of timesteps: 30000 ( --> 33.5946 * Excitation signal length)
+Create FDTD engine (compressed SSE + multi-threading)
+Warning: Unused primitive (type: PolyhedronReader) detected in property: pec!
+openEMS - verbose level 1
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+Multithreaded operator using 8 threads.
+Compressing the FDTD operator... this may take a while...
+------- Stat: FDTD Operator -------
+Dimensions		: 30x17x66 = 33660 Cells (0.03366 MCells)
+Size of Operator	: 1615680 Byte (1.54083 MiB) 
+Size of Field-Data	: 807840 Byte (0.770416 MiB) 
+-----------------------------------
+Background materials (epsR/mueR/kappa/sigma): 1/1/0/0
+-----------------------------------
+Number of PEC edges	: 0
+in x direction		: 0
+in y direction		: 0
+in z direction		: 0
+-----------------------------------
+Timestep (s)		: 1.06962e-12
+Timestep method name	: Rennings_2
+Nyquist criteria (TS)	: 46
+Nyquist criteria (s)	: 4.92024e-11
+-----------------------------------
+SSE compression enabled	: yes
+Unique SSE operators	: 1378
+-----------------------------------
+-----------------------------------
+--- Excitation Extension ---
+Voltage excitations	: 300	 (0, 300, 0)
+Current excitations	: 0	 (0, 0, 0)
+Excitation Length (TS)	: 893
+Excitation Length (s)	: 9.55168e-10
+--- Uniaxial PML Extension ---
+ PML range		: [0,0,0] to [29,16,8]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [0,0,57] to [29,16,65]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+-----------------------------------
+Creation time for operator: 0.063432 s
+FDTD simulation size: 30x17x66 --> 33660 FDTD cells 
+FDTD timestep is: 1.06962e-12 s; Nyquist rate: 46 timesteps @1.01621e+10 Hz
+Excitation signal length is: 893 timesteps (9.55168e-10s)
+Max. number of timesteps: 30000 ( --> 33.5946 * Excitation signal length)
+Create FDTD engine (compressed SSE + multi-threading)
+Multithreaded engine using 1 threads. Utilization: (30)
+Setting up processing...
+Warning: Unused primitive (type: PolyhedronReader) detected in property: pec!
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@        4s] Timestep:         2079 || Speed:   17.4 MC/s (1.929e-03 s/TS) || Energy: ~4.38e-16 (- 0.00dB)
+Multithreaded engine using 2 threads. Utilization: (15;15)
+[@        8s] Timestep:         4213 || Speed:   17.5 MC/s (1.926e-03 s/TS) || Energy: ~1.14e-17 (-15.86dB)
+Multithreaded engine using 3 threads. Utilization: (10;10;10)
+[@       12s] Timestep:         6446 || Speed:   18.7 MC/s (1.796e-03 s/TS) || Energy: ~3.98e-19 (-30.42dB)
+Multithreaded engine using 4 threads. Utilization: (8;8;7;7)
+[@       16s] Timestep:         8613 || Speed:   18.2 MC/s (1.848e-03 s/TS) || Energy: ~1.11e-20 (-45.97dB)
+Multithreaded engine using 3 threads. Utilization: (10;10;10)
+Multithreaded Engine: Best performance found using 3 threads.
+RunFDTD: end-criteria of -40.00dB reached after 8613 timesteps (-45.97dB)
+Time for 8613 iterations with 33660.00 cells : 16.14 sec
+Speed: 17.97 MCells/s 

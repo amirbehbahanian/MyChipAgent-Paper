@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "kind": "raw",
+  "name": "sphere-b5-raw-1W",
+  "what": "The person’s own Elmer solver input run unchanged (two substitutions: the mesh folder and the output name; a result-output solver appended when the file had none). Every number below is what the file told Elmer to save; the server interprets nothing.",
+  "mesh_source": {
+    "kind": "run",
+    "folder": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B5\\workspace\\elmer\\output\\sphere-b5-raw-1W\\mesh",
+    "from": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B5\\workspace\\elmer\\output\\sphere-b5\\mesh"
+  },
+  "mesh": {
+    "nodes": 29051,
+    "elements": 19622,
+    "boundary_elements": 3064,
+    "cells": 19622
+  },
+  "scalars": {
+    "columns": [
+      "max: temperature",
+      "min: temperature",
+      "boundary mean: temperature over bc save scalars",
+      "boundary int: temperature over bc 1",
+      "boundary sum: temperature loads over bc save scalars",
+      "sum: temperature loads"
+    ],
+    "rows": [
+      [
+        377.7473113809,
+        377.7274153705,
+        377.7274167587,
+        0.4746657599949,
+        -0.9999982377219,
+        -0.9999982376167
+      ]
+    ],
+    "row_count": 1,
+    "last": {
+      "max: temperature": 377.747,
+      "min: temperature": 377.727,
+      "boundary mean: temperature over bc save scalars": 377.727,
+      "boundary int: temperature over bc 1": 0.474666,
+      "boundary sum: temperature loads over bc save scalars": -0.999998,
+      "sum: temperature loads": -0.999998
+    }
+  },
+  "other_scalars": {},
+  "fields": [
+    {
+      "name": "temperature",
+      "components": 1,
+      "min": 377.727,
+      "max": 377.747,
+      "mean": 377.734
+    },
+    {
+      "name": "temperature loads",
+      "components": 1,
+      "min": -0.000330991,
+      "max": 3.96766e-8,
+      "mean": -0.0000344222
+    }
+  ],
+  "result_files": [
+    "case_t0001.vtu"
+  ],
+  "convergence": {
+    "coupled_iterations": 1,
+    "last_change": {
+      "heat equation": 2
+    },
+    "non_finite": false
+  },
+  "added_output_solver": true,
+  "timings_ms": {
+    "mesh": 54,
+    "solve": 3772,
+    "parse": 118,
+    "total": 3944
+  },
+  "files": {
+    "report": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B5\\workspace\\elmer\\output\\sphere-b5-raw-1W\\sphere-b5-raw-1W.raw.json",
+    "report_rel": "elmer/output/sphere-b5-raw-1W/sphere-b5-raw-1W.raw.json",
+    "glb": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B5\\workspace\\elmer\\output\\sphere-b5-raw-1W\\sphere-b5-raw-1W.raw.glb",
+    "glb_rel": "elmer/output/sphere-b5-raw-1W/sphere-b5-raw-1W.raw.glb",
+    "sif": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B5\\workspace\\elmer\\output\\sphere-b5-raw-1W\\raw.sif",
+    "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B5\\workspace\\elmer\\output\\sphere-b5-raw-1W\\solver.log",
+    "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B5\\workspace\\elmer\\output\\sphere-b5-raw-1W"
+  },
+  "view": {
+    "vertices": 1534,
+    "triangles": 3064,
+    "fields": [
+      {
+        "id": "temperature",
+        "label": "temperature",
+        "unit": "",
+        "min": 377.727,
+        "max": 377.747
+      },
+      {
+        "id": "temperature_loads",
+        "label": "temperature loads",
+        "unit": "",
+        "min": -0.000330991,
+        "max": 3.96766e-8
+      }
+    ],
+    "morphs": [],
+    "suggested_scale": 1,
+    "extent_mm": 0
+  },
+  "notes": [
+    "The mesh is a copy of the run \"sphere-b5\"'s mesh, with that run's body and boundary numbering (see its report).",
+    "A ResultOutput solver (number 3) was appended so the fields can be read; nothing else in the file was changed. It runs after the simulation whether or not an Equation lists it."
+  ],
+  "inputs": {
+    "name": "sphere-b5-raw-1W",
+    "sif": "Header\n  CHECK KEYWORDS Warn\n  Mesh DB \".\" \"{{mesh}}\"\nEnd\n\nSimulation\n  Max Output Level = 5\n  Coordinate System = Cartesian\n  Coordinate Scaling = 0.001\n  Simulation Type = Steady state\n  Steady State Max Iterations = 1\n  Output Intervals = 1\nEnd\n\nBody 1\n  Target Bodies(1) = 1\n  Equation = 1\n  Material = 1\n  Body Force = 1\n  Initial Condition = 1\nEnd\n\nEquation 1\n  Active Solvers(2) = 1 2\nEnd\n\nMaterial 1\n  Heat Conductivity = 200.0\n  Density = 2700.0\n  Heat Capacity = 900.0\nEnd\n\nBody Force 1\n  Heat Source = 88.4194\nEnd\n\nInitial Condition 1\n  Temperature = 298.15\nEnd\n\nSolver 1\n  Equation = Heat Equation\n  Procedure = \"HeatSolve\" \"HeatSolver\"\n  Variable = Temperature\n  Calculate Loads = True\n  Linear System Solver = Iterative\n  Linear System Iterative Method = BiCGStab\n  Linear System Max Iterations = 2000\n  Linear System Convergence Tolerance = 1.0e-10\n  Linear System Preconditioning = ILU1\n  Nonlinear System Max Iterations = 1\n  Steady State Convergence Tolerance = 1.0e-8\nEnd\n\nSolver 2\n  Exec Solver = After All\n  Equation = SaveScalars\n  Procedure = \"SaveData\" \"SaveScalars\"\n  Filename = \"scalars.dat\"\n  Variable 1 = Temperature\n  Operator 1 = max\n  Variable 2 = Temperature\n  Operator 2 = min\n  Variable 3 = Temperature\n  Operator 3 = boundary mean\n  Variable 4 = Temperature\n  Operator 4 = boundary int\n  Variable 5 = Temperature Loads\n  Operator 5 = boundary sum\n  Variable 6 = Temperature Loads\n  Operator 6 = sum\nEnd\n\nBoundary Condition 1\n  Target Boundaries(1) = 1\n  Heat Transfer Coefficient = 10.0\n  External Temperature = 298.15\n  Save Scalars = True\nEnd\n",
+    "mesh": {
+      "run": "sphere-b5"
+    }
+  }
+}

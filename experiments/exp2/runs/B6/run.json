@@ -1,0 +1,8 @@
+{
+  "name": "B6",
+  "prompt": "You are running headless for an experiment. Nobody can answer a question in this run, so do not ask one: every constant you need is stated below; if something is still missing, make a reasonable engineering assumption, list it in your reply, and carry on. Use the tools this task names and keep every file in the workspace. Finish with a short summary: what you ran with each tool, the headline numbers with their units, what you could not do, and the files that matter.\n\nTask B6, FreeCAD and openEMS, no board. In FreeCAD build a section of WR-90 rectangular waveguide: inner cross-section 22.86 by 10.16 mm, 1 mm copper walls, 60 mm long along z, open at both ends, as a hollow solid; save it as STEP at freecad/output/wr90-b6/wr90.step. Then run an openEMS field run (openems_field_run) on that STEP file as a perfectly conducting body, with a TE10 rectangular waveguide port at each end, over 4 to 10 GHz. Report the first cutoff frequency, read from the solver's S21 (where it rises through −3 dB), and the power check.",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "workspace": "workspace",
+  "timeout_s": 3600
+}

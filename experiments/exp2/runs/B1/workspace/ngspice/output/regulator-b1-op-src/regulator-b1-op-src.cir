@@ -1,0 +1,15 @@
+.title KiCad schematic regulator-b1 (exported) + 12 V source for J1
+.include "%USERPROFILE%/Documents/Amir/SideProjects/MyChipAgent-Paper/experiments/exp2/runs/B1/workspace/ngspice/output/ams1117-model/ams1117-model.cir"
+.model __D1 D
++           is=1e-22
++           rs=2
++           n=1.8
+* J1 (12V_IN) replaced by its supply
+VJ1 /+12V GND dc 12
+C1 /+12V GND 10u
+XU1 GND /+5V /+12V AMS1117-5.0
+* J2, J3 removed (connectors); TX/RX have no driver
+R1 /+5V /LED_A 1k
+C2 /+5V GND 10u
+D1 /LED_A GND __D1
+.end

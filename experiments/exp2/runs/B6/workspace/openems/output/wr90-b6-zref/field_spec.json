@@ -1,0 +1,160 @@
+{
+ "name": "wr90-b6-zref",
+ "kind": "waveguide",
+ "unit": 0.001,
+ "frequency": {
+  "start_Hz": 4000000000,
+  "stop_Hz": 10000000000,
+  "points": 801,
+  "f0_Hz": 7000000000,
+  "fc_Hz": 3000000000,
+  "interest_Hz": []
+ },
+ "pulse": {
+  "type": "gauss",
+  "f0_Hz": 7000000000,
+  "fc_Hz": 3000000000,
+  "source": "a Gaussian pulse covering the band"
+ },
+ "materials": {
+  "pec": {
+   "id": "pec",
+   "kind": "pec",
+   "source": "a perfect conductor"
+  }
+ },
+ "bodies": [
+  {
+   "name": "wr90",
+   "material": "pec",
+   "priority": 10,
+   "shape": {
+    "kind": "stl",
+    "file": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B6\\workspace\\openems\\output\\wr90-b6-zref\\body_0.stl",
+    "source_file": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B6\\workspace\\freecad\\output\\wr90-b6\\wr90.step"
+   },
+   "transform": [],
+   "bbox": [
+    -1,
+    -1,
+    -1e-7,
+    23.86,
+    11.16,
+    60
+   ],
+   "mesh_edges": null,
+   "mesh_across": null,
+   "mesh_mm": null
+  }
+ ],
+ "ports": [
+  {
+   "nr": 1,
+   "kind": "rect_wg",
+   "label": "P1",
+   "start": [
+    0,
+    0,
+    10
+   ],
+   "stop": [
+    22.86,
+    10.16,
+    14
+   ],
+   "excite": true,
+   "priority": 5,
+   "ref_impedance": 500,
+   "p_dir": "z",
+   "a_mm": 22.86,
+   "b_mm": 10.16,
+   "mode": "TE10"
+  },
+  {
+   "nr": 2,
+   "kind": "rect_wg",
+   "label": "P2",
+   "start": [
+    0,
+    0,
+    50
+   ],
+   "stop": [
+    22.86,
+    10.16,
+    46
+   ],
+   "excite": false,
+   "priority": 5,
+   "ref_impedance": 500,
+   "p_dir": "z",
+   "a_mm": 22.86,
+   "b_mm": 10.16,
+   "mode": "TE10"
+  }
+ ],
+ "excite": [
+  1
+ ],
+ "lumped": [],
+ "plane_wave": null,
+ "walls": [
+  "PEC",
+  "PEC",
+  "PEC",
+  "PEC",
+  "PML_8",
+  "PML_8"
+ ],
+ "box": {
+  "start": [
+   -1,
+   -1,
+   -1e-7
+  ],
+  "stop": [
+   23.86,
+   11.16,
+   60
+  ],
+  "source": "the structure plus 0.5 wavelengths at 7.000 GHz and the absorber's 8 cells on each open face, except along z where the structure runs into the absorber"
+ },
+ "mesh": {
+  "cells_per_wavelength": 30,
+  "ratio": 1.4,
+  "metal_edge": true,
+  "lines": null,
+  "max_res_mm": null
+ },
+ "probes": [],
+ "dumps": [],
+ "nf2ff": null,
+ "sar": null,
+ "solver": {
+  "max_steps": 30000,
+  "end_criteria": 0.0001,
+  "oversampling": null,
+  "timestep_factor": null,
+  "cell_constant_material": false,
+  "threads": 0,
+  "max_time": null,
+  "timestep_method": null,
+  "timestep_s": null,
+  "coordinate_system": null,
+  "multigrid": null
+ },
+ "background": null,
+ "api_calls": [],
+ "shielding_reference": null,
+ "loss": null,
+ "budget": {
+  "budget_s": 900,
+  "cell_cap": 4000000,
+  "estimate_only": false,
+  "assumed_mcells_per_s": 15,
+  "speed_file": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B6\\workspace\\openems\\output\\.solver-speed.json"
+ },
+ "view": {
+  "max_vertices": 60000
+ }
+}

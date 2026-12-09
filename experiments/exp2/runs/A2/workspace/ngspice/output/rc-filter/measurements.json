@@ -1,0 +1,48 @@
+{
+  "ngspice": [
+    {
+      "name": "trise",
+      "value": 0.000335791,
+      "targ": 0.000389472,
+      "trig": 0.0000536808
+    },
+    {
+      "name": "f3db",
+      "value": 1024.31
+    }
+  ],
+  "computed": [
+    {
+      "name": "rise_10_90",
+      "kind": "rise_time",
+      "value": 0.0003357907596877758,
+      "unit": "s",
+      "how": "10 to 90 percent rise of v(out) (0.1 to 0.9 V, swing 0 to 1), edge 1: 5.368e-5 to 3.895e-4 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "final_out",
+      "kind": "final_value",
+      "value": 0.9999999999999429,
+      "unit": "V",
+      "how": "v(out) at the last point, 0.005 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "lf_gain",
+      "kind": "dc_gain_db",
+      "value": -0.0003428984099000172,
+      "unit": "dB",
+      "how": "|v(out)| in dB at the lowest frequency, 10 Hz",
+      "analysis": "ac"
+    },
+    {
+      "name": "bw_3db",
+      "kind": "bandwidth_3db",
+      "value": 1022.2993438668709,
+      "unit": "Hz",
+      "how": "first frequency where |v(out)| falls 3 dB below -3.429e-4 dB (its low-frequency value), linear interpolation",
+      "analysis": "ac"
+    }
+  ]
+}

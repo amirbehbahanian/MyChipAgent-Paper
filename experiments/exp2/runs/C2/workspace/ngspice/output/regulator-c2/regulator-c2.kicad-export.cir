@@ -1,0 +1,15 @@
+.title KiCad schematic
+.include "%USERPROFILE%/Documents/Amir/SideProjects/MyChipAgent-Paper/experiments/exp2/runs/C2/workspace/ngspice/output/ams1117-model/ams1117-model.cir"
+.model __D1 D
++           is=1e-22
++           rs=5
++           n=1.8
+XU1 GND /VOUT_5V /VIN_12V AMS1117_5V0
+R1 /VOUT_5V /LED_A 1k
+C1 /VIN_12V GND 10u
+J2 __J2
+J1 __J1
+J3 __J3
+C2 /VOUT_5V GND 10u
+D1 /LED_A GND __D1
+.end

@@ -1,0 +1,184 @@
+
+! Pallas14 structural run "ref-structural-static-static-2p5mm" (static, solid)
+! Written by Pallas14 from structural.sif.jinja on 2026-12-09T08:33:27.839Z.
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "mesh"
+  Include Path ""
+  Results Directory ""
+End
+
+Simulation
+  Coordinate System = Cartesian 3D
+  Coordinate Mapping(3) = 1 2 3
+  Coordinate Scaling = Real 1.0e-3
+
+  Simulation Type = Steady State
+  Output Intervals = 1
+
+  Steady State Max Iterations = 1
+  Max Output Level = 4
+
+
+End
+
+Constants
+  Stefan Boltzmann = 5.670374419e-8
+End
+
+
+Body 1
+  Name = "bar"
+  Target Bodies(1) = 1
+  Equation = 1
+  Material = 1
+
+  Initial Condition = 1
+End
+
+
+Equation 1
+  Name = "elasticity"
+
+  Active Solvers(1) = 1
+
+End
+
+Solver 1
+
+  Equation = Linear elasticity
+  Procedure = "StressSolve" "StressSolver"
+
+  Variable = -dofs 3 Displacement
+
+
+  Calculate Stresses = True
+  Calculate Loads = True
+
+  Calculate Principal = True
+
+
+  Displace Mesh = False
+
+
+
+
+
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  BiCGstabl polynomial degree = 4
+  Linear System Max Iterations = 5000
+  Linear System Convergence Tolerance = 1.0e-10
+  Linear System Preconditioning = ILU1
+  Linear System Abort Not Converged = False
+  Linear System Residual Output = 0
+
+  Nonlinear System Max Iterations = 1
+  Nonlinear System Convergence Tolerance = 1.0e-6
+  Nonlinear System Relaxation Factor = 1
+
+
+  Steady State Convergence Tolerance = 1.0e-8
+
+End
+
+
+
+Solver 2
+
+  Exec Solver = After Simulation
+  Equation = ResultOutput
+  Procedure = "ResultOutputSolve" "ResultOutputSolver"
+  Output File Name = "case"
+  Output Directory = "."
+  Output Format = vtu
+  Ascii Output = True
+  Save Geometry Ids = True
+
+End
+
+
+Solver 3
+
+
+  Exec Solver = After Simulation
+
+  Equation = SaveScalars
+  Procedure = "SaveData" "SaveScalars"
+  Filename = "scalars.dat"
+
+
+  Variable 1 = Displacement
+  Operator 1 = max abs
+  Variable 2 = vonmises
+  Operator 2 = max
+  Variable 3 = vonmises
+  Operator 3 = mean
+  Variable 4 = Time
+
+  Variable 5 = Displacement Loads 1
+  Operator 5 = boundary sum
+  Mask Name 5 = support0
+  Variable 6 = Displacement Loads 2
+  Operator 6 = boundary sum
+  Mask Name 6 = support0
+  Variable 7 = Displacement Loads 3
+  Operator 7 = boundary sum
+  Mask Name 7 = support0
+
+
+
+End
+
+
+Material 1
+  Name = "bar"
+  Youngs modulus = Real 2.0e+11
+  Poisson ratio = Real 3.0e-1
+  Density = Real 7.85e+3
+
+
+End
+
+
+
+
+
+Initial Condition 1
+  Displacement 1 = 0.0
+  Displacement 2 = 0.0
+  Displacement 3 = 0.0
+
+End
+
+
+Boundary Condition 1
+  Name = "root"
+  Target Boundaries(1) = 10
+  support0 = Logical True
+
+  Displacement 1 = Real 0.0
+
+
+  Displacement 2 = Real 0.0
+
+
+  Displacement 3 = Real 0.0
+
+End
+
+
+
+Boundary Condition 2
+  Name = "tip"
+  Target Boundaries(1) = 11
+
+  Force 1 = Real 0.0
+  Force 2 = Real 0.0
+  Force 3 = Real -1.0e+5
+
+End
+
+
+

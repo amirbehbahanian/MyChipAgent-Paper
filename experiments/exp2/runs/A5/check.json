@@ -1,0 +1,62 @@
+{
+  "checked": "2026-12-09T08:36:57.380Z",
+  "task": "A5",
+  "pass_rule": "The coaxial line's impedance within 3 %; the dipole's resonance and directivity each within 5 %; as the tool reports, with its power check passing.",
+  "pass": false,
+  "failed": [
+    "a5_dipole_within_5pct"
+  ],
+  "passed": 1,
+  "total": 2,
+  "rules": [
+    {
+      "id": "a5_coax_within_3pct",
+      "pass": true,
+      "measured": {
+        "error_pct": 2.644,
+        "z0_ohm": 50.70595343563545,
+        "expected_ohm": 49.4,
+        "power_check": true,
+        "error": null,
+        "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A5\\workspace\\openems\\output\\reference-check-field-coax"
+      },
+      "note": "openems_reference_check, case coax"
+    },
+    {
+      "id": "a5_dipole_within_5pct",
+      "pass": false,
+      "measured": {
+        "directivity_error_pct": 1.678,
+        "resonance_error_pct": 8.168,
+        "measured": {
+          "directivity_dBi": 2.1139169220486362,
+          "resonance_Hz": 927500000,
+          "Prad_W": 2.2462776475346838e-24,
+          "P_acc_W": 2.2572675599642977e-24,
+          "power_check": true,
+          "settled": true
+        },
+        "expected": {
+          "directivity_dBi": 2.15,
+          "resonance_Hz": 1010000000,
+          "source": "a thin half-wave dipole: directivity 1.64 (2.15 dBi), resonant where its length is 0.475 wavelengths (Balanis, Antenna Theory); 141 mm resonates near 1.01 GHz"
+        },
+        "tool_ok": true,
+        "error": null,
+        "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A5\\workspace\\openems\\output\\reference-check-field-dipole"
+      },
+      "note": "openems_reference_check, case dipole. The plan holds both to 5 %; the tool's own bar for the resonance is 10 %, recorded as tool_ok"
+    }
+  ],
+  "info": {
+    "tool_calls": 4,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 2,
+      "openems_reference_check": 1
+    },
+    "board": null
+  },
+  "hand_review": null
+}

@@ -1,0 +1,27 @@
+{
+ "variable": "sar",
+ "unit": "W/kg",
+ "what": "the solver's own local absorption field on its dump grid, written as an Elmer brick mesh and result file; Elmer maps it onto its own mesh (Mesh2MeshSolver) and takes it as the per-mass Heat Source, multiplying by its own density; nothing is converted here",
+ "frequency_Hz": 300000000.0,
+ "grid": [
+  12,
+  12,
+  12
+ ],
+ "bbox_mm": [
+  -5.5,
+  -5.5,
+  -5.5,
+  5.5,
+  5.5,
+  5.5
+ ],
+ "peak_W_kg": 9.180467234350496e-23,
+ "bodies": [
+  "sphere"
+ ],
+ "mesh_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9\\workspace\\openems\\output\\sphere-b9-sar-prim\\loss\\mesh",
+ "result_file": "loss.result",
+ "dump": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9\\workspace\\openems\\output\\sphere-b9-sar-prim\\sim_wave\\loss.h5",
+ "absorbed_W": 1.3897871012783883e-26
+}

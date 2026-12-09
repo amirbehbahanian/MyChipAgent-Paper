@@ -1,0 +1,27 @@
+{
+  "id": "C1",
+  "part": "C",
+  "tools": [
+    "kicad",
+    "ngspice",
+    "freecad",
+    "openems",
+    "elmer"
+  ],
+  "timeout_s": 7200,
+  "board_spec": {
+    "slug": "regulator-c1"
+  },
+  "pass": "Every stage ran and every tool's own check passed (the rules of B1 to B4 and B7); the exports (gerbers, drill, schematic PDF) exist.",
+  "rules": [
+    "netlist_from_schematic",
+    "op_rail_within_1pct",
+    "fit_check_on_board_passes",
+    "trace_z0_within_15pct",
+    "trace_power_closed",
+    "thermal_enclosure_from_file",
+    "thermal_hotspot_u1",
+    "thermal_balance_2pct",
+    "exports_exist"
+  ]
+}

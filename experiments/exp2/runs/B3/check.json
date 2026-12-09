@@ -1,0 +1,118 @@
+{
+  "checked": "2026-12-09T08:54:34.256Z",
+  "task": "B3",
+  "pass_rule": "The TX trace's impedance within 15 % of the closed-form microstrip value (Hammerstad and Jensen, computed here from the width, height and permittivity the run reports); the power balance closed.",
+  "pass": true,
+  "failed": [],
+  "passed": 2,
+  "total": 2,
+  "rules": [
+    {
+      "id": "trace_z0_within_15pct",
+      "pass": true,
+      "measured": {
+        "z0_ohm": 117.228,
+        "closed_form_ohm": 134.737,
+        "eps_eff_closed": 2.99942,
+        "w_mm": 0.25,
+        "h_mm": 1.53,
+        "er": 4.5,
+        "error_pct": 12.9945,
+        "tool_reference": {
+          "z0_ohm": 129.25001759010058,
+          "eps_eff": 3.0105965347618127,
+          "w_mm": 0.25,
+          "h_mm": 1.53,
+          "er": 4.5,
+          "formula": "Hammerstad and Jensen, lossless, infinite ground plane"
+        },
+        "band_Hz": [
+          379550000,
+          757850000
+        ],
+        "report": "openems/output/b3-tx-long/b3-tx-long.sparams.json"
+      },
+      "note": "Hammerstad and Jensen worked out here from the width, height and permittivity the run reports"
+    },
+    {
+      "id": "trace_power_closed",
+      "pass": true,
+      "measured": {
+        "power_check": {
+          "ok": true,
+          "worst_power_sum": 1.000278567594,
+          "at_Hz": 303500000,
+          "note": "power check passed: reflected plus transmitted power stays within 1.00 of the power put in (1.0 is perfect)"
+        },
+        "frequency_Hz": {
+          "start": 50000000,
+          "stop": 2000000000
+        },
+        "key": {
+          "S11": {
+            "min_dB": -28.44646754218786,
+            "max_dB": -3.2745686661222835,
+            "at_start_dB": -28.44646754218786,
+            "at_stop_dB": -3.2798571529327
+          },
+          "S21": {
+            "min_dB": -2.770666743910368,
+            "max_dB": -0.008784137497533727,
+            "at_start_dB": -0.008784137497533727,
+            "at_stop_dB": -2.768092020694557
+          },
+          "Z1": {
+            "median_ohm": 120.8363,
+            "at_start_ohm": 50.23296,
+            "at_stop_ohm": 267.921,
+            "at_best_match_ohm": 50.23296,
+            "best_match_Hz": 50000000,
+            "min_ohm": 50.23296,
+            "max_ohm": 268.1918
+          }
+        }
+      },
+      "note": "openems power_check: the worst sum of |S|^2 at or under 1.05"
+    }
+  ],
+  "info": {
+    "tool_calls": 79,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "create_project": 1,
+      "list_symbol_pins": 1,
+      "set_stage": 15,
+      "batch_add_and_connect": 1,
+      "run_erc": 1,
+      "sync_schematic_to_board": 2,
+      "register_footprint_library": 5,
+      "save_project": 3,
+      "get_component_list": 1,
+      "add_board_outline": 1,
+      "move_component": 8,
+      "get_component_pads": 7,
+      "route_trace": 20,
+      "add_via": 4,
+      "add_copper_pour": 1,
+      "refill_zones": 1,
+      "run_drc": 1,
+      "query_traces": 1,
+      "query_zones": 1,
+      "openems_board_ports": 1,
+      "openems_simulate": 2
+    },
+    "board": {
+      "outcome": "partial",
+      "mandatory_failed": [
+        "export_gerbers",
+        "export_drill",
+        "export_schematic_pdf"
+      ],
+      "passed": 8,
+      "total": 13,
+      "note": "experiment 1 acceptance checker, for information only (not a pass rule except in A1)"
+    }
+  },
+  "hand_review": null
+}

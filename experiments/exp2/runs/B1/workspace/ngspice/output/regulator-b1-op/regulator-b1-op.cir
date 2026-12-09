@@ -1,0 +1,16 @@
+.title KiCad schematic
+.include "%USERPROFILE%/Documents/Amir/SideProjects/MyChipAgent-Paper/experiments/exp2/runs/B1/workspace/ngspice/output/ams1117-model/ams1117-model.cir"
+.model __D1 D
++           is=1e-22
++           rs=2
++           n=1.8
+* J1 (Connector_Generic:Conn_01x02) removed: a connector, a mechanical part or a power flag has no electrical model; its nets stay as they are
+C1 /+12V GND 10u
+XU1 GND /+5V /+12V AMS1117-5.0
+* J2 (Connector_Generic:Conn_01x04) removed: a connector, a mechanical part or a power flag has no electrical model; its nets stay as they are
+* J3 (Connector_Generic:Conn_01x04) removed: a connector, a mechanical part or a power flag has no electrical model; its nets stay as they are
+R1 /+5V /LED_A 1k
+C2 /+5V GND 10u
+D1 /LED_A GND __D1
+
+.end

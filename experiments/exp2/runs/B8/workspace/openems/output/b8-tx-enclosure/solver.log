@@ -1,0 +1,208 @@
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+FDTD simulation size: 77x84x23 --> 148764 FDTD cells 
+FDTD timestep is: 1.04317e-13 s; Nyquist rate: 2396 timesteps @2.00046e+09 Hz
+openEMS::SetupFDTD: Warning, the timestep seems to be very small --> long simulation. Check your mesh!?
+Excitation signal length is: 28167 timesteps (2.93828e-09s)
+Max. number of timesteps: 30000 ( --> 1.06508 * Excitation signal length)
+openEMS::SetupFDTD: Warning, max. number of timesteps is smaller than three times the excitation. 
+	You may want to choose a higher number of max. timesteps... 
+Create FDTD engine (compressed SSE + multi-threading)
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: PolyhedronReader) detected in property: abs_diel_enclosure!
+openEMS - verbose level 1
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+Multithreaded operator using 8 threads.
+Operator::InitDataStorage(): Storing epsR material data...
+Operator::InitDataStorage(): Storing muR material data...
+Compressing the FDTD operator... this may take a while...
+------- Stat: FDTD Operator -------
+Dimensions		: 77x84x23 = 148764 Cells (0.148764 MCells)
+Size of Operator	: 7140672 Byte (6.80988 MiB) 
+Size of Field-Data	: 3570336 Byte (3.40494 MiB) 
+-----------------------------------
+Background materials (epsR/mueR/kappa/sigma): 1/1/0/0
+-----------------------------------
+Number of PEC edges	: 4
+in x direction		: 0
+in y direction		: 4
+in z direction		: 0
+-----------------------------------
+Timestep (s)		: 1.04317e-13
+Timestep method name	: Rennings_2
+Nyquist criteria (TS)	: 2396
+Nyquist criteria (s)	: 2.49942e-10
+-----------------------------------
+SSE compression enabled	: yes
+Unique SSE operators	: 7783
+-----------------------------------
+-----------------------------------
+--- Excitation Extension ---
+Voltage excitations	: 8	 (0, 0, 8)
+Current excitations	: 0	 (0, 0, 0)
+Excitation Length (TS)	: 28167
+Excitation Length (s)	: 2.93828e-09
+--- Uniaxial PML Extension ---
+ PML range		: [0,0,0] to [8,83,22]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [68,0,0] to [76,83,22]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,0,0] to [67,8,22]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,75,0] to [67,83,22]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,9,0] to [67,74,8]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,9,14] to [67,74,22]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Series/Parallel Lumped RLC load ---
+Active cells		: 0
+-----------------------------------
+Creation time for operator: 2.70366 s
+FDTD simulation size: 77x84x23 --> 148764 FDTD cells 
+FDTD timestep is: 1.04317e-13 s; Nyquist rate: 2396 timesteps @2.00046e+09 Hz
+openEMS::SetupFDTD: Warning, the timestep seems to be very small --> long simulation. Check your mesh!?
+Excitation signal length is: 28167 timesteps (2.93828e-09s)
+Max. number of timesteps: 30000 ( --> 1.06508 * Excitation signal length)
+openEMS::SetupFDTD: Warning, max. number of timesteps is smaller than three times the excitation. 
+	You may want to choose a higher number of max. timesteps... 
+Create FDTD engine (compressed SSE + multi-threading)
+Multithreaded engine using 1 threads. Utilization: (77)
+Setting up processing...
+Operator::CleanupMaterialStorage(): Delete epsR material data...
+Operator::CleanupMaterialStorage(): Delete mueR material data...
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: LinPoly) detected in property: fr4_diel_board!
+Warning: Unused primitive (type: PolyhedronReader) detected in property: abs_diel_enclosure!
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@        7s] Timestep:          599 || Speed:   11.3 MC/s (1.317e-02 s/TS) || Energy: ~8.52e-19 (- 0.00dB)
+Multithreaded engine using 2 threads. Utilization: (39;38)
+[@       14s] Timestep:         1198 || Speed:   13.1 MC/s (1.134e-02 s/TS) || Energy: ~5.69e-18 (- 0.00dB)
+Multithreaded engine using 3 threads. Utilization: (26;26;25)
+[@       19s] Timestep:         1797 || Speed:   19.3 MC/s (7.700e-03 s/TS) || Energy: ~1.81e-17 (- 0.00dB)
+Multithreaded engine using 4 threads. Utilization: (20;19;19;19)
+[@       23s] Timestep:         2396 || Speed:   20.6 MC/s (7.232e-03 s/TS) || Energy: ~2.83e-17 (- 0.00dB)
+Multithreaded engine using 5 threads. Utilization: (16;16;15;15;15)
+[@       30s] Timestep:         3594 || Speed:   24.7 MC/s (6.025e-03 s/TS) || Energy: ~1.96e-16 (- 0.00dB)
+Multithreaded engine using 6 threads. Utilization: (13;13;13;13;13;12)
+[@       37s] Timestep:         4792 || Speed:   26.5 MC/s (5.608e-03 s/TS) || Energy: ~1.50e-14 (- 0.00dB)
+Multithreaded engine using 7 threads. Utilization: (11;11;11;11;11;11;11)
+[@       43s] Timestep:         5990 || Speed:   29.7 MC/s (5.011e-03 s/TS) || Energy: ~1.45e-13 (- 0.00dB)
+Multithreaded engine using 8 threads. Utilization: (10;10;10;10;10;9;9;9)
+[@       47s] Timestep:         6589 || Speed:   21.6 MC/s (6.877e-03 s/TS) || Energy: ~2.64e-13 (- 0.00dB)
+Multithreaded engine using 7 threads. Utilization: (11;11;11;11;11;11;11)
+Multithreaded Engine: Best performance found using 7 threads.
+[@       52s] Timestep:         7188 || Speed:   19.6 MC/s (7.603e-03 s/TS) || Energy: ~2.98e-13 (- 0.00dB)
+[@       56s] Timestep:         7787 || Speed:   20.1 MC/s (7.383e-03 s/TS) || Energy: ~1.30e-13 (- 3.60dB)
+[@     1m01s] Timestep:         8386 || Speed:   19.8 MC/s (7.518e-03 s/TS) || Energy: ~1.39e-13 (- 3.32dB)
+[@     1m05s] Timestep:         8985 || Speed:   20.4 MC/s (7.280e-03 s/TS) || Energy: ~2.05e-12 (- 0.00dB)
+[@     1m09s] Timestep:         9584 || Speed:   21.1 MC/s (7.057e-03 s/TS) || Energy: ~9.13e-12 (- 0.00dB)
+[@     1m13s] Timestep:        10183 || Speed:   21.1 MC/s (7.048e-03 s/TS) || Energy: ~2.41e-11 (- 0.00dB)
+[@     1m18s] Timestep:        10782 || Speed:   21.1 MC/s (7.039e-03 s/TS) || Energy: ~4.46e-11 (- 0.00dB)
+[@     1m22s] Timestep:        11381 || Speed:   21.0 MC/s (7.085e-03 s/TS) || Energy: ~6.08e-11 (- 0.00dB)
+[@     1m26s] Timestep:        11980 || Speed:   21.1 MC/s (7.057e-03 s/TS) || Energy: ~5.98e-11 (- 0.07dB)
+[@     1m30s] Timestep:        12579 || Speed:   20.6 MC/s (7.230e-03 s/TS) || Energy: ~3.82e-11 (- 2.02dB)
+[@     1m35s] Timestep:        13178 || Speed:   21.3 MC/s (6.996e-03 s/TS) || Energy: ~1.11e-11 (- 7.38dB)
+[@     1m39s] Timestep:        13777 || Speed:   20.7 MC/s (7.177e-03 s/TS) || Energy: ~5.69e-12 (-10.29dB)
+[@     1m43s] Timestep:        14376 || Speed:   20.2 MC/s (7.357e-03 s/TS) || Energy: ~3.92e-11 (- 1.90dB)
+[@     1m48s] Timestep:        14975 || Speed:   20.9 MC/s (7.122e-03 s/TS) || Energy: ~1.02e-10 (- 0.00dB)
+[@     1m52s] Timestep:        15574 || Speed:   20.6 MC/s (7.212e-03 s/TS) || Energy: ~1.63e-10 (- 0.00dB)
+[@     1m56s] Timestep:        16173 || Speed:   21.0 MC/s (7.090e-03 s/TS) || Energy: ~1.92e-10 (- 0.00dB)
+[@     2m01s] Timestep:        16772 || Speed:   20.8 MC/s (7.164e-03 s/TS) || Energy: ~1.80e-10 (- 0.29dB)
+[@     2m05s] Timestep:        17371 || Speed:   21.2 MC/s (7.033e-03 s/TS) || Energy: ~1.40e-10 (- 1.37dB)
+[@     2m09s] Timestep:        17970 || Speed:   20.7 MC/s (7.171e-03 s/TS) || Energy: ~9.46e-11 (- 3.07dB)
+[@     2m13s] Timestep:        18569 || Speed:   20.3 MC/s (7.317e-03 s/TS) || Energy: ~5.84e-11 (- 5.17dB)
+[@     2m18s] Timestep:        19168 || Speed:   20.6 MC/s (7.229e-03 s/TS) || Energy: ~3.55e-11 (- 7.33dB)
+[@     2m22s] Timestep:        19767 || Speed:   20.4 MC/s (7.295e-03 s/TS) || Energy: ~2.33e-11 (- 9.16dB)
+[@     2m26s] Timestep:        20366 || Speed:   20.5 MC/s (7.253e-03 s/TS) || Energy: ~1.76e-11 (-10.37dB)
+[@     2m31s] Timestep:        20965 || Speed:   20.2 MC/s (7.369e-03 s/TS) || Energy: ~1.55e-11 (-10.93dB)
+[@     2m35s] Timestep:        21564 || Speed:   20.4 MC/s (7.301e-03 s/TS) || Energy: ~1.51e-11 (-11.05dB)
+[@     2m40s] Timestep:        22163 || Speed:   20.5 MC/s (7.243e-03 s/TS) || Energy: ~1.54e-11 (-10.97dB)
+[@     2m44s] Timestep:        22762 || Speed:   20.2 MC/s (7.357e-03 s/TS) || Energy: ~1.57e-11 (-10.88dB)
+[@     2m49s] Timestep:        23361 || Speed:   19.6 MC/s (7.599e-03 s/TS) || Energy: ~1.58e-11 (-10.85dB)
+[@     2m53s] Timestep:        23960 || Speed:   18.4 MC/s (8.095e-03 s/TS) || Energy: ~1.56e-11 (-10.90dB)
+[@     2m59s] Timestep:        24559 || Speed:   15.5 MC/s (9.581e-03 s/TS) || Energy: ~1.52e-11 (-11.01dB)
+[@     3m04s] Timestep:        25158 || Speed:   19.8 MC/s (7.532e-03 s/TS) || Energy: ~1.47e-11 (-11.16dB)
+[@     3m08s] Timestep:        25757 || Speed:   19.2 MC/s (7.735e-03 s/TS) || Energy: ~1.42e-11 (-11.32dB)
+[@     3m13s] Timestep:        26356 || Speed:   19.2 MC/s (7.745e-03 s/TS) || Energy: ~1.37e-11 (-11.48dB)
+[@     3m17s] Timestep:        26955 || Speed:   19.9 MC/s (7.471e-03 s/TS) || Energy: ~1.32e-11 (-11.63dB)
+[@     3m22s] Timestep:        27554 || Speed:   20.0 MC/s (7.425e-03 s/TS) || Energy: ~1.27e-11 (-11.78dB)
+[@     3m26s] Timestep:        28153 || Speed:   20.1 MC/s (7.414e-03 s/TS) || Energy: ~1.23e-11 (-11.92dB)
+[@     3m31s] Timestep:        28752 || Speed:   19.9 MC/s (7.460e-03 s/TS) || Energy: ~1.19e-11 (-12.06dB)
+[@     3m35s] Timestep:        29351 || Speed:   19.1 MC/s (7.802e-03 s/TS) || Energy: ~1.16e-11 (-12.20dB)
+[@     3m40s] Timestep:        29950 || Speed:   20.3 MC/s (7.313e-03 s/TS) || Energy: ~1.12e-11 (-12.35dB)
+RunFDTD: Warning: Max. number of timesteps was reached before the end-criteria of -40dB was reached... 
+	You may want to choose a higher number of max. timesteps... 
+Time for 30000 iterations with 148764.00 cells : 220.65 sec
+Speed: 20.23 MCells/s 

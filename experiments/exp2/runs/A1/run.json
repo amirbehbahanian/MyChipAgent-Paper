@@ -1,0 +1,8 @@
+{
+  "name": "A1",
+  "prompt": "You are running headless for an experiment. Nobody can answer a question in this run, so do not ask one: every constant you need is stated below; if something is still missing, make a reasonable engineering assumption, list it in your reply, and carry on. Use the tools this task names and keep every file in the workspace. Finish with a short summary: what you ran with each tool, the headline numbers with their units, what you could not do, and the files that matter.\n\nTask A1, KiCAD alone. Build the board end to end with the KiCAD tools: create the KiCAD project named `blinker-555` in the workspace, draw the schematic, run ERC and fix the errors, place the parts, route the board on two copper layers, run DRC and fix the violations, then export the gerbers, the drill files, a bill of materials, a component position file and a schematic PDF into the project folder.\n\nThe board is a 555 LED blinker at about 1 Hz from a 9 V battery: U1, an NE555 in DIP-8, wired as an astable; R1 10 kΩ and R2 68 kΩ timing resistors and C1, a 10 µF timing capacitor; C2, 10 nF from the control pin to GND; C3, 100 nF across the supply; R3 470 Ω in series with D1, a red 5 mm LED, on the output; J1, a 2-pin 2.54 mm header for 9 V and GND. Two copper layers.",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "workspace": "workspace",
+  "timeout_s": 5400
+}

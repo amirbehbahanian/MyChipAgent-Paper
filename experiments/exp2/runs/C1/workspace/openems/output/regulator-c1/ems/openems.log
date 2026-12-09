@@ -1,0 +1,168 @@
+Parsing config
+Loading config from %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\simulation.json
+[[32m02:07:22[0m][[1;30mINFO[0m] Creating geometry
+[[32m02:07:22[0m][[1;30mINFO[0m] copper rasters from KiCAD: B_Cu.png, F_Cu.png
+[[32m02:07:23[0m][[1;30mINFO[0m] Adding copper from gerber files
+[[32m02:07:25[0m][[1;30mINFO[0m] Adding metal mesh for F_Cu
+[[32m02:07:25[0m][[1;30mINFO[0m] Adding metal mesh for B_Cu
+[[32m02:07:26[0m][[1;30mINFO[0m] Parsing gerber file: %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\fab\slice-Edge_Cuts.gbr
+[[32m02:07:26[0m][[1;30mINFO[0m] Adding ports grid
+[[32m02:07:26[0m][[1;30mINFO[0m] Compiling grid
+[[32m02:07:26[0m][[1;30mINFO[0m] Parsing gerber file: %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\fab\slice-B_Cu.gbr
+[[32m02:07:26[0m][[1;30mINFO[0m] Parsing gerber file: %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\fab\slice-F_Cu.gbr
+[[32m02:07:26[0m][[1;30mINFO[0m] ### Grid Generator: get nets of interest ###
+[[32m02:07:26[0m][[1;30mWARN[0m] [33mFile with nets under test not found! (%USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\netinfo.json)[0m
+[[32m02:07:26[0m][[1;30mINFO[0m] ### Grid Generator: parse gerber files ###
+[[32m02:07:26[0m][[1;30mINFO[0m] ### Grid Generator: generate X axis ###
+[[32m02:07:26[0m][[1;30mINFO[0m] ### Grid Generator: generate Y axis ###
+[[32m02:07:26[0m][[1;30mINFO[0m] ### Grid Generator: generate Z axis ###
+[[32m02:07:26[0m][[1;30mINFO[0m] Grid line count, x: 148, y: 55 z: 16. Total number of cells: ~0.13M
+[[32m02:07:26[0m][[1;30mINFO[0m] Minimal cell size, x: 50.000000, y: 50.000000 z: 191.200000 [um]
+[[32m02:07:26[0m][[1;30mINFO[0m] Max cell size ratio, x: 1.641229, y: 1.572600 z: 2.296000 
+[[32m02:07:26[0m][[1;30mINFO[0m] Adding substrates
+[[32m02:07:26[0m][[1;30mINFO[0m] Adding MUR boundary condition
+[[32m02:07:26[0m][[1;30mINFO[0m] Adding vias from excellon file
+[[32m02:07:26[0m][[1;30mINFO[0m] Saving geometry to %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\ems\geometry\geometry.xml
+[[32m02:07:26[0m][[1;30mINFO[0m] Running simulation
+[[32m02:07:26[0m][[1;30mINFO[0m] Loading geometry from %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\ems\geometry\geometry.xml
+[[32m02:07:26[0m][[1;30mINFO[0m] Simulating with excitation on port #0
+[[32m02:07:26[0m][[1;30mINFO[0m] Setting up ports
+[[32m02:07:26[0m][[1;30mINFO[0m] Starting simulation
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+Operator::CalcGaussianPulsExcitation: Requested excitation pusle would be 73777 timesteps or 2.93827e-09 s long. Cutting to max number of timesteps!
+FDTD simulation size: 150x57x16 --> 136800 FDTD cells 
+FDTD timestep is: 3.98263e-14 s; Nyquist rate: 6277 timesteps @2.00008e+09 Hz
+openEMS::SetupFDTD: Warning, the timestep seems to be very small --> long simulation. Check your mesh!?
+Excitation signal length is: 40000 timesteps (1.59305e-09s)
+Max. number of timesteps: 40000 ( --> 1 * Excitation signal length)
+openEMS::SetupFDTD: Warning, max. number of timesteps is smaller than three times the excitation. 
+	You may want to choose a higher number of max. timesteps... 
+Create FDTD engine (compressed SSE + multi-threading)
+Warning: No primitives found in property: Plane!
+Warning: No primitives found in property: Via!
+Warning: No primitives found in property: ViaFilling!
+Warning: No primitives found in property: Plane!
+Warning: No primitives found in property: Via!
+Warning: No primitives found in property: ViaFilling!
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@        5s] Timestep:         6276 || Speed:  170.1 MC/s (8.043e-04 s/TS) || Energy: ~1.43e-21 (- 0.00dB)
+[@       10s] Timestep:        12552 || Speed:  169.2 MC/s (8.085e-04 s/TS) || Energy: ~1.52e-18 (- 0.00dB)
+Multithreaded Engine: Best performance found using 1 threads.
+[@       15s] Timestep:        18828 || Speed:  169.1 MC/s (8.088e-04 s/TS) || Energy: ~8.45e-18 (- 0.00dB)
+[@       20s] Timestep:        25104 || Speed:  174.7 MC/s (7.829e-04 s/TS) || Energy: ~8.91e-16 (- 0.00dB)
+[@       24s] Timestep:        31380 || Speed:  178.2 MC/s (7.677e-04 s/TS) || Energy: ~9.94e-16 (- 0.00dB)
+[@       29s] Timestep:        36888 || Speed:  176.9 MC/s (7.735e-04 s/TS) || Energy: ~7.10e-15 (- 0.00dB)
+RunFDTD: Warning: Max. number of timesteps was reached before the end-criteria of -60dB was reached... 
+	You may want to choose a higher number of max. timesteps... 
+Time for 40000 iterations with 136800.00 cells : 31.63 sec
+Speed: 172.98 MCells/s 
+[[32m02:08:09[0m][[1;30mINFO[0m] Processing all data from simulation. Calculating S-parameters and impedance
+[[32m02:08:09[0m][[1;30mINFO[0m] Postprocessing
+[[32m02:08:09[0m][[1;30mINFO[0m] Processing all data from simulation. Calculating Delay & Impedance
+[[32m02:08:09[0m][[1;30mINFO[0m] Processing all data from simulation. Calculating differential S-parameters and impedance
+[[32m02:08:09[0m][[1;30mINFO[0m] Rendering S-parameter plots
+[[32m02:08:09[0m][[1;30mINFO[0m] Rendering impedance plots
+[[32m02:08:09[0m][[1;30mINFO[0m] Rendering smith charts
+[[32m02:08:10[0m][[1;30mINFO[0m] Rendering differential pair S-parameter plots
+[[32m02:08:10[0m][[1;30mINFO[0m] Rendering differential pair impedance plots
+[[32m02:08:10[0m][[1;30mINFO[0m] Rendering trace delay plots
+Parsing config
+Loading config from %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\simulation.json
+[[32m02:08:20[0m][[1;30mINFO[0m] Creating geometry
+[[32m02:08:20[0m][[1;30mINFO[0m] copper rasters from KiCAD: B_Cu.png, F_Cu.png
+[[32m02:08:20[0m][[1;30mINFO[0m] Adding copper from gerber files
+[[32m02:08:22[0m][[1;30mINFO[0m] Adding metal mesh for F_Cu
+[[32m02:08:22[0m][[1;30mINFO[0m] Adding metal mesh for B_Cu
+[[32m02:08:23[0m][[1;30mINFO[0m] Parsing gerber file: %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\fab\slice-Edge_Cuts.gbr
+[[32m02:08:23[0m][[1;30mINFO[0m] Adding ports grid
+[[32m02:08:23[0m][[1;30mINFO[0m] Compiling grid
+[[32m02:08:23[0m][[1;30mINFO[0m] Parsing gerber file: %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\fab\slice-B_Cu.gbr
+[[32m02:08:23[0m][[1;30mINFO[0m] Parsing gerber file: %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\fab\slice-F_Cu.gbr
+[[32m02:08:23[0m][[1;30mINFO[0m] ### Grid Generator: get nets of interest ###
+[[32m02:08:23[0m][[1;30mWARN[0m] [33mFile with nets under test not found! (%USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\netinfo.json)[0m
+[[32m02:08:23[0m][[1;30mINFO[0m] ### Grid Generator: parse gerber files ###
+[[32m02:08:23[0m][[1;30mINFO[0m] ### Grid Generator: generate X axis ###
+[[32m02:08:23[0m][[1;30mINFO[0m] ### Grid Generator: generate Y axis ###
+[[32m02:08:23[0m][[1;30mINFO[0m] ### Grid Generator: generate Z axis ###
+[[32m02:08:23[0m][[1;30mINFO[0m] Grid line count, x: 148, y: 55 z: 16. Total number of cells: ~0.13M
+[[32m02:08:23[0m][[1;30mINFO[0m] Minimal cell size, x: 50.000000, y: 50.000000 z: 191.200000 [um]
+[[32m02:08:23[0m][[1;30mINFO[0m] Max cell size ratio, x: 1.641229, y: 1.572600 z: 2.296000 
+[[32m02:08:23[0m][[1;30mINFO[0m] Adding substrates
+[[32m02:08:23[0m][[1;30mINFO[0m] Adding MUR boundary condition
+[[32m02:08:23[0m][[1;30mINFO[0m] Adding vias from excellon file
+[[32m02:08:23[0m][[1;30mINFO[0m] Saving geometry to %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\ems\geometry\geometry.xml
+[[32m02:08:23[0m][[1;30mINFO[0m] Running simulation
+[[32m02:08:23[0m][[1;30mINFO[0m] Loading geometry from %USERPROFILE%\Documents\Amir\SideProjects\MyChipAgent-Paper\experiments\exp2\runs\C1\workspace\openems\output\regulator-c1\ems\geometry\geometry.xml
+[[32m02:08:23[0m][[1;30mINFO[0m] Simulating with excitation on port #0
+[[32m02:08:23[0m][[1;30mINFO[0m] Setting up ports
+[[32m02:08:23[0m][[1;30mINFO[0m] Starting simulation
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+FDTD simulation size: 150x57x16 --> 136800 FDTD cells 
+FDTD timestep is: 3.98263e-14 s; Nyquist rate: 6277 timesteps @2.00008e+09 Hz
+openEMS::SetupFDTD: Warning, the timestep seems to be very small --> long simulation. Check your mesh!?
+Excitation signal length is: 73777 timesteps (2.93827e-09s)
+Max. number of timesteps: 200000 ( --> 2.71087 * Excitation signal length)
+openEMS::SetupFDTD: Warning, max. number of timesteps is smaller than three times the excitation. 
+	You may want to choose a higher number of max. timesteps... 
+Create FDTD engine (compressed SSE + multi-threading)
+Warning: No primitives found in property: Plane!
+Warning: No primitives found in property: Via!
+Warning: No primitives found in property: ViaFilling!
+Warning: No primitives found in property: Plane!
+Warning: No primitives found in property: Via!
+Warning: No primitives found in property: ViaFilling!
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@        4s] Timestep:         4707 || Speed:  159.2 MC/s (8.593e-04 s/TS) || Energy: ~1.39e-21 (- 0.00dB)
+[@        9s] Timestep:        10983 || Speed:  164.0 MC/s (8.344e-04 s/TS) || Energy: ~3.63e-19 (- 0.00dB)
+[@       14s] Timestep:        17259 || Speed:  179.4 MC/s (7.627e-04 s/TS) || Energy: ~1.16e-17 (- 0.00dB)
+[@       19s] Timestep:        23535 || Speed:  173.5 MC/s (7.883e-04 s/TS) || Energy: ~3.44e-16 (- 0.00dB)
+Multithreaded Engine: Best performance found using 3 threads.
+[@       24s] Timestep:        29811 || Speed:  165.7 MC/s (8.255e-04 s/TS) || Energy: ~1.83e-15 (- 0.00dB)
+[@       29s] Timestep:        36087 || Speed:  177.0 MC/s (7.728e-04 s/TS) || Energy: ~5.15e-15 (- 0.00dB)
+[@       33s] Timestep:        42363 || Speed:  181.2 MC/s (7.551e-04 s/TS) || Energy: ~5.94e-15 (- 0.77dB)
+[@       38s] Timestep:        48639 || Speed:  172.3 MC/s (7.939e-04 s/TS) || Energy: ~9.97e-16 (- 8.52dB)
+[@       43s] Timestep:        54915 || Speed:  185.5 MC/s (7.373e-04 s/TS) || Energy: ~3.91e-16 (-12.58dB)
+[@       47s] Timestep:        61191 || Speed:  186.4 MC/s (7.337e-04 s/TS) || Energy: ~2.14e-18 (-35.20dB)
+[@       52s] Timestep:        67467 || Speed:  179.9 MC/s (7.604e-04 s/TS) || Energy: ~1.84e-19 (-45.87dB)
+[@       57s] Timestep:        73743 || Speed:  178.1 MC/s (7.681e-04 s/TS) || Energy: ~1.93e-21 (-65.65dB)
+RunFDTD: end-criteria of -60.00dB reached after 73743 timesteps (-65.65dB)
+Time for 73743 iterations with 136800.00 cells : 57.59 sec
+Speed: 175.16 MCells/s 
+[[32m02:09:34[0m][[1;30mINFO[0m] Processing all data from simulation. Calculating S-parameters and impedance
+[[32m02:09:34[0m][[1;30mINFO[0m] Postprocessing
+[[32m02:09:34[0m][[1;30mINFO[0m] Processing all data from simulation. Calculating Delay & Impedance
+[[32m02:09:34[0m][[1;30mINFO[0m] Processing all data from simulation. Calculating differential S-parameters and impedance
+[[32m02:09:34[0m][[1;30mINFO[0m] Rendering S-parameter plots
+[[32m02:09:34[0m][[1;30mINFO[0m] Rendering impedance plots
+[[32m02:09:34[0m][[1;30mINFO[0m] Rendering smith charts
+[[32m02:09:35[0m][[1;30mINFO[0m] Rendering differential pair S-parameter plots
+[[32m02:09:35[0m][[1;30mINFO[0m] Rendering differential pair impedance plots
+[[32m02:09:35[0m][[1;30mINFO[0m] Rendering trace delay plots

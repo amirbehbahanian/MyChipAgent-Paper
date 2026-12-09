@@ -1,0 +1,190 @@
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+FDTD simulation size: 57x57x57 --> 185193 FDTD cells 
+FDTD timestep is: 1.92583e-12 s; Nyquist rate: 519 timesteps @5.00246e+08 Hz
+Excitation signal length is: 7438 timesteps (1.43243e-08s)
+Max. number of timesteps: 30000 ( --> 4.03334 * Excitation signal length)
+Create FDTD engine (compressed SSE + multi-threading)
+Warning: Unused primitive (type: PolyhedronReader) detected in property: custom_diel_sphere!
+openEMS - verbose level 1
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+Enabling constant cell material assumption.
+Multithreaded operator using 8 threads.
+Operator::InitDataStorage(): Storing epsR material data...
+Operator::InitDataStorage(): Storing kappa material data...
+Operator::InitDataStorage(): Storing muR material data...
+Compressing the FDTD operator... this may take a while...
+------- Stat: FDTD Operator -------
+Dimensions		: 57x57x57 = 185193 Cells (0.185193 MCells)
+Size of Operator	: 8889264 Byte (8.47746 MiB) 
+Size of Field-Data	: 4444632 Byte (4.23873 MiB) 
+-----------------------------------
+Background materials (epsR/mueR/kappa/sigma): 1/1/0/0
+-----------------------------------
+Number of PEC edges	: 0
+in x direction		: 0
+in y direction		: 0
+in z direction		: 0
+-----------------------------------
+Timestep (s)		: 1.92583e-12
+Timestep method name	: Rennings_2
+Nyquist criteria (TS)	: 519
+Nyquist criteria (s)	: 9.99507e-10
+-----------------------------------
+SSE compression enabled	: yes
+Unique SSE operators	: 3889
+-----------------------------------
+-----------------------------------
+--- Excitation Extension ---
+Voltage excitations	: 0	 (0, 0, 0)
+Current excitations	: 0	 (0, 0, 0)
+Excitation Length (TS)	: 7438
+Excitation Length (s)	: 1.43243e-08
+--- Total-Field/Scattered-Field Extension ---
+Active directions	: (1/1, 1/1, 1/1)
+Propagation direction	: (0, 0, 1)
+Rel. propagation speed	: 0.999999*c0  @ 3e+08 Hz
+E-field amplitude (V/m)	: (1, 0, 0)
+H-field amplitude (A/m)	: (0, 0.00265442, 0)
+Box Dimensions		: 41 x 41 x 41
+Max. Delay (TS)		: 74
+Memory usage (est.)	: ~6461 kiB
+--- Uniaxial PML Extension ---
+ PML range		: [0,0,0] to [8,56,56]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [48,0,0] to [56,56,56]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,0,0] to [47,8,56]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,48,0] to [47,56,56]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,9,0] to [47,47,8]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+--- Uniaxial PML Extension ---
+ PML range		: [9,9,48] to [47,47,56]
+ Grading function	: " -log(1e-6)*log(2.5)/(2*dl*Z*(pow(2.5,W/dl)-1)) * pow(2.5, D/dl) "
+-----------------------------------
+Creation time for operator: 0.447746 s
+FDTD simulation size: 57x57x57 --> 185193 FDTD cells 
+FDTD timestep is: 1.92583e-12 s; Nyquist rate: 519 timesteps @5.00246e+08 Hz
+Excitation signal length is: 7438 timesteps (1.43243e-08s)
+Max. number of timesteps: 30000 ( --> 4.03334 * Excitation signal length)
+Create FDTD engine (compressed SSE + multi-threading)
+Multithreaded engine using 1 threads. Utilization: (57)
+Setting up processing...
+Operator::CleanupMaterialStorage(): Delete epsR material data...
+Operator::CleanupMaterialStorage(): Delete kappa material data...
+Operator::CleanupMaterialStorage(): Delete mueR material data...
+Warning: Unused primitive (type: PolyhedronReader) detected in property: custom_diel_sphere!
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@        5s] Timestep:          387 || Speed:   13.3 MC/s (1.396e-02 s/TS) || Energy: ~4.47e-19 (- 0.00dB)
+Multithreaded engine using 2 threads. Utilization: (29;28)
+[@       10s] Timestep:          774 || Speed:   14.0 MC/s (1.327e-02 s/TS) || Energy: ~1.44e-18 (- 0.00dB)
+Multithreaded engine using 3 threads. Utilization: (19;19;19)
+[@       15s] Timestep:         1290 || Speed:   19.6 MC/s (9.469e-03 s/TS) || Energy: ~3.86e-16 (- 0.00dB)
+Multithreaded engine using 4 threads. Utilization: (15;14;14;14)
+[@       20s] Timestep:         1806 || Speed:   20.2 MC/s (9.160e-03 s/TS) || Energy: ~5.51e-15 (- 0.00dB)
+Multithreaded engine using 5 threads. Utilization: (12;12;11;11;11)
+[@       24s] Timestep:         2322 || Speed:   23.8 MC/s (7.773e-03 s/TS) || Energy: ~3.64e-14 (- 0.00dB)
+Multithreaded engine using 6 threads. Utilization: (10;10;10;9;9;9)
+[@       29s] Timestep:         2967 || Speed:   24.6 MC/s (7.529e-03 s/TS) || Energy: ~6.06e-13 (- 0.00dB)
+Multithreaded engine using 7 threads. Utilization: (9;8;8;8;8;8;8)
+[@       33s] Timestep:         3612 || Speed:   26.1 MC/s (7.083e-03 s/TS) || Energy: ~2.30e-12 (- 0.00dB)
+Multithreaded engine using 8 threads. Utilization: (8;7;7;7;7;7;7;7)
+[@       38s] Timestep:         4257 || Speed:   26.2 MC/s (7.064e-03 s/TS) || Energy: ~3.24e-13 (- 9.48dB)
+[@       42s] Timestep:         4902 || Speed:   26.4 MC/s (7.022e-03 s/TS) || Energy: ~7.31e-13 (- 5.95dB)
+[@       46s] Timestep:         5418 || Speed:   23.5 MC/s (7.879e-03 s/TS) || Energy: ~2.02e-13 (-11.54dB)
+Multithreaded engine using 7 threads. Utilization: (9;8;8;8;8;8;8)
+Multithreaded Engine: Best performance found using 7 threads.
+[@       51s] Timestep:         5934 || Speed:   18.4 MC/s (1.009e-02 s/TS) || Energy: ~1.44e-13 (-13.00dB)
+[@       57s] Timestep:         6450 || Speed:   18.4 MC/s (1.005e-02 s/TS) || Energy: ~2.28e-13 (-11.01dB)
+[@     1m02s] Timestep:         6966 || Speed:   18.4 MC/s (1.007e-02 s/TS) || Energy: ~2.83e-13 (-10.07dB)
+[@     1m07s] Timestep:         7482 || Speed:   18.6 MC/s (9.934e-03 s/TS) || Energy: ~3.34e-13 (- 9.36dB)
+[@     1m12s] Timestep:         7998 || Speed:   19.1 MC/s (9.708e-03 s/TS) || Energy: ~3.90e-13 (- 8.67dB)
+[@     1m17s] Timestep:         8514 || Speed:   19.0 MC/s (9.723e-03 s/TS) || Energy: ~4.59e-13 (- 7.97dB)
+[@     1m22s] Timestep:         9030 || Speed:   19.0 MC/s (9.764e-03 s/TS) || Energy: ~5.40e-13 (- 7.26dB)
+[@     1m27s] Timestep:         9546 || Speed:   19.4 MC/s (9.553e-03 s/TS) || Energy: ~6.35e-13 (- 6.56dB)
+[@     1m32s] Timestep:        10062 || Speed:   20.1 MC/s (9.203e-03 s/TS) || Energy: ~7.41e-13 (- 5.89dB)
+[@     1m37s] Timestep:        10578 || Speed:   19.7 MC/s (9.395e-03 s/TS) || Energy: ~8.55e-13 (- 5.27dB)
+[@     1m41s] Timestep:        11094 || Speed:   19.8 MC/s (9.370e-03 s/TS) || Energy: ~9.76e-13 (- 4.69dB)
+[@     1m46s] Timestep:        11610 || Speed:   19.2 MC/s (9.648e-03 s/TS) || Energy: ~1.10e-12 (- 4.17dB)
+[@     1m51s] Timestep:        12126 || Speed:   19.0 MC/s (9.736e-03 s/TS) || Energy: ~1.23e-12 (- 3.69dB)
+[@     1m56s] Timestep:        12642 || Speed:   19.0 MC/s (9.766e-03 s/TS) || Energy: ~1.36e-12 (- 3.25dB)
+[@     2m01s] Timestep:        13158 || Speed:   19.2 MC/s (9.668e-03 s/TS) || Energy: ~1.50e-12 (- 2.83dB)
+[@     2m06s] Timestep:        13674 || Speed:   19.0 MC/s (9.758e-03 s/TS) || Energy: ~1.64e-12 (- 2.45dB)
+[@     2m11s] Timestep:        14190 || Speed:   19.2 MC/s (9.646e-03 s/TS) || Energy: ~1.78e-12 (- 2.08dB)
+[@     2m16s] Timestep:        14706 || Speed:   19.2 MC/s (9.643e-03 s/TS) || Energy: ~1.93e-12 (- 1.74dB)
+[@     2m21s] Timestep:        15222 || Speed:   19.6 MC/s (9.438e-03 s/TS) || Energy: ~2.08e-12 (- 1.40dB)
+[@     2m26s] Timestep:        15738 || Speed:   19.6 MC/s (9.463e-03 s/TS) || Energy: ~2.24e-12 (- 1.08dB)
+[@     2m31s] Timestep:        16254 || Speed:   19.3 MC/s (9.620e-03 s/TS) || Energy: ~2.41e-12 (- 0.77dB)
+[@     2m36s] Timestep:        16770 || Speed:   18.9 MC/s (9.803e-03 s/TS) || Energy: ~2.58e-12 (- 0.47dB)
+[@     2m41s] Timestep:        17286 || Speed:   19.1 MC/s (9.676e-03 s/TS) || Energy: ~2.76e-12 (- 0.18dB)
+[@     2m46s] Timestep:        17802 || Speed:   19.1 MC/s (9.707e-03 s/TS) || Energy: ~2.95e-12 (- 0.00dB)
+[@     2m51s] Timestep:        18318 || Speed:   18.8 MC/s (9.852e-03 s/TS) || Energy: ~3.14e-12 (- 0.00dB)
+[@     2m56s] Timestep:        18834 || Speed:   19.2 MC/s (9.622e-03 s/TS) || Energy: ~3.34e-12 (- 0.00dB)
+[@     3m01s] Timestep:        19350 || Speed:   19.2 MC/s (9.656e-03 s/TS) || Energy: ~3.54e-12 (- 0.00dB)
+[@     3m06s] Timestep:        19866 || Speed:   19.0 MC/s (9.739e-03 s/TS) || Energy: ~3.75e-12 (- 0.00dB)
+[@     3m11s] Timestep:        20382 || Speed:   19.2 MC/s (9.664e-03 s/TS) || Energy: ~3.96e-12 (- 0.00dB)
+[@     3m16s] Timestep:        20898 || Speed:   19.0 MC/s (9.729e-03 s/TS) || Energy: ~4.17e-12 (- 0.00dB)
+[@     3m21s] Timestep:        21414 || Speed:   18.8 MC/s (9.864e-03 s/TS) || Energy: ~4.39e-12 (- 0.00dB)
+[@     3m25s] Timestep:        21801 || Speed:   17.7 MC/s (1.046e-02 s/TS) || Energy: ~4.55e-12 (- 0.00dB)
+[@     3m30s] Timestep:        22317 || Speed:   19.3 MC/s (9.605e-03 s/TS) || Energy: ~4.77e-12 (- 0.00dB)
+[@     3m35s] Timestep:        22833 || Speed:   19.3 MC/s (9.611e-03 s/TS) || Energy: ~4.99e-12 (- 0.00dB)
+[@     3m40s] Timestep:        23349 || Speed:   19.2 MC/s (9.627e-03 s/TS) || Energy: ~5.21e-12 (- 0.00dB)
+[@     3m45s] Timestep:        23865 || Speed:   19.1 MC/s (9.693e-03 s/TS) || Energy: ~5.43e-12 (- 0.00dB)
+[@     3m50s] Timestep:        24381 || Speed:   18.6 MC/s (9.954e-03 s/TS) || Energy: ~5.64e-12 (- 0.00dB)
+[@     3m55s] Timestep:        24897 || Speed:   19.3 MC/s (9.619e-03 s/TS) || Energy: ~5.86e-12 (- 0.00dB)
+[@     4m00s] Timestep:        25413 || Speed:   18.8 MC/s (9.868e-03 s/TS) || Energy: ~6.08e-12 (- 0.00dB)
+[@     4m05s] Timestep:        25929 || Speed:   19.3 MC/s (9.619e-03 s/TS) || Energy: ~6.30e-12 (- 0.00dB)
+[@     4m10s] Timestep:        26445 || Speed:   19.2 MC/s (9.663e-03 s/TS) || Energy: ~6.51e-12 (- 0.00dB)
+[@     4m15s] Timestep:        26961 || Speed:   19.0 MC/s (9.759e-03 s/TS) || Energy: ~6.73e-12 (- 0.00dB)
+[@     4m21s] Timestep:        27477 || Speed:   18.6 MC/s (9.954e-03 s/TS) || Energy: ~6.94e-12 (- 0.00dB)
+[@     4m26s] Timestep:        27993 || Speed:   19.2 MC/s (9.627e-03 s/TS) || Energy: ~7.16e-12 (- 0.00dB)
+[@     4m31s] Timestep:        28509 || Speed:   19.1 MC/s (9.696e-03 s/TS) || Energy: ~7.37e-12 (- 0.00dB)
+[@     4m36s] Timestep:        29025 || Speed:   19.1 MC/s (9.676e-03 s/TS) || Energy: ~7.59e-12 (- 0.00dB)
+[@     4m41s] Timestep:        29541 || Speed:   19.0 MC/s (9.764e-03 s/TS) || Energy: ~7.81e-12 (- 0.00dB)
+[@     4m45s] Timestep:        30000 || Speed:   20.0 MC/s (9.276e-03 s/TS) || Energy: ~8.00e-12 (- 0.00dB)
+RunFDTD: Warning: Max. number of timesteps was reached before the end-criteria of -40dB was reached... 
+	You may want to choose a higher number of max. timesteps... 
+Time for 30000 iterations with 185193.00 cells : 285.33 sec
+Speed: 19.47 MCells/s 
+SetAveragingMethod: Setting averaging method to SIMPLE
+Processing Time: 0.00s
+Total Mass: 0.00
+********
+Frequency: 300000000.00
+Total Power: 0.00
+Avg SAR: -nan(ind)
+max. SAR: 0.00
+max. SAR Pos.Idx.: 0, 0, 0

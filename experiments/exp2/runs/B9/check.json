@@ -1,0 +1,81 @@
+{
+  "checked": "2026-12-09T10:00:24.773Z",
+  "task": "B9",
+  "pass_rule": "The absorbed power within 5 % of the closed form for a small lossy sphere in a plane wave, P = 1/2 sigma |3 E0 / (eps_c + 2)|^2 V; the Elmer balance within 2 %; the watts Elmer took from the field run equal the openEMS absorbed power (within 1 %).",
+  "pass": false,
+  "failed": [
+    "b9_absorption_within_5pct",
+    "b9_elmer_balance_2pct",
+    "b9_watts_match"
+  ],
+  "passed": 0,
+  "total": 3,
+  "rules": [
+    {
+      "id": "b9_absorption_within_5pct",
+      "pass": false,
+      "measured": {
+        "absorbed_W": 1.3897871012783883e-26,
+        "expected_W": 4.42642e-10,
+        "E0_V_m": 1,
+        "error_pct": 100,
+        "sar_frequency_Hz": 300000000,
+        "wave": {
+          "E_dir": [
+            1,
+            0,
+            0
+          ],
+          "k_dir": [
+            0,
+            0,
+            1
+          ],
+          "f0_Hz": 300000000,
+          "source": "the solver's own excitation record (et)"
+        }
+      },
+      "note": "quasi-static small sphere: P = 1/2 sigma |3 E0/(eps_c + 2)|^2 V. E0 is taken from the wave's E vector as reported (1 V/m when unit). Confirm the solver's field normalisation by hand"
+    },
+    {
+      "id": "b9_elmer_balance_2pct",
+      "pass": false,
+      "measured": {
+        "ratio": 0,
+        "power_in_W": 0,
+        "power_out_W": 0,
+        "tool_ok": false
+      },
+      "note": "elmer_thermal_3d result.check.ratio"
+    },
+    {
+      "id": "b9_watts_match",
+      "pass": false,
+      "measured": {
+        "openems_absorbed_W": 1.3897871012783883e-26,
+        "elmer_from_field_W": 0,
+        "heat_from": {
+          "run": "sphere-b9-sar"
+        },
+        "error_pct": 100
+      },
+      "note": "elmer_thermal_3d power.from_field_W against openems sar.absorbed_W"
+    }
+  ],
+  "info": {
+    "tool_calls": 17,
+    "tool_errors": 1,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 6,
+      "execute_code": 1,
+      "execute_code_headless": 1,
+      "openems_field_run": 5,
+      "openems_field_results": 1,
+      "openems_geometry": 1,
+      "elmer_thermal_3d": 1
+    },
+    "board": null
+  },
+  "hand_review": null
+}

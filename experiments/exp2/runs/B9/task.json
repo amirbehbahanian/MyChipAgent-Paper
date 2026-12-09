@@ -1,0 +1,22 @@
+{
+  "id": "B9",
+  "part": "B",
+  "tools": [
+    "freecad",
+    "openems",
+    "elmer"
+  ],
+  "timeout_s": 3600,
+  "constants": {
+    "radius_m": 0.005,
+    "eps_r": 40,
+    "sigma_S_m": 0.5,
+    "f_Hz": 300000000
+  },
+  "pass": "The absorbed power within 5 % of the closed form for a small lossy sphere in a plane wave, P = 1/2 sigma |3 E0 / (eps_c + 2)|^2 V; the Elmer balance within 2 %; the watts Elmer took from the field run equal the openEMS absorbed power (within 1 %).",
+  "rules": [
+    "b9_absorption_within_5pct",
+    "b9_elmer_balance_2pct",
+    "b9_watts_match"
+  ]
+}

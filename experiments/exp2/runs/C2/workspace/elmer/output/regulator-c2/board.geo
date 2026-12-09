@@ -1,0 +1,73 @@
+SetFactory("OpenCASCADE");
+lc = 1.4286;
+lcp = 0.5714;
+t = 1.6000;
+Mesh.CharacteristicLengthExtendFromBoundary = 0;
+Mesh.CharacteristicLengthFromPoints = 0;
+Mesh.CharacteristicLengthFromCurvature = 0;
+Mesh.CharacteristicLengthMax = 1.4286;
+Mesh.CharacteristicLengthMin = 0.1429;
+Mesh.ElementOrder = 2;
+Mesh.SecondOrderIncomplete = 0;
+Mesh.Optimize = 1;
+Mesh.OptimizeNetgen = 0;
+Mesh.MshFileVersion = 2.2;
+General.Verbosity = 2;
+
+// board outline, 4 points
+Point(1) = {40.0000, 0.0000, 0, lc};
+Point(2) = {0.0000, 0.0000, 0, lc};
+Point(3) = {0.0000, 30.0000, 0, lc};
+Point(4) = {40.0000, 30.0000, 0, lc};
+Line(1) = {1, 2};
+Line(2) = {2, 3};
+Line(3) = {3, 4};
+Line(4) = {4, 1};
+Curve Loop(1) = {1, 2, 3, 4};
+Plane Surface(1) = {1};
+base() = {1};
+cuts() = {};
+ext() = Extrude {0, 0, t} { Surface{base()}; };
+board() = Volume In BoundingBox{-1e6, -1e6, -1, 1e6, 1e6, t + 1};
+
+// 2 heat-source patches
+rects() = {};
+s = news; Rectangle(s) = {35.3000, 22.5750, t, 1.4000, 2.8500}; rects() += s;
+s = news; Rectangle(s) = {13.8500, 19.9500, t, 8.3000, 6.1000}; rects() += s;
+frag() = BooleanFragments{ Volume{board()}; Delete; }{ Surface{rects()}; Delete; };
+board() = Volume In BoundingBox{-1e6, -1e6, -1, 1e6, 1e6, t + 1};
+patch0() = Surface In BoundingBox{35.2500, 22.5250, 1.5500, 36.7500, 25.4750, 1.6500};
+patch1() = Surface In BoundingBox{13.8000, 19.9000, 1.5500, 22.2000, 26.1000, 1.6500};
+all() = Boundary{ Volume{board()}; };
+faces() = Surface In BoundingBox{-1e6, -1e6, -0.01, 1e6, 1e6, 0.01};
+faces() += Surface In BoundingBox{-1e6, -1e6, t - 0.01, 1e6, 1e6, t + 0.01};
+faces() -= patch0();
+faces() -= patch1();
+sides() = all();
+sides() -= faces();
+sides() -= patch0();
+sides() -= patch1();
+Physical Volume(1) = {board()};
+Physical Surface(1) = {faces()};
+Physical Surface(2) = {sides()};
+Physical Surface(10) = {patch0()};
+Physical Surface(11) = {patch1()};
+
+Field[1] = Box;
+Field[1].VIn = lcp;
+Field[1].VOut = lc;
+Field[1].XMin = 34.7286; Field[1].XMax = 37.2714;
+Field[1].YMin = 22.0036; Field[1].YMax = 25.9964;
+Field[1].ZMin = -1; Field[1].ZMax = t + 1;
+Field[1].Thickness = 1.4286;
+Field[2] = Box;
+Field[2].VIn = lcp;
+Field[2].VOut = lc;
+Field[2].XMin = 13.2786; Field[2].XMax = 22.7214;
+Field[2].YMin = 19.3786; Field[2].YMax = 26.6214;
+Field[2].ZMin = -1; Field[2].ZMax = t + 1;
+Field[2].Thickness = 1.4286;
+Field[3] = Min;
+Field[3].FieldsList = {1, 2};
+Background Field = 3;
+

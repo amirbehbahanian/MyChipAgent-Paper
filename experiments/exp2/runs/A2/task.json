@@ -1,0 +1,16 @@
+{
+  "id": "A2",
+  "part": "A",
+  "tools": [
+    "ngspice"
+  ],
+  "timeout_s": 2400,
+  "constants": {
+    "R_ohm": 1000,
+    "C_F": 1e-7
+  },
+  "pass": "The measured -3 dB bandwidth within 2 % of the closed form for two identical buffered RC stages, sqrt(sqrt(2)-1)/(2 pi R C) = 1024.3 Hz. The rise time is reported, not judged.",
+  "rules": [
+    "a2_bandwidth_within_2pct"
+  ]
+}

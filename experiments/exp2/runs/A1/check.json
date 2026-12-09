@@ -1,0 +1,64 @@
+{
+  "checked": "2026-12-09T08:43:41.345Z",
+  "task": "A1",
+  "pass_rule": "The acceptance checker of experiment 1 (scripts/exp1/check-board.mjs, imported unchanged) says full.",
+  "pass": true,
+  "failed": [],
+  "passed": 1,
+  "total": 1,
+  "rules": [
+    {
+      "id": "board_full",
+      "pass": true,
+      "measured": {
+        "outcome": "full",
+        "mandatory_failed": [],
+        "passed": 14,
+        "total": 14
+      },
+      "note": "scripts/exp1/check-board.mjs, unchanged"
+    }
+  ],
+  "info": {
+    "tool_calls": 102,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "create_project": 1,
+      "set_stage": 12,
+      "search_symbols": 1,
+      "batch_list_symbol_pins": 1,
+      "batch_add_components": 1,
+      "batch_connect": 1,
+      "run_erc": 2,
+      "list_schematic_nets": 1,
+      "sync_schematic_to_board": 2,
+      "search_footprints": 1,
+      "list_footprint_libraries": 1,
+      "register_footprint_library": 5,
+      "register_symbol_library": 4,
+      "save_project": 3,
+      "get_component_list": 1,
+      "add_board_outline": 1,
+      "move_component": 9,
+      "check_freerouting": 1,
+      "route_trace": 45,
+      "run_drc": 1,
+      "get_nets_list": 1,
+      "export_gerbers": 1,
+      "export_drill": 1,
+      "export_bom": 1,
+      "export_position_file": 1,
+      "export_schematic_pdf": 1,
+      "export_pos": 1
+    },
+    "board": {
+      "outcome": "full",
+      "mandatory_failed": [],
+      "passed": 14,
+      "total": 14,
+      "note": "experiment 1 acceptance checker, for information only (not a pass rule except in A1)"
+    }
+  },
+  "hand_review": null
+}

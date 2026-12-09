@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A2\\workspace\\ngspice\\output\\rc-filter",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A2\\workspace\\ngspice\\output\\rc-filter\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A2\\workspace\\ngspice\\output\\rc-filter\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 467,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "tran",
+      "command": "tran 1u 5m 0 1u",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A2\\workspace\\ngspice\\output\\rc-filter\\tran.raw",
+      "raw_rel": "ngspice/output/rc-filter/tran.raw",
+      "points": 5017,
+      "scale": {
+        "name": "time",
+        "type": "time",
+        "from": 0,
+        "to": 0.005
+      },
+      "vectors": [
+        "i(e1)",
+        "v(in)",
+        "v(n1)",
+        "v(n2)",
+        "v(out)",
+        "i(v1)"
+      ],
+      "plotname": "Transient Analysis"
+    },
+    {
+      "type": "ac",
+      "command": "ac dec 200 10 1meg",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A2\\workspace\\ngspice\\output\\rc-filter\\ac.raw",
+      "raw_rel": "ngspice/output/rc-filter/ac.raw",
+      "points": 1001,
+      "scale": {
+        "name": "frequency",
+        "type": "frequency",
+        "from": 10,
+        "to": 1000000.000000069
+      },
+      "vectors": [
+        "i(e1)",
+        "v(in)",
+        "v(n1)",
+        "v(n2)",
+        "v(out)",
+        "i(v1)"
+      ],
+      "plotname": "AC Analysis"
+    }
+  ],
+  "ngspice_measurements": [
+    {
+      "name": "trise",
+      "value": 0.000335791,
+      "targ": 0.000389472,
+      "trig": 0.0000536808
+    },
+    {
+      "name": "f3db",
+      "value": 1024.31
+    }
+  ],
+  "measurements": [
+    {
+      "name": "rise_10_90",
+      "kind": "rise_time",
+      "value": 0.0003357907596877758,
+      "unit": "s",
+      "how": "10 to 90 percent rise of v(out) (0.1 to 0.9 V, swing 0 to 1), edge 1: 5.368e-5 to 3.895e-4 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "final_out",
+      "kind": "final_value",
+      "value": 0.9999999999999429,
+      "unit": "V",
+      "how": "v(out) at the last point, 0.005 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "lf_gain",
+      "kind": "dc_gain_db",
+      "value": -0.0003428984099000172,
+      "unit": "dB",
+      "how": "|v(out)| in dB at the lowest frequency, 10 Hz",
+      "analysis": "ac"
+    },
+    {
+      "name": "bw_3db",
+      "kind": "bandwidth_3db",
+      "value": 1022.2993438668709,
+      "unit": "Hz",
+      "how": "first frequency where |v(out)| falls 3 dB below -3.429e-4 dB (its low-frequency value), linear interpolation",
+      "analysis": "ac"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "n2                                           0",
+    "out                                          0",
+    "e1#branch                                    0",
+    "v1#branch                                    0",
+    "No. of Data Rows : 5017",
+    "ASCII raw file \"tran.raw\"",
+    "trise               =  3.35791e-04 targ=  3.89472e-04 trig=  5.36808e-05",
+    "Doing analysis at TEMP = 27.000000 and TNOM = 27.000000",
+    "Using SPARSE 1.3 as Direct Linear Solver",
+    "No. of Data Rows : 1001",
+    "ASCII raw file \"ac.raw\"",
+    "f3db                =  1.02431e+03",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

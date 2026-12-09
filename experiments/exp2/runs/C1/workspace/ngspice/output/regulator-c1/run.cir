@@ -1,0 +1,21 @@
+.title KiCad schematic
+.include "%USERPROFILE%/Documents/Amir/SideProjects/MyChipAgent-Paper/experiments/exp2/runs/C1/workspace/ngspice/output/ams1117-model/ams1117-model.cir"
+.model __D1 D is=2.3e-20 rs=5 n=2
+* J1 (Connector_Generic:Conn_01x02) removed: a connector, a mechanical part or a power flag has no electrical model; its nets stay as they are
+* J1: its value "12V" names a supply, so a 12 V DC source feeds /VIN in its place
+VJ1 /VIN GND dc 12
+R1 /+5V /LED_A 1k
+D1 /LED_A GND __D1
+* J2 (Connector_Generic:Conn_01x04) removed: a connector, a mechanical part or a power flag has no electrical model; its nets stay as they are
+XU1 GND /+5V /VIN AMS1117-5.0
+C2 /+5V GND 10u
+* J3 (Connector_Generic:Conn_01x04) removed: a connector, a mechanical part or a power flag has no electrical model; its nets stay as they are
+C1 /VIN GND 10u
+.control
+set filetype=ascii
+set noaskquit
+op
+write op.raw
+quit
+.endc
+.end

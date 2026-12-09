@@ -1,0 +1,19 @@
+Two-stage RC low-pass with ideal unity-gain buffer
+V1 in 0 DC 0 AC 1 PULSE(0 1 0 1u 1u 1 2)
+R1 in n1 1k
+C1 n1 0 100n
+E1 n2 0 n1 0 1
+R2 n2 out 1k
+C2 out 0 100n
+.control
+set filetype=ascii
+set noaskquit
+tran 1u 5m 0 1u
+write tran.raw
+meas tran trise TRIG v(out) VAL=0.1 RISE=1 TARG v(out) VAL=0.9 RISE=1
+ac dec 200 10 1meg
+write ac.raw
+meas ac f3db WHEN vdb(out)=-3.0103 FALL=1
+quit
+.endc
+.end

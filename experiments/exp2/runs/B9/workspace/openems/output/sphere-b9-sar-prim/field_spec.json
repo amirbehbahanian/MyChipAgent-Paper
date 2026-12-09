@@ -1,0 +1,194 @@
+{
+ "name": "sphere-b9-sar-prim",
+ "kind": "absorption",
+ "unit": 0.001,
+ "frequency": {
+  "start_Hz": 100000000,
+  "stop_Hz": 500000000,
+  "points": 801,
+  "f0_Hz": 300000000,
+  "fc_Hz": 200000000,
+  "interest_Hz": [
+   300000000
+  ]
+ },
+ "pulse": {
+  "type": "gauss",
+  "f0_Hz": 300000000,
+  "fc_Hz": 200000000,
+  "source": "a Gaussian pulse covering the band"
+ },
+ "materials": {
+  "custom_diel_sphere": {
+   "id": "custom_diel_sphere",
+   "kind": "dielectric",
+   "epsilon": 40,
+   "mue": 1,
+   "kappa": 0.5,
+   "sigma": 0,
+   "density": 1000,
+   "source": "values given with epsilon, kappa_S_m, density given; conductivity given"
+  }
+ },
+ "bodies": [
+  {
+   "name": "sphere",
+   "material": "custom_diel_sphere",
+   "priority": 1,
+   "shape": {
+    "kind": "sphere",
+    "center": [
+     0,
+     0,
+     0
+    ],
+    "radius": 5
+   },
+   "transform": [],
+   "bbox": [
+    -5,
+    -5,
+    -5,
+    5,
+    5,
+    5
+   ],
+   "mesh_edges": null,
+   "mesh_across": null,
+   "mesh_mm": 1
+  }
+ ],
+ "ports": [],
+ "excite": [],
+ "lumped": [],
+ "plane_wave": {
+  "E_dir": [
+   1,
+   0,
+   0
+  ],
+  "k_dir": [
+   0,
+   0,
+   1
+  ],
+  "f0_Hz": 300000000,
+  "box": {
+   "start": [
+    -20,
+    -20,
+    -20
+   ],
+   "stop": [
+    20,
+    20,
+    20
+   ]
+  },
+  "source": "given"
+ },
+ "walls": [
+  "PML_8",
+  "PML_8",
+  "PML_8",
+  "PML_8",
+  "PML_8",
+  "PML_8"
+ ],
+ "box": {
+  "start": [
+   -60,
+   -60,
+   -60
+  ],
+  "stop": [
+   60,
+   60,
+   60
+  ],
+  "source": "given"
+ },
+ "mesh": {
+  "cells_per_wavelength": 20,
+  "ratio": 1.4,
+  "metal_edge": true,
+  "lines": null,
+  "max_res_mm": 10
+ },
+ "probes": [],
+ "dumps": [
+  {
+   "name": "loss",
+   "field": "sar_local",
+   "frequency": [
+    300000000
+   ],
+   "box": {
+    "start": [
+     -5,
+     -5,
+     -5
+    ],
+    "stop": [
+     5,
+     5,
+     5
+    ]
+   }
+  }
+ ],
+ "nf2ff": null,
+ "sar": {
+  "mass_g": 0,
+  "method": "IEEE_62704",
+  "frequency": 300000000,
+  "box": {
+   "start": [
+    -5,
+    -5,
+    -5
+   ],
+   "stop": [
+    5,
+    5,
+    5
+   ]
+  },
+  "bodies": [
+   "sphere"
+  ]
+ },
+ "solver": {
+  "max_steps": 30000,
+  "end_criteria": 0.0001,
+  "oversampling": null,
+  "timestep_factor": null,
+  "cell_constant_material": true,
+  "threads": 0,
+  "max_time": null,
+  "timestep_method": null,
+  "timestep_s": null,
+  "coordinate_system": null,
+  "multigrid": null
+ },
+ "background": null,
+ "api_calls": [],
+ "shielding_reference": null,
+ "loss": {
+  "dump": "loss",
+  "frequency": 300000000,
+  "bodies": [
+   "sphere"
+  ]
+ },
+ "budget": {
+  "budget_s": 2400,
+  "cell_cap": 4000000,
+  "estimate_only": false,
+  "assumed_mcells_per_s": 15,
+  "speed_file": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9\\workspace\\openems\\output\\.solver-speed.json"
+ },
+ "view": {
+  "max_vertices": 60000
+ }
+}

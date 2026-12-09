@@ -1,0 +1,97 @@
+{
+  "checked": "2026-12-09T09:07:16.920Z",
+  "task": "B7",
+  "pass_rule": "The enclosure was measured from FreeCAD's file; the hotspot on the regulator (U1); the energy balance within 2 %.",
+  "pass": true,
+  "failed": [],
+  "passed": 3,
+  "total": 3,
+  "rules": [
+    {
+      "id": "thermal_enclosure_from_file",
+      "pass": true,
+      "measured": {
+        "file": "regulator-b7-enclosure.step",
+        "outer_mm": [
+          48,
+          38,
+          19.54
+        ],
+        "wall_mm": 2,
+        "wall_from": "cavity",
+        "outer_from": "file",
+        "air_rise_K": 37.69
+      },
+      "note": "elmer_thermal_run environment.enclosure.measured"
+    },
+    {
+      "id": "thermal_hotspot_u1",
+      "pass": true,
+      "measured": {
+        "hot_component": "U1",
+        "t_max_C": 139.5,
+        "hot_xy_mm": [
+          18.03,
+          23.22
+        ],
+        "hot_side": "top",
+        "report": "elmer/output/regulator-b7-thermal/regulator-b7-thermal.thermal.json"
+      },
+      "note": "elmer_thermal_run result.hot_component"
+    },
+    {
+      "id": "thermal_balance_2pct",
+      "pass": true,
+      "measured": {
+        "ratio": 1,
+        "power_in_W": 0.71,
+        "power_out_W": 0.71
+      },
+      "note": "elmer_thermal_run result.check.ratio (out over in)"
+    }
+  ],
+  "info": {
+    "tool_calls": 75,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "create_project": 1,
+      "set_stage": 14,
+      "batch_list_symbol_pins": 1,
+      "batch_add_components": 1,
+      "batch_connect": 1,
+      "run_erc": 1,
+      "sync_schematic_to_board": 2,
+      "register_footprint_library": 5,
+      "save_project": 2,
+      "get_component_list": 1,
+      "add_board_outline": 1,
+      "move_component": 8,
+      "get_component_pads": 6,
+      "route_trace": 15,
+      "add_via": 4,
+      "add_copper_pour": 1,
+      "refill_zones": 1,
+      "run_drc": 1,
+      "query_zones": 1,
+      "query_traces": 1,
+      "export_3d_cli": 1,
+      "execute_code": 2,
+      "freecad_fit_check": 1,
+      "elmer_board_geometry": 1,
+      "elmer_thermal_run": 1
+    },
+    "board": {
+      "outcome": "partial",
+      "mandatory_failed": [
+        "export_gerbers",
+        "export_drill",
+        "export_schematic_pdf"
+      ],
+      "passed": 8,
+      "total": 13,
+      "note": "experiment 1 acceptance checker, for information only (not a pass rule except in A1)"
+    }
+  },
+  "hand_review": null
+}

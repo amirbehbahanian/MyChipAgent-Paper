@@ -1,0 +1,18 @@
+{
+  "id": "B6",
+  "part": "B",
+  "tools": [
+    "freecad",
+    "openems"
+  ],
+  "timeout_s": 3600,
+  "constants": {
+    "a_m": 0.02286,
+    "expected_cutoff_Hz": 6557000000
+  },
+  "pass": "The body came from FreeCAD's STEP file; the first cutoff (S21 rising through -3 dB in the solver's own S-parameters) within 2 % of 6.557 GHz.",
+  "rules": [
+    "b6_body_from_step",
+    "b6_cutoff_within_2pct"
+  ]
+}

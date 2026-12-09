@@ -1,0 +1,23 @@
+{
+  "id": "A1",
+  "part": "A",
+  "tools": [
+    "kicad"
+  ],
+  "timeout_s": 5400,
+  "board_spec": {
+    "slug": "blinker-555",
+    "checks": [
+      {
+        "type": "layers_exact",
+        "n": 2,
+        "mandatory": true,
+        "why": "the task asks for two copper layers"
+      }
+    ]
+  },
+  "pass": "The acceptance checker of experiment 1 (scripts/exp1/check-board.mjs, imported unchanged) says full.",
+  "rules": [
+    "board_full"
+  ]
+}

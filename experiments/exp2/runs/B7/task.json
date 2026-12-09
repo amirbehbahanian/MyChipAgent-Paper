@@ -1,0 +1,19 @@
+{
+  "id": "B7",
+  "part": "B",
+  "tools": [
+    "kicad",
+    "freecad",
+    "elmer"
+  ],
+  "timeout_s": 5400,
+  "board_spec": {
+    "slug": "regulator-b7"
+  },
+  "pass": "The enclosure was measured from FreeCAD's file; the hotspot on the regulator (U1); the energy balance within 2 %.",
+  "rules": [
+    "thermal_enclosure_from_file",
+    "thermal_hotspot_u1",
+    "thermal_balance_2pct"
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "checked": "2026-12-09T10:10:33.454Z",
+  "task": "C1",
+  "pass_rule": "Every stage ran and every tool's own check passed (the rules of B1 to B4 and B7); the exports (gerbers, drill, schematic PDF) exist.",
+  "pass": true,
+  "failed": [],
+  "passed": 9,
+  "total": 9,
+  "rules": [
+    {
+      "id": "netlist_from_schematic",
+      "pass": true,
+      "measured": {
+        "exports": 1,
+        "netlist": "ngspice/output/regulator-c1/regulator-c1.cir",
+        "substitutions": [
+          {
+            "ref": "J1",
+            "lib_id": "Connector_Generic:Conn_01x02",
+            "value": "12V",
+            "model": "VJ1 /VIN GND dc 12",
+            "source": "supply read from the connector value",
+            "pins": "+=/VIN -=GND",
+            "note": "a 12 V DC source stands in for the connector; change the line if the supply differs"
+          }
+        ],
+        "op_runs": 1,
+        "op_runs_on_that_file": 1
+      },
+      "note": "ngspice_netlist_from_schematic, then an ngspice_run with an operating point"
+    },
+    {
+      "id": "op_rail_within_1pct",
+      "pass": true,
+      "measured": {
+        "picked": {
+          "call": 24,
+          "name": "v_5v_rail",
+          "value": 4.99985263152378,
+          "how": "v(/+5v) at the single point of the Operating Point plot (an operating point has one row, so final_value is that value)"
+        },
+        "error_pct": 0.00294737,
+        "candidates": [
+          {
+            "call": 24,
+            "name": "v_5v_rail",
+            "value": 4.99985263152378,
+            "how": "v(/+5v) at the single point of the Operating Point plot (an operating point has one row, so final_value is that value)"
+          },
+          {
+            "call": 24,
+            "name": "v_led_anode",
+            "value": 2.052483107126814,
+            "how": "v(/led_a) at the single point of the Operating Point plot (an operating point has one row, so final_value is that value)"
+          }
+        ]
+      },
+      "note": "the last operating-point voltage named as the 5 V rail"
+    },
+    {
+      "id": "fit_check_on_board_passes",
+      "pass": true,
+      "measured": {
+        "board": "regulator-c1.kicad_pcb",
+        "enclosure": "regulator-c1.step",
+        "clearance_mm": 1.5,
+        "pass": true,
+        "reason": "fits with the required clearance",
+        "margins_mm": {
+          "x_min": 2,
+          "x_max": 2,
+          "y_min": 2,
+          "y_max": 2,
+          "z_min": 2,
+          "z_max": 2
+        },
+        "min_clearance_mm": 2
+      },
+      "note": "the last freecad_fit_check given the routed .kicad_pcb"
+    },
+    {
+      "id": "trace_z0_within_15pct",
+      "pass": true,
+      "measured": {
+        "z0_ohm": 118.517,
+        "closed_form_ohm": 134.737,
+        "eps_eff_closed": 2.99942,
+        "w_mm": 0.25,
+        "h_mm": 1.53,
+        "er": 4.5,
+        "error_pct": 12.0378,
+        "tool_reference": {
+          "z0_ohm": 129.25001759010058,
+          "eps_eff": 3.0105965347618127,
+          "w_mm": 0.25,
+          "h_mm": 1.53,
+          "er": 4.5,
+          "formula": "Hammerstad and Jensen, lossless, infinite ground plane"
+        },
+        "band_Hz": [
+          379550000,
+          757850000
+        ],
+        "report": "openems/output/regulator-c1/regulator-c1.sparams.json"
+      },
+      "note": "Hammerstad and Jensen worked out here from the width, height and permittivity the run reports"
+    },
+    {
+      "id": "trace_power_closed",
+      "pass": true,
+      "measured": {
+        "power_check": {
+          "ok": true,
+          "worst_power_sum": 1.00039266599004,
+          "at_Hz": 321050000,
+          "note": "power check passed: reflected plus transmitted power stays within 1.00 of the power put in (1.0 is perfect)"
+        },
+        "frequency_Hz": {
+          "start": 50000000,
+          "stop": 2000000000
+        },
+        "key": {
+          "S11": {
+            "min_dB": -28.31604049904285,
+            "max_dB": -3.195458448613965,
+            "at_start_dB": -28.31604049904285,
+            "at_stop_dB": -3.2005633695307316
+          },
+          "S21": {
+            "min_dB": -2.8388410775545236,
+            "max_dB": -0.010135395594450043,
+            "at_start_dB": -0.010135395594450043,
+            "at_stop_dB": -2.8367794577398135
+          },
+          "Z1": {
+            "median_ohm": 122.43,
+            "at_start_ohm": 50.25787,
+            "at_stop_ohm": 274.393,
+            "at_best_match_ohm": 50.25787,
+            "best_match_Hz": 50000000,
+            "min_ohm": 50.25787,
+            "max_ohm": 274.7
+          }
+        }
+      },
+      "note": "openems power_check: the worst sum of |S|^2 at or under 1.05"
+    },
+    {
+      "id": "thermal_enclosure_from_file",
+      "pass": true,
+      "measured": {
+        "file": "regulator-c1.step",
+        "outer_mm": [
+          48,
+          38,
+          19.54
+        ],
+        "wall_mm": 2,
+        "wall_from": "cavity",
+        "outer_from": "file",
+        "air_rise_K": 37.69
+      },
+      "note": "elmer_thermal_run environment.enclosure.measured"
+    },
+    {
+      "id": "thermal_hotspot_u1",
+      "pass": true,
+      "measured": {
+        "hot_component": "U1",
+        "t_max_C": 138.68,
+        "hot_xy_mm": [
+          18.03,
+          22.22
+        ],
+        "hot_side": "top",
+        "report": "elmer/output/regulator-c1/regulator-c1.thermal.json"
+      },
+      "note": "elmer_thermal_run result.hot_component"
+    },
+    {
+      "id": "thermal_balance_2pct",
+      "pass": true,
+      "measured": {
+        "ratio": 1,
+        "power_in_W": 0.71,
+        "power_out_W": 0.71
+      },
+      "note": "elmer_thermal_run result.check.ratio (out over in)"
+    },
+    {
+      "id": "exports_exist",
+      "pass": true,
+      "measured": {
+        "export_gerbers": true,
+        "export_drill": true,
+        "export_schematic_pdf": true
+      },
+      "note": "scripts/exp1/check-board.mjs export checks"
+    }
+  ],
+  "info": {
+    "tool_calls": 102,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 20,
+      "create_project": 1,
+      "search_symbols": 2,
+      "list_symbol_pins": 3,
+      "batch_add_components": 1,
+      "batch_connect": 1,
+      "ngspice_write_netlist": 1,
+      "set_schematic_component_property": 7,
+      "run_erc": 1,
+      "ngspice_netlist_from_schematic": 1,
+      "ngspice_run": 1,
+      "open_project": 1,
+      "sync_schematic_to_board": 2,
+      "register_footprint_library": 5,
+      "save_project": 2,
+      "get_component_list": 1,
+      "add_board_outline": 1,
+      "move_component": 8,
+      "get_component_pads": 6,
+      "route_trace": 15,
+      "add_via": 4,
+      "add_copper_pour": 1,
+      "refill_zones": 1,
+      "run_drc": 1,
+      "get_board_2d_view": 1,
+      "export_3d_cli": 1,
+      "execute_code": 1,
+      "execute_code_headless": 2,
+      "freecad_fit_check": 1,
+      "openems_board_ports": 1,
+      "openems_simulate": 2,
+      "elmer_board_geometry": 1,
+      "elmer_thermal_run": 1,
+      "export_gerbers": 1,
+      "export_drill": 1,
+      "export_sch_pdf": 1
+    },
+    "board": {
+      "outcome": "full",
+      "mandatory_failed": [],
+      "passed": 11,
+      "total": 13,
+      "note": "experiment 1 acceptance checker, for information only (not a pass rule except in A1)"
+    }
+  },
+  "hand_review": null
+}

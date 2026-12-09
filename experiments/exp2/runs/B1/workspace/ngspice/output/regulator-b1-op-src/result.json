@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B1\\workspace\\ngspice\\output\\regulator-b1-op-src",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B1\\workspace\\ngspice\\output\\regulator-b1-op-src\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B1\\workspace\\ngspice\\output\\regulator-b1-op-src\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 78,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "op",
+      "command": "op",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B1\\workspace\\ngspice\\output\\regulator-b1-op-src\\op.raw",
+      "raw_rel": "ngspice/output/regulator-b1-op-src/op.raw",
+      "points": 1,
+      "scale": {
+        "name": "v(/+12v)",
+        "type": "voltage",
+        "from": 12,
+        "to": 12
+      },
+      "vectors": [
+        "v(/+5v)",
+        "v(/led_a)",
+        "i(b.xu1.b1)",
+        "i(vj1)",
+        "v(xu1.int)"
+      ],
+      "plotname": "Operating Point"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "V_5V_rail",
+      "kind": "final_value",
+      "value": 4.999854623732884,
+      "unit": "V",
+      "how": "v(/+5v) at the single point of the Operating Point plot (an operating point has one row, so final_value is that value)",
+      "analysis": "op"
+    },
+    {
+      "name": "V_LED_anode",
+      "kind": "final_value",
+      "value": 2.09232928141554,
+      "unit": "V",
+      "how": "v(/led_a) at the single point of the Operating Point plot (an operating point has one row, so final_value is that value)",
+      "analysis": "op"
+    },
+    {
+      "name": "I_supply",
+      "kind": "final_value",
+      "value": -0.005,
+      "unit": "A",
+      "how": "i(vj1) at the single point of the Operating Point plot (an operating point has one row, so final_value is that value)",
+      "analysis": "op"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [
+    "XU1 uses subckt \"ams1117-5.0\", which is not defined in this file (it may come from an included file)."
+  ],
+  "log_tail": [
+    "Note: No compatibility mode selected!",
+    "Circuit: KiCad schematic regulator-b1 (exported) + 12 V source for J1",
+    "Doing analysis at TEMP = 27.000000 and TNOM = 27.000000",
+    "Using SPARSE 1.3 as Direct Linear Solver",
+    "No. of Data Rows : 1",
+    "ASCII raw file \"op.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

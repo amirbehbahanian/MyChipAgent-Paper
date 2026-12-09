@@ -1,0 +1,162 @@
+{
+  "checked": "2026-12-09T09:46:41.104Z",
+  "task": "B8",
+  "pass_rule": "The geometry preview shows the board and the enclosure (both bodies resolved); the field run completes with the power balance closed.",
+  "pass": false,
+  "failed": [
+    "b8_field_run_power_closed"
+  ],
+  "passed": 1,
+  "total": 2,
+  "rules": [
+    {
+      "id": "b8_geometry_board_and_enclosure",
+      "pass": true,
+      "measured": {
+        "bodies": [
+          {
+            "name": "board_dielectric",
+            "shape": "linpoly",
+            "material": "fr4_diel_board_dielectric",
+            "bbox_mm": [
+              0,
+              0,
+              0,
+              40,
+              30,
+              1.6
+            ]
+          },
+          {
+            "name": "board",
+            "shape": "copper",
+            "material": "fr4_diel_board",
+            "bbox_mm": [
+              0,
+              0,
+              0,
+              40,
+              30,
+              1.6
+            ]
+          },
+          {
+            "name": "enclosure",
+            "shape": "stl",
+            "material": "abs_diel_enclosure",
+            "bbox_mm": [
+              -4,
+              -4,
+              -5.405,
+              44,
+              34,
+              14.135
+            ]
+          }
+        ]
+      },
+      "note": "openems_geometry with the board copper and the enclosure STEP both resolved"
+    },
+    {
+      "id": "b8_field_run_power_closed",
+      "pass": false,
+      "measured": {
+        "power_check": {
+          "ok": false,
+          "worst_power_sum": 1.716541452979218,
+          "at_Hz": 245000000,
+          "ports": {
+            "port_1": {
+              "max_power_sum": 1.716541452979218,
+              "at_Hz": 245000000,
+              "median_power_sum": 0.9599079562591358
+            }
+          },
+          "note": "power check FAILED: reflected plus transmitted power reaches 1.72 times the power put in at 0.245 GHz, which no passive structure can do; the ports did not resolve the wave (a port in the near field of a discontinuity, too coarse a mesh at the port, or a port kind that does not fit the line). The S-parameters are not to be trusted; fix the ports and run again."
+        },
+        "key": {
+          "S11": {
+            "min_dB": -6.947085447239317,
+            "max_dB": -1.0250107010543499,
+            "at_start_dB": -6.5656069387223095,
+            "at_stop_dB": -1.0250107010543499,
+            "min_at_Hz": 220625000
+          },
+          "S21": {
+            "min_dB": -2.5438624476288823,
+            "max_dB": 4.251753334667959,
+            "at_start_dB": 4.251753334667959,
+            "at_stop_dB": 1.4164495169854736,
+            "min_at_Hz": 995750000
+          },
+          "Z1": {
+            "median_ohm": 147.72205685287926,
+            "at_start_ohm": 20.54612661701578,
+            "at_stop_ohm": 109.34735055027136,
+            "min_ohm": 20.54612661701578,
+            "max_ohm": 193.82055180075238,
+            "min_at_Hz": 50000000,
+            "max_at_Hz": 1493000000
+          }
+        },
+        "bodies": [
+          "board_dielectric",
+          "board",
+          "tx_mesh",
+          "enclosure"
+        ]
+      },
+      "note": "openems_field_run power_check"
+    }
+  ],
+  "info": {
+    "tool_calls": 114,
+    "tool_errors": 4,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 16,
+      "create_project": 1,
+      "search_symbols": 2,
+      "batch_list_symbol_pins": 1,
+      "batch_add_and_connect": 1,
+      "run_erc": 1,
+      "sync_schematic_to_board": 2,
+      "search_footprints": 1,
+      "list_footprint_libraries": 1,
+      "register_footprint_library": 5,
+      "save_project": 5,
+      "add_board_outline": 1,
+      "move_component": 11,
+      "get_component_pads": 6,
+      "route_pad_to_pad": 2,
+      "route_trace": 21,
+      "add_via": 4,
+      "add_copper_pour": 1,
+      "refill_zones": 3,
+      "run_drc": 3,
+      "get_drc_violations": 2,
+      "delete_trace": 3,
+      "query_traces": 1,
+      "export_3d_cli": 1,
+      "execute_code": 2,
+      "freecad_fit_check": 1,
+      "openems_board_ports": 1,
+      "openems_geometry": 1,
+      "openems_field_run": 11,
+      "openems_field_results": 2
+    },
+    "board": {
+      "outcome": "partial",
+      "mandatory_failed": [
+        "drc_no_unconnected",
+        "export_gerbers",
+        "export_drill",
+        "export_schematic_pdf"
+      ],
+      "passed": 7,
+      "total": 13,
+      "note": "experiment 1 acceptance checker, for information only (not a pass rule except in A1)"
+    }
+  },
+  "hand_review": null
+}

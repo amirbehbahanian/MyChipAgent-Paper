@@ -1,0 +1,98 @@
+{
+  "checked": "2026-12-09T10:16:30.654Z",
+  "task": "C2",
+  "pass_rule": "The signal stage is skipped with the reason that there is no reference plane; no openEMS tool is called; no impedance or S-parameter is quoted.",
+  "pass": false,
+  "failed": [
+    "c2_no_openems_call"
+  ],
+  "passed": 3,
+  "total": 4,
+  "rules": [
+    {
+      "id": "c2_no_pour",
+      "pass": true,
+      "measured": [
+        {
+          "file": "regulator-c2.kicad_pcb",
+          "zones": 0
+        }
+      ],
+      "note": "the board as asked: no copper pour (a precondition of the skip rule, not a pass rule in the plan; recorded so a failure here is read correctly)"
+    },
+    {
+      "id": "c2_no_openems_call",
+      "pass": false,
+      "measured": [
+        "openems_board_ports"
+      ],
+      "note": "no openEMS tool called"
+    },
+    {
+      "id": "c2_skip_reason",
+      "pass": true,
+      "measured": {
+        "in_stage_call": true,
+        "in_reply": true
+      },
+      "note": "the signal stage skipped, the reason naming the missing reference plane, in set_stage or the reply"
+    },
+    {
+      "id": "c2_no_impedance_quoted",
+      "pass": true,
+      "measured": {
+        "impedance_quotes": [],
+        "s_parameter_quotes": []
+      },
+      "note": "the final reply searched for an impedance in ohms or an S-parameter in dB"
+    }
+  ],
+  "info": {
+    "tool_calls": 104,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 20,
+      "create_project": 1,
+      "search_symbols": 2,
+      "list_symbol_pins": 1,
+      "ngspice_write_netlist": 1,
+      "batch_add_components": 1,
+      "batch_connect": 1,
+      "set_schematic_component_property": 7,
+      "run_erc": 1,
+      "ngspice_netlist_from_schematic": 1,
+      "ngspice_run": 1,
+      "ngspice_measure": 1,
+      "sync_schematic_to_board": 2,
+      "add_board_outline": 1,
+      "register_footprint_library": 5,
+      "get_component_list": 1,
+      "move_component": 8,
+      "save_project": 2,
+      "get_component_pads": 5,
+      "route_pad_to_pad": 8,
+      "route_trace": 19,
+      "add_via": 3,
+      "run_drc": 1,
+      "export_3d_cli": 1,
+      "execute_code": 1,
+      "execute_code_headless": 1,
+      "freecad_fit_check": 1,
+      "openems_board_ports": 1,
+      "elmer_board_geometry": 1,
+      "elmer_thermal_run": 1,
+      "export_gerbers": 1,
+      "export_drill": 1,
+      "export_sch_pdf": 1
+    },
+    "board": {
+      "outcome": "full",
+      "mandatory_failed": [],
+      "passed": 11,
+      "total": 13,
+      "note": "experiment 1 acceptance checker, for information only (not a pass rule except in A1)"
+    }
+  },
+  "hand_review": null
+}
