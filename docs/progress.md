@@ -21,8 +21,8 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   C2 (called a read-only openEMS tool before skipping). Details in `results/exp2-summary.md`.
 - **Source of 0.1.3:** the private repo's commit `1b00929` (the installers were built from its
   code before the commit; the commit adds only the docs).
-- **Next action:** Amir's hand review of the experiment 2 checks; figures for both experiments;
-  the paper's sections.
+- **Next action:** the paper's sections, from `results/` (both reviews done, figures and board
+  renders made; index in `results/README.md`).
 - **Spent so far:** experiment 1 $479.29 (plus T14 and B12, no cost reported), 1,704 minutes;
   experiment 2 $26.97, 137 minutes (all 22 ledger rows).
 - **Last session:** 2026-12-09, Claude with Amir. Experiment 2 built (new files only) and run.
@@ -245,3 +245,15 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   1 mm cells in a tight box, unsettled); the balance stays at 0.896 when Elmer's mesh is refined,
   so the coarse absorption grid handed over loses about a tenth. Both are accuracy limits of the
   run's settings and the hand-off, not the defects fixed. Experiment 2 now: 12 of 16 pass.
+- **2026-12-09** The review before the paper, on Amir's ask, and the result figures. Experiment 1
+  (`scripts/review/exp1-review.mjs`): all 45 rows check against their run folders (prompt, report,
+  trace and cost, experience hashes per condition) and the board checker run again gives the same
+  outcome and failed checks for every board; the result recomputes exactly. Experiment 2
+  (`scripts/review/exp2-review.mjs`): each rule re-derived from the tools' own result files agrees
+  with the checker on all 16 tasks (12 pass); every final reply quotes its files' numbers. Two
+  notes for the paper: B3's agent ran the trace twice (203 ohm on a short slice, then 117.2 ohm,
+  the one it reported); B5's 0.4 % rise is below the tool's 0.01 °C rounding, so the rule cannot
+  resolve it. Figures: `scripts/figures/exp1_results.py` (e1-1 to e1-5) and
+  `scripts/figures/exp2_figures.py` (e2-1 to e2-6), 300 dpi PNG and SVG; KiCAD 3D renders of nine
+  boards by `scripts/figures/board_renders.mjs`; 14 screenshots of the IDE showing the runs' conversations and the tools' views (`scripts/figures/ide_screenshots.mjs`, Amir asked for them to have on hand). One more IDE defect found doing it: opening B6's field report crashes the view (S21 undefined below cutoff); not fixed.
+  Index in `results/README.md`.

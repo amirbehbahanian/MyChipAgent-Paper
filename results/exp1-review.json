@@ -1,0 +1,1043 @@
+{
+  "reviewed": "2026-12-09T19:54:15.800Z",
+  "rows": 45,
+  "rows_with_issues": [],
+  "full": {
+    "train": 8,
+    "base": 3,
+    "experience": 8
+  },
+  "checks_passed": {
+    "base": "196/223",
+    "experience": "214/223"
+  },
+  "pairs": {
+    "both_full": 3,
+    "experience_only": 5,
+    "base_only": 0,
+    "neither": 7
+  },
+  "sign_test": {
+    "discordant": 5,
+    "one_sided_p": 0.03125,
+    "two_sided_p": 0.0625
+  },
+  "runs": [
+    {
+      "run": "T01",
+      "case": "usb-native-small-board",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "full",
+      "checks": "15/15",
+      "usd": 11.632884800000005,
+      "trace_usd": 11.632884800000005,
+      "minutes": 36.2,
+      "experience": "0007f5cff15c -> 5035a89aa824",
+      "writes": 3,
+      "reads": 2,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 15,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "T02",
+      "case": "macro-pad",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "partial",
+      "checks": "15/16",
+      "usd": 15.398228799999991,
+      "trace_usd": 15.398228799999991,
+      "minutes": 47.5,
+      "experience": "5035a89aa824 -> ac36e9e1968b",
+      "writes": 4,
+      "reads": 3,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations"
+        ],
+        "passed": 15,
+        "total": 16
+      },
+      "issues": []
+    },
+    {
+      "run": "T03",
+      "case": "matter-board-for-arduino-tooling",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "partial",
+      "checks": "13/15",
+      "usd": 9.8574068,
+      "trace_usd": 9.8574068,
+      "minutes": 36.6,
+      "experience": "ac36e9e1968b -> ad5e8504dfe0",
+      "writes": 6,
+      "reads": 4,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations",
+          "drc_no_unconnected"
+        ],
+        "passed": 13,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "T04",
+      "case": "thumbnail-rp2040-board",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "partial",
+      "checks": "12/15",
+      "usd": 10.010146399999996,
+      "trace_usd": 10.010146399999996,
+      "minutes": 33,
+      "experience": "ad5e8504dfe0 -> 55eba7f2a110",
+      "writes": 4,
+      "reads": 3,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "erc_no_errors",
+          "drc_no_violations",
+          "spec_outline_max_mm"
+        ],
+        "passed": 12,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "T05",
+      "case": "mkr-board-for-audio",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "full",
+      "checks": "15/15",
+      "usd": 13.1795146,
+      "trace_usd": 13.1795146,
+      "minutes": 44.7,
+      "experience": "55eba7f2a110 -> c9d863c07bdd",
+      "writes": 7,
+      "reads": 2,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 15,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "T06",
+      "case": "simple-switcher-5-volt-module",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "full",
+      "checks": "15/15",
+      "usd": 3.573192000000001,
+      "trace_usd": 3.573192000000001,
+      "minutes": 11.3,
+      "experience": "c9d863c07bdd -> 0be22be85678",
+      "writes": 4,
+      "reads": 2,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 15,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "T07",
+      "case": "high-current-synchronous-boost",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "partial",
+      "checks": "14/15",
+      "usd": 5.131791,
+      "trace_usd": 5.131791,
+      "minutes": 15.8,
+      "experience": "0be22be85678 -> b9791b10e525",
+      "writes": 6,
+      "reads": 3,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations"
+        ],
+        "passed": 14,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "T08",
+      "case": "temperature-alarm-buzzer",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "full",
+      "checks": "14/14",
+      "usd": 3.9626162,
+      "trace_usd": 3.9626162,
+      "minutes": 13.1,
+      "experience": "b9791b10e525 -> e912db951f8e",
+      "writes": 5,
+      "reads": 2,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 14,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "T09",
+      "case": "thermal-camera",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "partial",
+      "checks": "13/14",
+      "usd": 10.504759599999996,
+      "trace_usd": 10.504759599999996,
+      "minutes": 35.7,
+      "experience": "e912db951f8e -> 9e00cee04a40",
+      "writes": 11,
+      "reads": 3,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_unconnected"
+        ],
+        "passed": 13,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "T10",
+      "case": "wearable-transcription-device",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "partial",
+      "checks": "13/15",
+      "usd": 8.486884600000002,
+      "trace_usd": 8.486884600000002,
+      "minutes": 26.3,
+      "experience": "9e00cee04a40 -> f48e358a118f",
+      "writes": 12,
+      "reads": 7,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "export_gerbers"
+        ],
+        "passed": 13,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "T11",
+      "case": "uno-shield",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "full",
+      "checks": "15/15",
+      "usd": 3.885424200000001,
+      "trace_usd": 3.885424200000001,
+      "minutes": 12,
+      "experience": "f48e358a118f -> 367e811eabc1",
+      "writes": 4,
+      "reads": 2,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 15,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "T12",
+      "case": "brushless-esc",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "full",
+      "checks": "14/14",
+      "usd": 20.9683388,
+      "trace_usd": 20.9683388,
+      "minutes": 85.5,
+      "experience": "367e811eabc1 -> 31ca03f0909f",
+      "writes": 7,
+      "reads": 4,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 14,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "T13",
+      "case": "soft-robot-air-pump-driver",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "full",
+      "checks": "15/15",
+      "usd": 9.689289999999998,
+      "trace_usd": 9.689289999999998,
+      "minutes": 29.6,
+      "experience": "31ca03f0909f -> 351d66a7c617",
+      "writes": 8,
+      "reads": 5,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 15,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "T14",
+      "case": "ct-scanner-data-acquisition",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "partial",
+      "checks": "9/15",
+      "usd": null,
+      "trace_usd": null,
+      "minutes": 90,
+      "experience": "351d66a7c617 -> 351d66a7c617",
+      "writes": 0,
+      "reads": 2,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_unconnected",
+          "export_gerbers",
+          "export_drill",
+          "export_schematic_pdf"
+        ],
+        "passed": 9,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "T15",
+      "case": "pocketqube-satellite",
+      "condition": "train",
+      "version": "0.1.0",
+      "outcome": "full",
+      "checks": "14/14",
+      "usd": 7.9709772,
+      "trace_usd": 7.9709772,
+      "minutes": 24.3,
+      "experience": "351d66a7c617 -> a0efe12cf4bf",
+      "writes": 5,
+      "reads": 2,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 14,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "E09",
+      "case": "ai-camera",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "full",
+      "checks": "14/14",
+      "usd": 13.530963599999998,
+      "trace_usd": 13.530963599999998,
+      "minutes": 46.3,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 3,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 14,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "B09",
+      "case": "ai-camera",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "12/14",
+      "usd": 11.201667000000008,
+      "trace_usd": 11.201667000000008,
+      "minutes": 33.3,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations",
+          "drc_no_unconnected"
+        ],
+        "passed": 12,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "B01",
+      "case": "usb-avr-development-board",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "15/16",
+      "usd": 9.859872200000003,
+      "trace_usd": 9.859872200000003,
+      "minutes": 29.5,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_unconnected"
+        ],
+        "passed": 15,
+        "total": 16
+      },
+      "issues": []
+    },
+    {
+      "run": "E01",
+      "case": "usb-avr-development-board",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "15/16",
+      "usd": 9.1900788,
+      "trace_usd": 9.1900788,
+      "minutes": 34.2,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 2,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_unconnected"
+        ],
+        "passed": 15,
+        "total": 16
+      },
+      "issues": []
+    },
+    {
+      "run": "B14",
+      "case": "interface-tool",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "12/14",
+      "usd": 19.225617800000006,
+      "trace_usd": 19.225617800000006,
+      "minutes": 54.2,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations",
+          "drc_no_unconnected"
+        ],
+        "passed": 12,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "E14",
+      "case": "interface-tool",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "13/14",
+      "usd": 24.807948000000003,
+      "trace_usd": 24.807948000000003,
+      "minutes": 65.9,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 2,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_unconnected"
+        ],
+        "passed": 13,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "B11",
+      "case": "mega-shield",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "14/15",
+      "usd": 8.801443200000001,
+      "trace_usd": 8.801443200000001,
+      "minutes": 26.6,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations"
+        ],
+        "passed": 14,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "E11",
+      "case": "mega-shield",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "full",
+      "checks": "15/15",
+      "usd": 4.8616956,
+      "trace_usd": 4.8616956,
+      "minutes": 16.4,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 3,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 15,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "E05",
+      "case": "wifi-and-ble-iot-board",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "14/15",
+      "usd": 15.861706400000001,
+      "trace_usd": 15.861706400000001,
+      "minutes": 56,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 4,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_unconnected"
+        ],
+        "passed": 14,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "B05",
+      "case": "wifi-and-ble-iot-board",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "13/15",
+      "usd": 19.266657000000002,
+      "trace_usd": 19.266657000000002,
+      "minutes": 63.2,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations",
+          "drc_no_unconnected"
+        ],
+        "passed": 13,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "E12",
+      "case": "quadcopter-speed-controller",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "13/15",
+      "usd": 34.1583896,
+      "trace_usd": 34.1583896,
+      "minutes": 86.6,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 1,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations",
+          "drc_no_unconnected"
+        ],
+        "passed": 13,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "B12",
+      "case": "quadcopter-speed-controller",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "8/15",
+      "usd": null,
+      "trace_usd": null,
+      "minutes": 90,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations",
+          "drc_no_unconnected",
+          "export_gerbers",
+          "export_drill",
+          "export_schematic_pdf"
+        ],
+        "passed": 8,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "B04",
+      "case": "thumbnail-rp2350-board",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "13/15",
+      "usd": 16.355809800000003,
+      "trace_usd": 16.355809800000003,
+      "minutes": 52.1,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations",
+          "drc_no_unconnected"
+        ],
+        "passed": 13,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "E04",
+      "case": "thumbnail-rp2350-board",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "13/15",
+      "usd": 23.43173540000001,
+      "trace_usd": 23.43173540000001,
+      "minutes": 72.4,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 4,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations",
+          "drc_no_unconnected"
+        ],
+        "passed": 13,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "E07",
+      "case": "higher-current-boost-to-12-volts",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "full",
+      "checks": "16/16",
+      "usd": 4.373961799999999,
+      "trace_usd": 4.373961799999999,
+      "minutes": 13.8,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 2,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 16,
+        "total": 16
+      },
+      "issues": []
+    },
+    {
+      "run": "B07",
+      "case": "higher-current-boost-to-12-volts",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "full",
+      "checks": "16/16",
+      "usd": 6.149743200000001,
+      "trace_usd": 6.149743200000001,
+      "minutes": 16.7,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 16,
+        "total": 16
+      },
+      "issues": []
+    },
+    {
+      "run": "E15",
+      "case": "cubesat-mainboard",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "full",
+      "checks": "14/14",
+      "usd": 6.539096999999998,
+      "trace_usd": 6.539096999999998,
+      "minutes": 22.8,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 1,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 14,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "B15",
+      "case": "cubesat-mainboard",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "13/14",
+      "usd": 17.632619199999997,
+      "trace_usd": 17.632619199999997,
+      "minutes": 59.1,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations"
+        ],
+        "passed": 13,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "B06",
+      "case": "5-volt-step-down-module",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "full",
+      "checks": "15/15",
+      "usd": 2.4930095999999997,
+      "trace_usd": 2.4930095999999997,
+      "minutes": 6.1,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 15,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "E06",
+      "case": "5-volt-step-down-module",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "full",
+      "checks": "15/15",
+      "usd": 3.4194107999999996,
+      "trace_usd": 3.4194107999999996,
+      "minutes": 9.8,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 2,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 15,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "E03",
+      "case": "matter-radio-board",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "15/16",
+      "usd": 3.6351554000000004,
+      "trace_usd": 3.6351554000000004,
+      "minutes": 10.9,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 3,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_unconnected"
+        ],
+        "passed": 15,
+        "total": 16
+      },
+      "issues": []
+    },
+    {
+      "run": "B03",
+      "case": "matter-radio-board",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "15/16",
+      "usd": 3.9938638000000006,
+      "trace_usd": 3.9938638000000006,
+      "minutes": 12.2,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_unconnected"
+        ],
+        "passed": 15,
+        "total": 16
+      },
+      "issues": []
+    },
+    {
+      "run": "B13",
+      "case": "robot-brain",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "full",
+      "checks": "14/14",
+      "usd": 7.914507599999999,
+      "trace_usd": 7.914507599999999,
+      "minutes": 24.5,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 14,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "E13",
+      "case": "robot-brain",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "full",
+      "checks": "14/14",
+      "usd": 12.453170600000002,
+      "trace_usd": 12.453170600000002,
+      "minutes": 40,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 2,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 14,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "E10",
+      "case": "portable-dsp-audio-processor",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "14/15",
+      "usd": 24.312177000000002,
+      "trace_usd": 24.312177000000002,
+      "minutes": 83.8,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 3,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_unconnected"
+        ],
+        "passed": 14,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "B10",
+      "case": "portable-dsp-audio-processor",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "14/15",
+      "usd": 18.760551200000002,
+      "trace_usd": 18.760551200000002,
+      "minutes": 54.4,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations"
+        ],
+        "passed": 14,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "B08",
+      "case": "temperature-and-humidity-sensor-node",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "13/14",
+      "usd": 3.7216796,
+      "trace_usd": 3.7216796,
+      "minutes": 10.3,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations"
+        ],
+        "passed": 13,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "E08",
+      "case": "temperature-and-humidity-sensor-node",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "full",
+      "checks": "14/14",
+      "usd": 3.1955832,
+      "trace_usd": 3.1955832,
+      "minutes": 10,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 1,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 14,
+        "total": 14
+      },
+      "issues": []
+    },
+    {
+      "run": "E02",
+      "case": "gaming-keypad",
+      "condition": "experience",
+      "version": "0.1.2",
+      "outcome": "full",
+      "checks": "15/15",
+      "usd": 7.434318000000001,
+      "trace_usd": 7.434318000000001,
+      "minutes": 31.1,
+      "experience": "a0efe12cf4bf -> a0efe12cf4bf",
+      "writes": 0,
+      "reads": 2,
+      "recheck": {
+        "outcome": "full",
+        "failed": [],
+        "passed": 15,
+        "total": 15
+      },
+      "issues": []
+    },
+    {
+      "run": "B02",
+      "case": "gaming-keypad",
+      "condition": "base",
+      "version": "0.1.2",
+      "outcome": "partial",
+      "checks": "9/15",
+      "usd": 8.451163800000003,
+      "trace_usd": 8.451163800000003,
+      "minutes": 30.3,
+      "experience": "absent -> 0007f5cff15c",
+      "writes": 0,
+      "reads": 0,
+      "recheck": {
+        "outcome": "partial",
+        "failed": [
+          "drc_no_violations",
+          "export_gerbers",
+          "export_drill",
+          "export_schematic_pdf"
+        ],
+        "passed": 9,
+        "total": 15
+      },
+      "issues": []
+    }
+  ]
+}
