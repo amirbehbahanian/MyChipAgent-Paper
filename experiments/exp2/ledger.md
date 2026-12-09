@@ -21,3 +21,8 @@ One row per run, in the order they ran. Written by scripts/exp2/run.mjs from led
 | 15 | B9 | freecad + openems + elmer | 2026-12-09T09:46 | fail | b9_absorption_within_5pct, b9_elmer_balance_2pct, b9_watts_match | done | 17 | 1 | 13.6 | 40 | 10437 | 1213908 | 105183 | 1.29 |  |
 | 16 | C1 | kicad + ngspice + freecad + openems + elmer | 2026-12-09T10:00 | pass |  | done | 102 | 0 | 9.8 | 100 | 29893 | 4096033 | 139299 | 2.53 |  |
 | 17 | C2 | kicad + ngspice + freecad + openems + elmer | 2026-12-09T10:10 | fail | c2_no_openems_call | done | 104 | 0 | 6.0 | 92 | 30376 | 3354190 | 120725 | 2.25 |  |
+| 18 | A4r2 | elmer | 2026-12-09T17:05 | fail | a4_sphere_within_2pct, a4_cantilever_within_2pct | done | 3 | 0 | 0.7 | 16 | 1270 | 232862 | 48215 | 0.46 |  |
+| 19 | B5r1 | freecad + elmer | 2026-12-09T17:07 | pass |  | done | 8 | 0 | 2.4 | 20 | 3750 | 390824 | 44127 | 0.51 |  |
+| 20 | A4r3 | elmer | 2026-12-09T17:09 | pass |  | done | 7 | 0 | 1.1 | 16 | 2088 | 300649 | 35723 | 0.39 |  |
+| 21 | B8r1 | kicad + freecad + openems | 2026-12-09T17:11 | pass |  | done | 91 | 0 | 27.3 | 88 | 29507 | 3197157 | 235345 | 3.11 |  |
+| 22 | B9r1 | freecad + openems + elmer | 2026-12-09T17:38 | fail | b9_absorption_within_5pct, b9_elmer_balance_2pct | done | 14 | 0 | 5.1 | 30 | 8066 | 859531 | 72641 | 0.92 |  |

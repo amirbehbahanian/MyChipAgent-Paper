@@ -118,3 +118,18 @@ installed (0.1.2), unchanged.
   records that the board has none, so a skip is judged against the board the agent made.
 - **Run order.** A4, A5, A2, A3, A1, B1 to B9, C1, C2: the single-tool reference checks first,
   so a tool missing from 0.1.2 shows up in the cheapest run.
+
+## Changes after the first run
+
+- **2026-12-09, four tasks rerun on 0.1.3.** Amir asked for the tool defects the runs found in
+  0.1.2 to be fixed in the IDE's source, a 0.1.3 built, and the four tasks they failed rerun.
+  This lifts, for those reruns only, his earlier rule that experiment 2 uses 0.1.2 unchanged.
+  0.1.3 changes four things and nothing else (the private repo's `docs/phases/phase-7.md`):
+  the Elmer template renderer reads `and` and `or`, so `elmer_thermal_3d` writes the heat source
+  (A4, B5, B9); openEMS reads a STEP body's surface file (`ReadFile()`), so it fills the grid
+  (B9); a plane-wave absorption is divided by the solver's own excitation spectrum, so it is per
+  1 V/m and so is the heat handed to Elmer (B9); and a tool call may run 4 h, not 10 min (B8).
+  The reruns are A4r2, B5r1, B8r1 and B9r1, with the same run files and prompts. The 0.1.2 rows
+  stay in the ledger; the summary takes the latest run of each task and names its version.
+  B9's checker reads `sar.absorbed_W`, which 0.1.3 normalises, so its 1 V/m comparison is now the
+  solver's own number, not the agent's.

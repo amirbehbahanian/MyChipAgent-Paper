@@ -1,0 +1,182 @@
+{
+  "ok": true,
+  "kind": "thermal3d",
+  "name": "sphere-b9-thermal",
+  "what": "A detailed steady thermal solve of real 3D geometry: every body meshed and solved together, heat spread over the bodies that dissipate, convection on the outer skin. The air is not meshed.",
+  "scheme": "steady",
+  "bodies": [
+    {
+      "name": "sphere",
+      "kind": "file",
+      "source": "freecad/output/sphere-b9/sphere.step",
+      "material": "custom",
+      "k_W_mK": 0.5,
+      "watts": 0,
+      "volume_mm3": 516.11,
+      "bbox_mm": [
+        -5,
+        -5,
+        -5,
+        5,
+        5,
+        5
+      ],
+      "cells": 2605,
+      "t_max": 25,
+      "t_mean": 25,
+      "t_min": 25,
+      "hot_xyz_mm": [
+        0.8,
+        -0.8,
+        -2.24
+      ],
+      "phase_change": null
+    }
+  ],
+  "fluid": null,
+  "enclosure": null,
+  "faces": [],
+  "environment": {
+    "ambient_C": 25,
+    "h_outer_W_m2K": 10,
+    "outer_surface": {
+      "t_min": 25,
+      "t_max": 25,
+      "t_mean": 25,
+      "area_m2": 0.000314
+    }
+  },
+  "power": {
+    "total_W": 0,
+    "per_body": {},
+    "joule": null,
+    "from_field_W": 6.81346118464935e-10
+  },
+  "heat_sources": [
+    {
+      "kind": "field",
+      "run": "sphere-b9-sar",
+      "file": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9r1\\workspace\\openems\\output\\sphere-b9-sar\\loss\\loss.json",
+      "variable": "sar",
+      "unit": "W/kg",
+      "frequency_Hz": 300000000,
+      "peak_W_kg": 0.000005633460204990115,
+      "absorbed_W_source": 6.81346118464935e-10,
+      "heat_leaving_W": 0,
+      "bodies": [
+        "sphere"
+      ],
+      "note": "the field solver’s own absorption field, mapped by Elmer onto this mesh (Mesh2MeshSolver) and taken as its per-mass heat source; absorbed_W_source is the field solver’s calculator, heat_leaving_W Elmer’s own boundary integrals"
+    }
+  ],
+  "result": {
+    "t_max": 25,
+    "t_min": 25,
+    "hot_body": "sphere",
+    "hot_xyz_mm": [
+      0,
+      0,
+      -5
+    ],
+    "check": {
+      "power_in_W": 0,
+      "power_out_W": 0,
+      "ratio": 0.8972,
+      "ok": false,
+      "tolerance": 0.03,
+      "parts": {
+        "skin_W": 0,
+        "inside_W": 0,
+        "faces_W": 0,
+        "held_W": 0,
+        "fluid_W": null
+      },
+      "note": "The heat leaving (0.000 W) does not match the power put in (0.000 W) within 3 %: the mesh is too coarse for the fluxes, the run has not settled, or a body claimed the wrong volumes. Refine the mesh (and, with a fluid, raise pseudo_steps) and run again; do not quote these numbers."
+    }
+  },
+  "convergence": {
+    "converged": true,
+    "scheme": "steady",
+    "coupled_iterations": 1,
+    "last_change": {
+      "heat equation": 2
+    },
+    "settled": null
+  },
+  "transient": null,
+  "solver": {
+    "ss_max_iterations": 1,
+    "ss_tolerance": 0.000001,
+    "flow_nonlinear_iterations": 15,
+    "flow_nonlinear_tolerance": 0.00001,
+    "flow_relaxation": 0.8,
+    "heat_relaxation": 1,
+    "newton_after_iterations": 3,
+    "newton_after_tolerance": 0.01,
+    "linear_max_iterations": 2000,
+    "linear_tolerance": 1e-8,
+    "preconditioner": "ILU1",
+    "stabilize": true,
+    "mesh_order": 2,
+    "pseudo": null,
+    "sif_append": {}
+  },
+  "mesh": {
+    "nodes": 4280,
+    "elements": 2605,
+    "boundary_elements": 788,
+    "tetrahedra": 2605,
+    "order": 2,
+    "base_mm": 1,
+    "per_body_mm": {
+      "sphere": 1
+    },
+    "element_cap": 400000
+  },
+  "timings_ms": {
+    "bodies": 133,
+    "mesh": 209,
+    "convert": 84,
+    "solve": 878,
+    "parse": 34,
+    "glb": 3,
+    "total": 1374
+  },
+  "files": {
+    "report": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9r1\\workspace\\elmer\\output\\sphere-b9-thermal\\sphere-b9-thermal.thermal3d.json",
+    "report_rel": "elmer/output/sphere-b9-thermal/sphere-b9-thermal.thermal3d.json",
+    "glb": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9r1\\workspace\\elmer\\output\\sphere-b9-thermal\\sphere-b9-thermal.thermal3d.glb",
+    "glb_rel": "elmer/output/sphere-b9-thermal/sphere-b9-thermal.thermal3d.glb",
+    "glb_inside": null,
+    "glb_inside_rel": null,
+    "vtu": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9r1\\workspace\\elmer\\output\\sphere-b9-thermal\\case_t0001.vtu",
+    "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\B9r1\\workspace\\elmer\\output\\sphere-b9-thermal"
+  },
+  "view": {
+    "vertices": 396,
+    "triangles": 788,
+    "t_min": 25,
+    "t_max": 25,
+    "inside": null
+  },
+  "notes": [
+    "The heat source is the field run \"sphere-b9-sar\"'s own local absorption field (W/kg at 0.300 GHz, peak 0.00000563 W/kg, 6.81e-10 W absorbed by the field solver's own calculator): Elmer maps it from that run's grid onto this mesh itself (Mesh2MeshSolver) and multiplies by each body's density; it applies in sphere. Conductor loss is not in it.",
+    "Every outer surface convects to the room at 25 °C with h = 10 W/(m²·K) (natural convection plus radiation, linearised); the air is not meshed."
+  ],
+  "inputs": {
+    "name": "sphere-b9-thermal",
+    "bodies": [
+      {
+        "name": "sphere",
+        "file": "freecad/output/sphere-b9/sphere.step",
+        "k": 0.5,
+        "density": 1000
+      }
+    ],
+    "heat_from": {
+      "run": "sphere-b9-sar"
+    },
+    "ambient_C": 25,
+    "h_W_m2K": 10
+  }
+}

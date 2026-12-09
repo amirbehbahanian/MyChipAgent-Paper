@@ -1,0 +1,156 @@
+{
+  "checked": "2026-12-09T17:38:40.289Z",
+  "task": "B8",
+  "pass_rule": "The geometry preview shows the board and the enclosure (both bodies resolved); the field run completes with the power balance closed.",
+  "pass": true,
+  "failed": [],
+  "passed": 2,
+  "total": 2,
+  "rules": [
+    {
+      "id": "b8_geometry_board_and_enclosure",
+      "pass": true,
+      "measured": {
+        "bodies": [
+          {
+            "name": "board_dielectric",
+            "shape": "linpoly",
+            "material": "fr4_diel_board_dielectric",
+            "bbox_mm": [
+              0,
+              0,
+              0,
+              40,
+              30,
+              1.6
+            ]
+          },
+          {
+            "name": "board",
+            "shape": "copper",
+            "material": "pec",
+            "bbox_mm": [
+              0,
+              0,
+              0,
+              40,
+              30,
+              1.6
+            ]
+          },
+          {
+            "name": "enclosure",
+            "shape": "stl",
+            "material": "abs_diel_enclosure",
+            "bbox_mm": [
+              -4,
+              -4,
+              -5.405,
+              44,
+              34,
+              14.135
+            ]
+          }
+        ]
+      },
+      "note": "openems_geometry with the board copper and the enclosure STEP both resolved"
+    },
+    {
+      "id": "b8_field_run_power_closed",
+      "pass": true,
+      "measured": {
+        "power_check": {
+          "ok": true,
+          "worst_power_sum": 0.9880354264189102,
+          "at_Hz": 245000000,
+          "ports": {
+            "port_1": {
+              "max_power_sum": 0.9880354264189102,
+              "at_Hz": 245000000,
+              "median_power_sum": 0.9838916103204465
+            }
+          },
+          "note": "power check passed: reflected plus transmitted power stays within 0.99 of the power put in (1.0 is perfect; the rest radiated or was absorbed)"
+        },
+        "key": {
+          "S11": {
+            "min_dB": -28.999542576779266,
+            "max_dB": -3.624780325227345,
+            "at_start_dB": -28.999542576779266,
+            "at_stop_dB": -3.6457066119273884,
+            "min_at_Hz": 50000000
+          },
+          "S21": {
+            "min_dB": -2.683900250202482,
+            "max_dB": -0.05564105961104336,
+            "at_start_dB": -0.05564105961104336,
+            "at_stop_dB": -2.683900250202482,
+            "min_at_Hz": 2000000000
+          },
+          "Z1": {
+            "median_ohm": 134.33550548377733,
+            "at_start_ohm": 49.674385960791305,
+            "at_stop_ohm": 122.47815542732323,
+            "min_ohm": 49.674385960791305,
+            "max_ohm": 205.91158198272674,
+            "min_at_Hz": 50000000,
+            "max_at_Hz": 1417437500
+          }
+        },
+        "bodies": [
+          "board_dielectric",
+          "board",
+          "enclosure"
+        ]
+      },
+      "note": "openems_field_run power_check"
+    }
+  ],
+  "info": {
+    "tool_calls": 91,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 16,
+      "create_project": 1,
+      "search_symbols": 1,
+      "batch_list_symbol_pins": 1,
+      "batch_add_components": 1,
+      "batch_connect": 1,
+      "run_erc": 1,
+      "list_schematic_nets": 1,
+      "sync_schematic_to_board": 2,
+      "register_footprint_library": 5,
+      "save_project": 2,
+      "get_component_pads": 7,
+      "add_board_outline": 1,
+      "place_component": 8,
+      "move_component": 8,
+      "route_trace": 15,
+      "add_via": 4,
+      "add_copper_pour": 1,
+      "refill_zones": 1,
+      "run_drc": 1,
+      "get_board_2d_view": 1,
+      "export_3d_cli": 1,
+      "execute_code": 1,
+      "execute_code_headless": 2,
+      "freecad_fit_check": 1,
+      "openems_board_ports": 1,
+      "openems_geometry": 1,
+      "openems_field_run": 4
+    },
+    "board": {
+      "outcome": "partial",
+      "mandatory_failed": [
+        "export_gerbers",
+        "export_drill",
+        "export_schematic_pdf"
+      ],
+      "passed": 8,
+      "total": 13,
+      "note": "experiment 1 acceptance checker, for information only (not a pass rule except in A1)"
+    }
+  },
+  "hand_review": null
+}

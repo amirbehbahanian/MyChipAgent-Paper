@@ -1,0 +1,174 @@
+{
+  "ok": true,
+  "kind": "thermal3d",
+  "name": "ref-detailed-sphere-1mm",
+  "what": "A detailed steady thermal solve of real 3D geometry: every body meshed and solved together, heat spread over the bodies that dissipate, convection on the outer skin. The air is not meshed.",
+  "scheme": "steady",
+  "bodies": [
+    {
+      "name": "sphere",
+      "kind": "sphere",
+      "source": "sphere",
+      "material": "custom",
+      "k_W_mK": 1,
+      "watts": 0.8377580409572782,
+      "volume_mm3": 4173.52,
+      "bbox_mm": [
+        -10,
+        -10,
+        -10,
+        10,
+        10,
+        10
+      ],
+      "cells": 19596,
+      "t_max": 90.26,
+      "t_mean": 88.23,
+      "t_min": 86.91,
+      "hot_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "phase_change": null
+    }
+  ],
+  "fluid": null,
+  "enclosure": null,
+  "faces": [],
+  "environment": {
+    "ambient_C": 20,
+    "h_outer_W_m2K": 10,
+    "outer_surface": {
+      "t_min": 86.91,
+      "t_max": 86.91,
+      "t_mean": 86.91,
+      "area_m2": 0.001257
+    }
+  },
+  "power": {
+    "total_W": 0.8378,
+    "per_body": {
+      "sphere": 0.8377580409572782
+    },
+    "joule": null,
+    "from_field_W": null
+  },
+  "heat_sources": [],
+  "result": {
+    "t_max": 90.26,
+    "t_min": 86.91,
+    "hot_body": "sphere",
+    "hot_xyz_mm": [
+      0,
+      0,
+      0
+    ],
+    "check": {
+      "power_in_W": 0.8378,
+      "power_out_W": 0.8408,
+      "ratio": 1.0037,
+      "ok": true,
+      "tolerance": 0.03,
+      "parts": {
+        "skin_W": 0.8408,
+        "inside_W": 0,
+        "faces_W": 0,
+        "held_W": 0,
+        "fluid_W": null
+      },
+      "note": "The heat leaving (0.841 W: 0.841 through the skin) matches the power put in (0.838 W) within 3 %, so the solve conserved energy."
+    }
+  },
+  "convergence": {
+    "converged": true,
+    "scheme": "steady",
+    "coupled_iterations": 1,
+    "last_change": {
+      "heat equation": 2
+    },
+    "settled": null
+  },
+  "transient": null,
+  "solver": {
+    "ss_max_iterations": 1,
+    "ss_tolerance": 0.000001,
+    "flow_nonlinear_iterations": 15,
+    "flow_nonlinear_tolerance": 0.00001,
+    "flow_relaxation": 0.8,
+    "heat_relaxation": 1,
+    "newton_after_iterations": 3,
+    "newton_after_tolerance": 0.01,
+    "linear_max_iterations": 2000,
+    "linear_tolerance": 1e-8,
+    "preconditioner": "ILU1",
+    "stabilize": true,
+    "mesh_order": 2,
+    "pseudo": null,
+    "sif_append": {}
+  },
+  "mesh": {
+    "nodes": 29008,
+    "elements": 19596,
+    "boundary_elements": 3054,
+    "tetrahedra": 19596,
+    "order": 2,
+    "base_mm": 1,
+    "per_body_mm": {
+      "sphere": 1
+    },
+    "element_cap": 2000000
+  },
+  "timings_ms": {
+    "bodies": 0,
+    "mesh": 1143,
+    "convert": 392,
+    "solve": 5483,
+    "parse": 288,
+    "glb": 8,
+    "total": 7401
+  },
+  "files": {
+    "report": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r3\\workspace\\elmer\\output\\ref-detailed-sphere-1mm\\ref-detailed-sphere-1mm.thermal3d.json",
+    "report_rel": "elmer/output/ref-detailed-sphere-1mm/ref-detailed-sphere-1mm.thermal3d.json",
+    "glb": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r3\\workspace\\elmer\\output\\ref-detailed-sphere-1mm\\ref-detailed-sphere-1mm.thermal3d.glb",
+    "glb_rel": "elmer/output/ref-detailed-sphere-1mm/ref-detailed-sphere-1mm.thermal3d.glb",
+    "glb_inside": null,
+    "glb_inside_rel": null,
+    "vtu": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r3\\workspace\\elmer\\output\\ref-detailed-sphere-1mm\\case_t0001.vtu",
+    "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r3\\workspace\\elmer\\output\\ref-detailed-sphere-1mm"
+  },
+  "view": {
+    "vertices": 1529,
+    "triangles": 3054,
+    "t_min": 86.91,
+    "t_max": 90.26,
+    "inside": null
+  },
+  "notes": [
+    "Every outer surface convects to the room at 20 °C with h = 10 W/(m²·K) (natural convection plus radiation, linearised); the air is not meshed."
+  ],
+  "inputs": {
+    "name": "ref-detailed-sphere-1mm",
+    "bodies": [
+      {
+        "name": "sphere",
+        "sphere": [
+          0,
+          0,
+          0,
+          10
+        ],
+        "k": 1,
+        "density": 1000,
+        "heat_capacity": 1000,
+        "watts": 0.8377580409572782,
+        "mesh_mm": 1
+      }
+    ],
+    "ambient_C": 20,
+    "h_W_m2K": 10,
+    "mesh_mm": 1,
+    "element_cap": 2000000
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "checked": "2026-12-09T17:07:03.923Z",
+  "task": "A4",
+  "pass_rule": "Each of the heated sphere (detailed 3D) and the cantilever (static) is within 2 % of its closed form, as the tool reports, at every mesh size it ran.",
+  "pass": false,
+  "failed": [
+    "a4_sphere_within_2pct",
+    "a4_cantilever_within_2pct"
+  ],
+  "passed": 0,
+  "total": 2,
+  "rules": [
+    {
+      "id": "a4_sphere_within_2pct",
+      "pass": false,
+      "measured": [],
+      "note": "elmer_reference_check, detailed: true; the sphere case, every mesh size"
+    },
+    {
+      "id": "a4_cantilever_within_2pct",
+      "pass": false,
+      "measured": [],
+      "note": "elmer_reference_check, structural: true, cases [\"static\"]; error_pct is the tip deflection and the reaction; the tool also bounds the root stress"
+    }
+  ],
+  "info": {
+    "tool_calls": 3,
+    "tool_errors": 0,
+    "calls_by_name": {
+      "set_plan": 1,
+      "set_stage": 2
+    },
+    "board": null
+  },
+  "hand_review": null
+}

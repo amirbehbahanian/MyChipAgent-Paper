@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "what": "Closed-form checks through the structural pipeline: a cantilever (tip deflection and root stress) within 2 %, a bar held at both ends and warmed (the reaction E·α·ΔT·A) within 2 %, the cantilever’s first natural frequency within 2 %, Euler’s critical load of the clamped bar within 2 %, a clamped circular plate as a plate and as a shell within 5 %, a block tied on a plate (the contact force equal to the load) within 5 %, and the cantilever as a Timoshenko beam within 2 %.",
+  "cases": [
+    {
+      "kind": "static",
+      "mesh_mm": 2.5,
+      "ok": true,
+      "error_pct": 0.26,
+      "stress_over_bending_pct": 1.87,
+      "expected": {
+        "tip_mm": 0.020000000000000004,
+        "root_stress_MPa": 6,
+        "reaction_N": 10
+      },
+      "measured": {
+        "tip_mm": 0.020052,
+        "vonmises_max_MPa": 6.112,
+        "reaction_N": [
+          0,
+          0,
+          10
+        ],
+        "converged": true
+      },
+      "mesh": {
+        "nodes": 6566,
+        "elements": 3558,
+        "boundary_elements": 1742,
+        "cells": 3558,
+        "order": 2,
+        "base_mm": 2.5,
+        "per_body_mm": {
+          "bar": 2.5
+        },
+        "element_cap": 2000000,
+        "dimension": 3
+      },
+      "timings_ms": {
+        "bodies": 1,
+        "mesh": 377,
+        "convert": 118,
+        "solve": 8453,
+        "parse": 102,
+        "glb": 13,
+        "total": 9129
+      },
+      "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r3\\workspace\\elmer\\output\\ref-structural-static-static-2p5mm",
+      "ms": 9133
+    }
+  ],
+  "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r3\\workspace\\elmer\\output\\ref-structural-static"
+}

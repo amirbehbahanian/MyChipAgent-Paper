@@ -1,0 +1,183 @@
+
+! Pallas14 detailed thermal run "ref-detailed-plate-1mm"
+! Written by Pallas14 from thermal3d.sif.jinja on 2026-12-09T17:10:49.666Z.
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "mesh"
+  Include Path ""
+  Results Directory ""
+End
+
+Simulation
+  Coordinate System = Cartesian
+  Coordinate Mapping(3) = 1 2 3
+  Coordinate Scaling = Real 1.0e-3
+
+  Simulation Type = Steady State
+  Output Intervals = 1
+
+  Steady State Max Iterations = 1
+  Max Output Level = 4
+
+  Output File = "thermal.result"
+
+End
+
+Constants
+  Stefan Boltzmann = 5.670374419e-8
+
+
+End
+
+
+Body 1
+  Name = "plate"
+  Target Bodies(1) = 1
+
+  Equation = 1
+
+  Material = 1
+
+  Initial Condition = 1
+End
+
+
+Body 2
+  Name = "block"
+  Target Bodies(1) = 2
+
+  Equation = 1
+
+  Material = 2
+
+  Body Force = 2
+
+  Initial Condition = 1
+End
+
+
+Equation 1
+  Name = "heat in a solid"
+
+  Active Solvers(1) = 1
+
+End
+
+
+
+
+Solver 1
+
+  Equation = Heat Equation
+  Procedure = "HeatSolve" "HeatSolver"
+  Variable = Temperature
+
+  Steady State Convergence Tolerance = 1.0e-6
+
+  Nonlinear System Max Iterations = 1
+  Nonlinear System Convergence Tolerance = 1.0e-8
+  Nonlinear System Relaxation Factor = 1
+
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  BiCGstabl polynomial degree = 2
+  Linear System Max Iterations = 5000
+  Linear System Convergence Tolerance = 1.0e-10
+  Linear System Preconditioning = ILU1
+  Linear System Abort Not Converged = True
+  Linear System Residual Output = 0
+
+End
+
+
+Solver 2
+
+  Exec Solver = After Simulation
+  Equation = ResultOutput
+  Procedure = "ResultOutputSolve" "ResultOutputSolver"
+  Output File Name = "case"
+  Output Directory = "."
+  Output Format = vtu
+  Ascii Output = True
+  Save Geometry Ids = True
+End
+
+
+Solver 3
+
+  Exec Solver = After Timestep
+  Equation = SaveScalars
+  Procedure = "SaveData" "SaveScalars"
+  Filename = "scalars.dat"
+  Variable 1 = Temperature
+  Operator 1 = max
+  Variable 2 = Temperature
+  Operator 2 = min
+  Variable 3 = Temperature
+  Operator 3 = mean
+
+  Variable 4 = Temperature
+  Operator 4 = boundary int
+  Variable 5 = Temperature
+  Operator 5 = area
+  Variable 6 = Temperature
+  Operator 6 = diffusive flux
+  Coefficient 6 = Heat Conductivity
+End
+
+
+Material 1
+  Name = "plate"
+
+  Heat Conductivity = Real 3.85e+2
+  Density = 8.96e+3
+  Heat Capacity = 3.85e+2
+
+
+End
+
+
+Material 2
+  Name = "block"
+
+  Heat Conductivity = Real 3.85e+2
+  Density = 8.96e+3
+  Heat Capacity = 3.85e+2
+
+
+End
+
+
+
+
+
+
+Body Force 2
+  Name = "block heat"
+
+  Volumetric Heat Source = Real 1.0e+7
+
+
+End
+
+
+
+
+Initial Condition 1
+  Temperature = 2.0e+1
+
+End
+
+! The solid skin: convection and linearised radiation to the surrounding air.
+Boundary Condition 1
+  Name = "outer"
+  Target Boundaries(1) = 1
+  Save Scalars = True
+  Heat Transfer Coefficient = 1.5e+1
+  External Temperature = 2.0e+1
+End
+
+
+
+

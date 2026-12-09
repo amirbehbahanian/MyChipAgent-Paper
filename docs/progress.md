@@ -13,21 +13,18 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   15 (88%). In 5 cases only the experience run was full; in no case only the base run. Exact
   sign test on those 5 discordant pairs: one-sided p = 0.031, two-sided p = 0.0625. Details in
   `results/exp1-summary.md`.
-- **Experiment 2 is run in full:** 16 of 16 tasks on 0.1.2, 2026-12-09, plus one machine
-  failure (A4, sign-in lapsed) retried as A4r1. 9 of 16 pass: part A 3 of 5, part B 5 of 9,
-  part C 1 of 2. Details in `results/exp2-summary.md` and each run's `check.json`.
-- **Experiment 2's failures, by cause:** three are defects in the installed app, which per
-  Amir's rule was not changed: `elmer_thermal_3d` writes no heat source (A4r1's sphere, B5, B9's
-  Elmer half); `openems_field_run` reads a STEP solid as a surface, so a dielectric STEP body
-  absorbs nothing (B9); the IDE cuts every tool call at 600 s, below the field run's own budget
-  (B8). Two fail the plan's strict margins: A5's dipole resonance 8.2 % against 5 % (the tool's
-  own bar is 10 %), and C2, which skipped the signal stage for the right reason but first called
-  `openems_board_ports` to look. B6's main run brackets the cutoff at 6.5425 to 6.5575 GHz, but
-  its S21 has no −3 dB crossing, as the rule asks for.
+- **Experiment 2 is run in full:** 16 tasks, 12 pass (part A 4 of 5, B 7 of 9, C 1 of 2).
+  Run on 0.1.2 on 2026-12-09; four tasks (A4, B5, B8, B9) rerun on 0.1.3 the same day after their
+  failures were traced to IDE defects and fixed on Amir's ask (A4r3, B5r1, B8r1 pass; B9r1 fails
+  on accuracy: absorption 54 % above the closed form, Elmer balance 0.896). Still failing on the
+  plan's strict margins: A5 (dipole resonance 8.2 % against 5 %), B6 (no −3 dB S21 crossing),
+  C2 (called a read-only openEMS tool before skipping). Details in `results/exp2-summary.md`.
+- **Source of 0.1.3:** the private repo's commit `1b00929` (the installers were built from its
+  code before the commit; the commit adds only the docs).
 - **Next action:** Amir's hand review of the experiment 2 checks; figures for both experiments;
   the paper's sections.
 - **Spent so far:** experiment 1 $479.29 (plus T14 and B12, no cost reported), 1,704 minutes;
-  experiment 2 $21.58, 100 minutes.
+  experiment 2 $26.97, 137 minutes (all 22 ledger rows).
 - **Last session:** 2026-12-09, Claude with Amir. Experiment 2 built (new files only) and run.
 
 ## How to pick up
@@ -234,3 +231,17 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   in B4, B7 and B8's traces, split across streamed reply chunks; the exp2 scrub now also
   replaces the user folder after "Users" alone, and the three were rescrubbed (`--rescrub`,
   ledger hashes updated).
+- **2026-12-09** On Amir's ask the four defects were fixed in the IDE's source, 0.1.3 built
+  (hashes in README) and installed, and the four tasks rerun (plan, "Changes after the first
+  run"). A4r2 was a machine failure: the app found no Elmer at startup that one time (the smoke
+  test before and B5r1 after found it), so the agent skipped both checks; its ledger row reads
+  `fail`, read it as `machine`; retried as A4r3. Results on 0.1.3: A4r3 pass (sphere 1.4 % at
+  2 mm, 0.5 % at 1 mm; cantilever 0.26 %); B5r1 pass (balance 1.004; rise 0.020 K against
+  0.0199 K, but the tool rounds temperatures to 0.01 °C, so that agreement is good to about
+  ±25 %, not 0.4 %); B8r1 pass (the last field run took 875 s, past the old 600 s cap; power
+  sum 0.988); B9r1 fail: the STEP sphere now absorbs (6.8e-10 W, Elmer took exactly that) but
+  54 % above the quasi-static closed form, and Elmer's balance is 0.896. The excess matches the
+  bench run made while fixing (the solver's mean internal field 1.28 times the closed form's on
+  1 mm cells in a tight box, unsettled); the balance stays at 0.896 when Elmer's mesh is refined,
+  so the coarse absorption grid handed over loses about a tenth. Both are accuracy limits of the
+  run's settings and the hand-off, not the defects fixed. Experiment 2 now: 12 of 16 pass.

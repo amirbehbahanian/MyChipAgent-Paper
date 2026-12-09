@@ -1,0 +1,22 @@
+{
+  "id": "B5",
+  "part": "B",
+  "tools": [
+    "freecad",
+    "elmer"
+  ],
+  "timeout_s": 2400,
+  "constants": {
+    "radius_m": 0.01,
+    "watts": 1,
+    "k_W_mK": 200,
+    "h_W_m2K": 10,
+    "ambient_C": 25
+  },
+  "pass": "The body came from FreeCAD's STEP file; the energy balance within 2 %; the centre-minus-surface rise within 5 % of the closed form q R^2 / 6k, with q, R and k as the run used them.",
+  "rules": [
+    "b5_body_from_step",
+    "b5_balance_2pct",
+    "b5_rise_within_5pct"
+  ]
+}

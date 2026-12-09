@@ -24,11 +24,11 @@ for (const part of ['A', 'B', 'C']) {
   const rs = runs.filter((r) => r.part === part)
   lines.push(`- Part ${part}: ${rs.filter((r) => r.outcome === 'pass').length} of ${rs.length} run tasks pass.`)
 }
-const usd = runs.reduce((a, r) => a + (r.usd ?? 0), 0)
-const min = runs.reduce((a, r) => a + (r.run_ms ?? 0), 0) / 60000
-lines.push(`- Spend: $${usd.toFixed(2)} reported over ${min.toFixed(0)} minutes.`, '')
-lines.push('| Task | Tools | Pass | Rules passed | Failed rules | Minutes | Tool calls | Tool errors | Tokens out | USD |', '|---|---|---|---|---|---|---|---|---|---|')
-for (const r of runs) lines.push(`| ${r.run} | ${(r.tools ?? []).join(' + ')} | ${r.outcome} | ${r.rules_passed ?? ''}/${r.rules_total ?? ''} | ${(r.failed_rules ?? []).join(', ')} | ${fmt(r.run_ms / 60000)} | ${r.tool_calls ?? ''} | ${r.tool_errors ?? ''} | ${r.tokens?.outputTokens ?? ''} | ${r.usd != null ? r.usd.toFixed(2) : ''} |`)
+const usd = rows.reduce((a, r) => a + (r.usd ?? 0), 0)
+const min = rows.reduce((a, r) => a + (r.run_ms ?? 0), 0) / 60000
+lines.push(`- Spend: $${usd.toFixed(2)} reported over ${min.toFixed(0)} minutes, every ledger row (the 0.1.2 rows a rerun replaced included).`, '')
+lines.push('| Task | Version | Tools | Pass | Rules passed | Failed rules | Minutes | Tool calls | Tool errors | Tokens out | USD |', '|---|---|---|---|---|---|---|---|---|---|---|')
+for (const r of runs) lines.push(`| ${r.run} | ${r.version ?? ''} | ${(r.tools ?? []).join(' + ')} | ${r.outcome} | ${r.rules_passed ?? ''}/${r.rules_total ?? ''} | ${(r.failed_rules ?? []).join(', ')} | ${fmt(r.run_ms / 60000)} | ${r.tool_calls ?? ''} | ${r.tool_errors ?? ''} | ${r.tokens?.outputTokens ?? ''} | ${r.usd != null ? r.usd.toFixed(2) : ''} |`)
 writeFileSync(join(outDir, 'exp2-summary.md'), lines.join('\n') + '\n')
 const head = ['run', 'part', 'tools', 'outcome', 'rules_passed', 'rules_total', 'failed_rules', 'minutes', 'tool_calls', 'tool_errors', 'tokens_in', 'tokens_out', 'cache_read', 'cache_write', 'usd', 'version']
 const csv = [head.join(',')]

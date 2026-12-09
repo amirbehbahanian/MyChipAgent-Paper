@@ -1,0 +1,215 @@
+{
+  "ok": true,
+  "kind": "thermal3d",
+  "name": "ref-detailed-plate-1mm",
+  "what": "A detailed steady thermal solve of real 3D geometry: every body meshed and solved together, heat spread over the bodies that dissipate, convection on the outer skin. The air is not meshed.",
+  "scheme": "steady",
+  "bodies": [
+    {
+      "name": "plate",
+      "kind": "box",
+      "source": "box",
+      "material": "copper",
+      "k_W_mK": 385,
+      "watts": 0,
+      "volume_mm3": 2560,
+      "bbox_mm": [
+        0,
+        0,
+        0,
+        40,
+        40,
+        1.6
+      ],
+      "cells": 12006,
+      "t_max": 39.34,
+      "t_mean": 39.07,
+      "t_min": 38.98,
+      "hot_xyz_mm": [
+        20.2,
+        20,
+        1.6
+      ],
+      "phase_change": null
+    },
+    {
+      "name": "block",
+      "kind": "box",
+      "source": "box",
+      "material": "copper",
+      "k_W_mK": 385,
+      "watts": 1,
+      "volume_mm3": 100,
+      "bbox_mm": [
+        15,
+        15,
+        1.6,
+        25,
+        25,
+        2.6
+      ],
+      "cells": 932,
+      "t_max": 39.35,
+      "t_mean": 39.31,
+      "t_min": 39.22,
+      "hot_xyz_mm": [
+        20.2,
+        20,
+        2.6
+      ],
+      "phase_change": null
+    }
+  ],
+  "fluid": null,
+  "enclosure": null,
+  "faces": [],
+  "environment": {
+    "ambient_C": 20,
+    "h_outer_W_m2K": 15,
+    "outer_surface": {
+      "t_min": 38.98,
+      "t_max": 39.35,
+      "t_mean": 39.07,
+      "area_m2": 0.003496
+    }
+  },
+  "power": {
+    "total_W": 1,
+    "per_body": {
+      "block": 1
+    },
+    "joule": null,
+    "from_field_W": null
+  },
+  "heat_sources": [],
+  "result": {
+    "t_max": 39.35,
+    "t_min": 38.98,
+    "hot_body": "block",
+    "hot_xyz_mm": [
+      20.2,
+      20,
+      2.6
+    ],
+    "check": {
+      "power_in_W": 1,
+      "power_out_W": 1,
+      "ratio": 1,
+      "ok": true,
+      "tolerance": 0.03,
+      "parts": {
+        "skin_W": 1,
+        "inside_W": 0,
+        "faces_W": 0,
+        "held_W": 0,
+        "fluid_W": null
+      },
+      "note": "The heat leaving (1.000 W: 1.000 through the skin) matches the power put in (1.000 W) within 3 %, so the solve conserved energy."
+    }
+  },
+  "convergence": {
+    "converged": true,
+    "scheme": "steady",
+    "coupled_iterations": 1,
+    "last_change": {
+      "heat equation": 2
+    },
+    "settled": null
+  },
+  "transient": null,
+  "solver": {
+    "ss_max_iterations": 1,
+    "ss_tolerance": 0.000001,
+    "flow_nonlinear_iterations": 15,
+    "flow_nonlinear_tolerance": 0.00001,
+    "flow_relaxation": 0.8,
+    "heat_relaxation": 1,
+    "newton_after_iterations": 3,
+    "newton_after_tolerance": 0.01,
+    "linear_max_iterations": 2000,
+    "linear_tolerance": 1e-8,
+    "preconditioner": "ILU1",
+    "stabilize": true,
+    "mesh_order": 2,
+    "pseudo": null,
+    "sif_append": {}
+  },
+  "mesh": {
+    "nodes": 25730,
+    "elements": 12938,
+    "boundary_elements": 8378,
+    "tetrahedra": 12938,
+    "order": 2,
+    "base_mm": 1,
+    "per_body_mm": {
+      "plate": 1,
+      "block": 1
+    },
+    "element_cap": 2000000
+  },
+  "timings_ms": {
+    "bodies": 0,
+    "mesh": 1258,
+    "convert": 357,
+    "solve": 4839,
+    "parse": 215,
+    "glb": 14,
+    "total": 6764
+  },
+  "files": {
+    "report": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r3\\workspace\\elmer\\output\\ref-detailed-plate-1mm\\ref-detailed-plate-1mm.thermal3d.json",
+    "report_rel": "elmer/output/ref-detailed-plate-1mm/ref-detailed-plate-1mm.thermal3d.json",
+    "glb": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r3\\workspace\\elmer\\output\\ref-detailed-plate-1mm\\ref-detailed-plate-1mm.thermal3d.glb",
+    "glb_rel": "elmer/output/ref-detailed-plate-1mm/ref-detailed-plate-1mm.thermal3d.glb",
+    "glb_inside": null,
+    "glb_inside_rel": null,
+    "vtu": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r3\\workspace\\elmer\\output\\ref-detailed-plate-1mm\\case_t0001.vtu",
+    "dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp2\\runs\\A4r3\\workspace\\elmer\\output\\ref-detailed-plate-1mm"
+  },
+  "view": {
+    "vertices": 4191,
+    "triangles": 8378,
+    "t_min": 38.98,
+    "t_max": 39.35,
+    "inside": null
+  },
+  "notes": [
+    "Every outer surface convects to the room at 20 °C with h = 15 W/(m²·K) (natural convection plus radiation, linearised); the air is not meshed."
+  ],
+  "inputs": {
+    "name": "ref-detailed-plate-1mm",
+    "bodies": [
+      {
+        "name": "plate",
+        "box": [
+          0,
+          0,
+          0,
+          40,
+          40,
+          1.6
+        ],
+        "material": "copper",
+        "mesh_mm": 1
+      },
+      {
+        "name": "block",
+        "box": [
+          15,
+          15,
+          1.6,
+          25,
+          25,
+          2.6
+        ],
+        "material": "copper",
+        "watts": 1,
+        "mesh_mm": 1
+      }
+    ],
+    "ambient_C": 20,
+    "h_W_m2K": 15,
+    "mesh_mm": 1,
+    "element_cap": 2000000
+  }
+}
