@@ -379,6 +379,57 @@ def fig_multitool():
     save(fig, "e2-7-multi-tool")
 
 
+# ------------------------------------------------------------------ e2-8 C1: the files between the programs
+def fig_c1_flow():
+    """The C1 run as the files that passed between programs, each program with its simulated result.
+    The edges are the hand-offs the system prompt defines and the C1 trace shows; the numbers are
+    from the run's result files. Laid out on a grid so no arrow crosses a box."""
+    from matplotlib.patches import FancyBboxPatch
+    fig, ax = plt.subplots(figsize=theme.size((10, 4.8), (6.8, 3.6)))
+    ax.set_xlim(0, 13.4); ax.set_ylim(0, 6); ax.axis("off")
+    W, H = 2.7, 1.25
+    box = {  # centre x, centre y, title, result
+        "kicad": (1.45, 3.0, "KiCad", "schematic, board\n0 DRC violations"),
+        "ngspice": (6.7, 5.15, "ngspice", "5 V rail: 4.9999 V"),
+        "freecad": (6.7, 3.0, "FreeCAD", "box 48 x 38 x 19.5 mm\nfit check: 2.0 mm"),
+        "openems": (6.7, 0.75, "openEMS", "trace Z0: 118.5 ohm"),
+        "elmer": (11.95, 3.0, "Elmer", "U1: 138.7 °C\nbalance 1.00"),
+    }
+    for k, (x, y, title, res) in box.items():
+        ax.add_patch(FancyBboxPatch((x - W / 2, y - H / 2), W, H, boxstyle="round,pad=0.02,rounding_size=0.12",
+                                    fc=SURFACE, ec=theme.PROGRAM[k], lw=1.6, zorder=2))
+        ax.text(x, y + 0.3, title, ha="center", va="center", fontsize=9, fontweight="bold", color=theme.PROGRAM[k], zorder=3)
+        ax.text(x, y - 0.2, res, ha="center", va="center", fontsize=6.2, color=INK2, zorder=3, linespacing=1.15)
+    L, R = lambda k: box[k][0] - W / 2, lambda k: box[k][0] + W / 2
+    T, B = lambda k: box[k][1] + H / 2, lambda k: box[k][1] - H / 2
+    style = dict(arrowstyle="-|>", color=INK3, lw=1.1, shrinkA=0, shrinkB=1)
+    def label(x, y, s):
+        ax.text(x, y, s, ha="center", va="center", fontsize=6.8, color=INK2, zorder=4, bbox=dict(boxstyle="round,pad=0.12", fc=SURFACE, ec="none"))
+    xk = R("kicad")
+    # KiCad schematic -> ngspice (elbow: up, then right)
+    ax.plot([xk - 0.5, xk - 0.5], [T("kicad"), box["ngspice"][1]], color=INK3, lw=1.1, zorder=1)
+    ax.annotate("", xy=(L("ngspice"), box["ngspice"][1]), xytext=(xk - 0.5, box["ngspice"][1]), arrowprops=style, zorder=1)
+    label((xk - 0.5 + L("ngspice")) / 2 + 0.2, box["ngspice"][1] + 0.42, "netlist from\nthe schematic")
+    # KiCad board -> FreeCAD
+    ax.annotate("", xy=(L("freecad"), 3.0), xytext=(xk, 3.0), arrowprops=style, zorder=1)
+    label((xk + L("freecad")) / 2, 3.42, "board as\nSTEP")
+    # KiCad board -> openEMS (elbow: down, then right)
+    ax.plot([xk - 0.5, xk - 0.5], [B("kicad"), box["openems"][1]], color=INK3, lw=1.1, zorder=1)
+    ax.annotate("", xy=(L("openems"), box["openems"][1]), xytext=(xk - 0.5, box["openems"][1]), arrowprops=style, zorder=1)
+    label((xk - 0.5 + L("openems")) / 2 + 0.2, box["openems"][1] + 0.42, "board file\n(.kicad_pcb)")
+    # KiCad board -> Elmer, through the channel between FreeCAD and openEMS
+    ych = (B("freecad") + T("openems")) / 2
+    ax.plot([xk - 0.5, box["elmer"][0]], [ych, ych], color=INK3, lw=1.1, zorder=1)
+    ax.annotate("", xy=(box["elmer"][0], B("elmer")), xytext=(box["elmer"][0], ych), arrowprops=style, zorder=1)
+    label((R("openems") + box["elmer"][0]) / 2, ych, "board file (.kicad_pcb)")
+    # FreeCAD enclosure -> Elmer
+    ax.annotate("", xy=(L("elmer"), 3.0), xytext=(R("freecad"), 3.0), arrowprops=style, zorder=1)
+    label((R("freecad") + L("elmer")) / 2, 3.42, "enclosure\nSTEP")
+    header(fig, "C1: the files that passed between the five programs",
+           "Every arrow is a file one program wrote and the next one read; no person copied or converted a file. Results are simulated.", top=0.86)
+    save(fig, "e2-8-c1-flow")
+
+
 # ------------------------------------------------------------------ e2-5 openEMS: the waveguide
 def fig_waveguide():
     fig, ax = plt.subplots(figsize=theme.size((8.5, 4.2), (6.8, 3.6)))
@@ -441,3 +492,4 @@ if __name__ == "__main__":
     fig_waveguide()
     fig_thermal()
     fig_multitool()
+    fig_c1_flow()

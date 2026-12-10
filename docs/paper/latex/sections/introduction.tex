@@ -25,7 +25,9 @@ on laboratory hardware\cite{boiko2023coscientist}. Software agents edit and test
 through purpose-built interfaces\cite{jimenez2024swebench,yang2024sweagent}. In hardware design,
 agents drive a chip design flow through generated scripts\cite{wu2024chateda}, design a processor
 through conversation\cite{blocklove2023chipchat}, and design analog circuits checked by a circuit
-simulator\cite{lai2025analogcoder}. In mechanics, agent teams write and run finite element codes
+simulator\cite{lai2025analogcoder}. For printed circuit boards, new benchmarks test whether models
+can reason about placement and routing\cite{li2026pcbbench} and whether agents can route real boards
+when KiCad's own engine judges the result\cite{song2026pcbworld}. In mechanics, agent teams write and run finite element codes
 for elasticity problems\cite{ni2024mechagents}.
 
 These studies also show where tool-using agents fail. In AgentBench, many failed tasks end when
@@ -60,7 +62,10 @@ The servers pass the files of a design directly to each other. A schematic drawn
 simulated in ngspice. The board is fitted into an enclosure in FreeCAD. Its heat and
 electromagnetic behaviour are analysed in Elmer and openEMS. No person moves files or converts
 formats between the steps. Both ideas are built into Pallas14, an integrated development
-environment that runs these five programs as MCP servers for an LLM agent.
+environment that runs these five programs as MCP servers for an LLM agent. We built Pallas14 to
+support research on such agents and to help close the gap in designs that span several fields of
+engineering, where electrical, mechanical, thermal and electromagnetic work must fit together. It is
+free to download and use.
 
 The Results section reports two experiments. In the first, an agent builds fifteen boards to fill
 the experience repository. It then builds fifteen boards it has not seen, twice each, with and

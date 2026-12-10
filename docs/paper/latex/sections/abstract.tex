@@ -1,0 +1,13 @@
+% Abstract: Scientific Reports allows up to 200 words, no citations.
+Language-model agents can now drive engineering software, but they often stop short of a finished
+design, repeat failed steps or need a person to close the loop. We built Pallas14, an environment in
+which an agent drives five engineering programs (KiCad, ngspice, FreeCAD, Elmer and openEMS) through
+the Model Context Protocol, and tested two ideas. The first is experience kept with each tool: rules
+and write-ups that the agent records after each run and reads before the next. After the agent built
+15 training boards, it built 15 unseen boards twice each, with and without this experience. With
+experience, 16 of 30 runs passed every required check, against 8 of 30 without (paired two-sided
+exact Wilcoxon test, $p = 0.035$). Experience removed most design rule violations, but not the
+unconnected pads that the agent's own check could not see. The second idea is passing design files
+directly between the programs. One request took a regulator board through all five programs with no
+person between the steps; 12 of 16 tasks passed once four defects in the environment were fixed. Experience helps where the tool reports the
+problem, and automated chains carry numerical errors as faithfully as files.

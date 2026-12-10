@@ -42,6 +42,7 @@ table for a reader.
 | `exp1-summary.md`, `exp1-runs.csv`, `exp2-summary.md`, `exp2-runs.csv` | The ledgers summarised | `node scripts/exp1/summarise.mjs`, `node scripts/exp2/summarise.mjs` |
 | `exp1-repeat-summary.md` | Experiment 1 test runs over both passes: per pass and pooled, with the planned Wilcoxon test | `node scripts/exp1/summarise-repeat.mjs` |
 | `exp1-loops.md`, `exp1-loops.csv` | Exploratory, not in the plan: repeated identical tool calls, tool calls and errors per test run, paired by case | `node scripts/exp1/loops.mjs` |
+| `exp1-failure-fdr.md` | Exploratory: each kind of failure tested by board, with Benjamini-Hochberg adjusted q values | `node scripts/exp1/failure-fdr.mjs` |
 
 ## Figures of the results
 
@@ -58,6 +59,7 @@ training blue, without experience orange, with experience green; pass green, fai
 | `fig0-prompt-bank` | The 161 requests by category and difficulty, with the 19 excluded | `experiments/exp1/cases.json` |
 | `e1-6-rules-cited` | The library rules cited by the runs with experience, with the control (none in the runs without) | traces |
 | `e2-7-multi-tool` | Tool calls per program in each multi-program task; the C1 run call by call with its stage markers | traces |
+| `e2-8-c1-flow` | The files that passed between the five programs in C1, with each program's simulated result | C1 result files |
 | `paper/crop-*.png` | Panels cut from the board renders and IDE screenshots for the paper (`scripts/figures/crops.py`) | renders, screenshots |
 
 `results/figures/paper/` holds the same figures without the title and caption text drawn in the image, sized for the paper's text width, as PDF (vector), SVG and 600 dpi PNG (`--paper` on any figure script). All figures use the IDE's colours from `scripts/figures/theme.py`.

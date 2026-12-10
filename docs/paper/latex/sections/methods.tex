@@ -191,7 +191,10 @@ difference were dropped, tied ranks received their mean rank, and the $p$ value 
 listing every assignment of signs. For each pass alone, where each difference is $-1$, $0$ or
 $+1$, we report the exact sign test. The share of checks passed was compared in the same way. As
 an exploratory measure of circular work, we counted tool calls that repeated an earlier call in
-the same run, with the same tool and the same input. All tests were two-sided at the 5\% level.
+the same run, with the same tool and the same input. Also as an exploratory analysis, added after
+the results were seen, we tested each kind of mandatory check failure separately in the same
+paired way, and adjusted the $p$ values for the number of checks tested with the Benjamini and
+Hochberg false discovery rate\cite{benjamini1995fdr}. All tests were two-sided at the 5\% level.
 
 \subsection*{Records}
 

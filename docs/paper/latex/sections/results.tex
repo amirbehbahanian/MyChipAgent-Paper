@@ -10,7 +10,7 @@ A checker outside the agent scored every run against tests fixed before the firs
 
 In the training phase of experiment 1, the agent built fifteen printed circuit boards in KiCad,
 one after another, from an empty experience repository. After each board it was asked to record
-what it had learned. Fourteen of the fifteen runs did so; the fifteenth hit the 90-minute limit
+what it had learned. Fourteen of the fifteen runs did so; the fourteenth run (T14) hit the 90-minute limit
 before it could write. The rules file grew from 10 rules after the first board to 53 rules after
 the last (Fig.~\ref{fig:library}). The frozen library holds 53 rules in 28,646 characters, plus a
 ledger of the runs and 14 write-ups. Eight of the fifteen training boards passed every mandatory
@@ -33,7 +33,9 @@ library and twice with an empty repository. A board counts as \emph{full} when i
 mandatory check, from the electrical rule check to the manufacturing files. With experience, 16
 of 30 runs were full (53\%). Without it, 8 of 30 were full (27\%). The result held in both passes:
 8 of 15 with experience in each pass, against 3 and then 5 of 15 without
-(Table~\ref{tab:exp1}).
+(Table~\ref{tab:exp1}). The plan fixed one pass. We added the second pass after the first had been
+analysed, because the first pass alone was too small to be conclusive; the test used to combine the
+two passes was fixed before the second pass ran (Methods).
 
 For each board we took the share of its runs that were full, with and without experience. The
 share was higher with experience for 8 boards, lower for 1 and equal for 6
@@ -81,8 +83,13 @@ passes, four in each condition. The gap between conditions, however, did not rev
 Figure~\ref{fig:failures} shows which mandatory checks the partial boards failed. Without
 experience, 18 of 30 runs ended with design rule violations, such as holes placed too close
 together or ground pads with too few connections to the copper pour. With experience, 3 of 30 did.
-Without experience, 7 runs also ended without the manufacturing files; with experience, none did. One kind of failure did not change: 14 runs in each condition left at least one pad
-unconnected. The design rule check that the agent calls inside Pallas14 does not report
+Without experience, 7 runs also ended without the manufacturing files; with experience, none did.
+One kind of failure did not change: 14 runs in each condition left at least one pad unconnected.
+An exploratory test of each kind of failure, paired by board and corrected for testing several
+kinds at once (Benjamini--Hochberg false discovery rate), confirms the drop in design rule
+violations: all 10 boards whose rate differed failed less often with experience ($q = 0.010$).
+The drops in missing files point the same way but are not significant after the correction
+($q = 0.078$), and unconnected pads show no change ($q = 1.0$). The design rule check that the agent calls inside Pallas14 does not report
 unconnected pads, while the final checker does. The agent knew this. By a simple text search, 44 of
 the 60 final replies mention unconnected pads together with this limit or a check made by hand.
 
@@ -119,7 +126,10 @@ confused.
 The cubesat main board shows the difference in a single case (Fig.~\ref{fig:boards}). With
 experience, the agent read the write-up of the most similar training run, a PocketQube satellite
 board, and ran the design rule check before adding the pours, as R21 advises. Its board passed
-all 14 checks. Without experience, the agent placed and routed its own board, but one ground pad was left with too few connections to the copper pour. The word ``starved'',
+all 14 checks in the first pass; in the second pass the same request with experience missed one
+check, an unconnected pad. Without experience, the agent placed and routed its own board, but one
+pad of connector J4 on the 3.3~V supply was left with a single thin connection to an isolated
+island of the 3.3~V copper pour. The word ``starved'',
 which KiCad uses for this error, appears 26 times in that run's trace as the agent tried to clear
 it. The board ended partial, with 13 of 14 checks. The library holds two rules for exactly this
 error, R6 and R7, both learned in training.
@@ -138,8 +148,9 @@ error, R6 and R7, both learned in training.
   \end{minipage}
   \caption{\textbf{The same cubesat request, built by the agent with and without experience.} Top
   views rendered by KiCad from the agents' own board files, first pass. The board without
-  experience failed the design rule check on one ground pad with too few connections to the pour
-  (a starved thermal relief), the error that library rules R6 and R7 address.}
+  experience failed the design rule check on one pad with too few connections to its pour
+  (a starved thermal relief), circled: pad 1 of J4 on the 3.3~V supply. Library rules R6 and R7
+  address this error.}
   \label{fig:boards}
 \end{figure}
 
@@ -174,7 +185,9 @@ limit; none with experience did.
 Experiment 2 tested sixteen tasks with pass rules fixed in advance. Five tasks used one server
 each. Nine used two or three servers that pass files between them. Two used all five. Every task
 started with empty experience repositories, so this experiment tests the servers and the
-hand-offs, not experience. Twelve of the sixteen tasks passed (Fig.~\ref{fig:exp2}).
+hand-offs, not experience. On the first build, 9 of the 16 tasks passed. Four failures were traced
+to defects in Pallas14; after these were fixed, three of those tasks passed when run again, so 12 of
+the 16 tasks passed in all (Fig.~\ref{fig:exp2}).
 
 Where a closed-form answer exists, the tools came close to it (Fig.~\ref{fig:accuracy}). The
 ngspice bandwidth of a buffered RC filter was within 0.2\% of theory. Elmer reproduced a heated
@@ -188,7 +201,8 @@ KiCad and from a FreeCAD enclosure, balanced their energy exactly.
   \centering
   \includegraphics[width=0.9\linewidth]{e2-1-task-matrix.pdf}
   \caption{\textbf{The sixteen tasks of experiment 2.} Each row is a task. Dots mark the servers the
-  task uses; lines mark the files passed between them. Light indigo marks tasks that passed after
+  task uses, and a line joins them to show they ran in the same task; Fig.~\ref{fig:flow} shows the
+  files that actually passed between programs in C1. Light indigo marks tasks that passed after
   the four defects were fixed; red marks failures. Part A uses one server, part B two or three,
   part C all five.}
   \label{fig:exp2}
@@ -213,10 +227,11 @@ netlist and found the 5~V rail at 4.9999~V. It placed and routed the board by ha
 pour on the bottom layer and passed the design rule check with no violations and no unconnected
 pads. It then sent the routed board to FreeCAD, which built a 48 by 38 by 19.5~mm ABS enclosure
 with 2~mm walls and confirmed a clearance of 2.0~mm around the board, against the 1.5~mm required.
-The same board file went to openEMS, which gave the serial trace a characteristic impedance of
-118.5~$\Omega$. Finally, Elmer read both the board and the enclosure file and found the regulator
-at 138.7~$^\circ$C, with the air inside the sealed box at 62.7~$^\circ$C and the energy balance
-closed. All nine pass rules held, and no person touched the files between steps. The run took 9.8
+The same board file went to openEMS, which gave the serial trace a simulated characteristic
+impedance of 118.5~$\Omega$. Finally, Elmer read both the board and the enclosure file and
+simulated the regulator at 138.7~$^\circ$C, with the air inside the sealed box at 62.7~$^\circ$C
+and the energy balance closed. Figure~\ref{fig:flow} shows the files that passed between the
+programs. All nine pass rules held, and no person touched the files between steps. The run took 9.8
 minutes and cost \$2.53.
 
 The run also shows the agent handling trouble on its own. A dialog blocked FreeCAD's window, so the
@@ -257,10 +272,19 @@ thermal result for a sealed box without the rise of the air inside it.
   \label{fig:c1}
 \end{figure}
 
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{e2-8-c1-flow.pdf}
+  \caption{\textbf{The files that passed between the five programs in task C1.} Each arrow is a file
+  one program wrote and the next one read, with no person copying or converting it. Each box gives
+  the program's simulated result in this run.}
+  \label{fig:flow}
+\end{figure}
+
 Figure~\ref{fig:multitool}a shows how the work divided across programs in every task that used
 more than one. Building and routing the board takes most of the effort: KiCad drew 55 to 77 tool
-calls in each task that routed a board. Each hand-off to another program took only two to six calls,
-because the file passes directly and the receiving server reads it itself. In C1, 71 of the 81
+calls in each task that routed a board. Each hand-off to another program took two to six calls, because
+the file passes directly and the receiving server reads it itself. In C1, 71 of the 81
 calls that drove a program went to KiCad, 3 to ngspice, 2 to FreeCAD, 3 to openEMS and 2 to Elmer.
 The longest task, B8 (27 minutes), was long because of the openEMS field solver, not the hand-offs.
 The agent made four field-run calls on the board and its enclosure. An early run failed its power
@@ -276,17 +300,21 @@ check and was set aside, and a later run with a finer mesh closed the balance.
   \label{fig:multitool}
 \end{figure}
 
-The enclosure matters to the result, which is why the hand-off from FreeCAD to Elmer is worth
-having. The same regulator in free air (B4) peaked at 82.1~$^\circ$C. Inside the enclosure that
-FreeCAD built (B7), it reached 139.5~$^\circ$C, because the still air in the box warmed by 37.7~K
-(Fig.~\ref{fig:thermal}). An agent that analysed the board alone would have missed this.
+The enclosure changes the thermal result, which is why the hand-off from FreeCAD to Elmer matters.
+Tasks B4 and B7 asked for the same regulator board with 0.7~W in the regulator, but the agent
+routed each board in its own run, so the two layouts differ. In free air (B4), the simulated peak
+was 82.1~$^\circ$C. Inside the enclosure that FreeCAD built (B7), it was 139.5~$^\circ$C, and Elmer
+found the still air in the box 37.7~K above the room (Fig.~\ref{fig:thermal}). Most of the
+difference comes from the warmer air, although the two layouts also differ. An analysis of the board
+alone would have missed the enclosure's effect.
 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=\linewidth]{e2-6-elmer-board.pdf}
-  \caption{\textbf{The same board in free air and in its enclosure.} Elmer's temperature of the top
-  copper, with 0.7~W in the regulator U1. Left, B4: the board in free air. Right, B7: the board
-  inside the enclosure FreeCAD built, which Elmer measured from FreeCAD's STEP file. Outlines mark
+  \caption{\textbf{The regulator board in free air and in its enclosure.} Elmer's simulated
+  temperature of the top copper, with 0.7~W in the regulator U1. The two boards come from separate
+  runs of the same request and differ in layout. Left, B4: the board in free air. Right, B7: the
+  board inside the enclosure FreeCAD built, which Elmer measured from FreeCAD's STEP file. Outlines mark
   the parts. Energy balance 1.00 in both.}
   \label{fig:thermal}
 \end{figure}
@@ -294,8 +322,10 @@ FreeCAD built (B7), it reached 139.5~$^\circ$C, because the still air in the box
 Four tasks failed. In A5, the openEMS half-wave dipole resonated 8.2\% away from theory, against a
 5\% rule; the tool's own check allows 10\%. In B6, openEMS found the cutoff of a rectangular
 waveguide at the right frequency, but the transmission curve never crossed the $-3$~dB level the
-rule asked for. In B9, the power that openEMS found absorbed in a sphere was 54\% above the
-quasi-static answer, and the Elmer heat model built from it lost 10\% of its energy balance. In C2,
+rule asked for. In B9, the file transfer worked, but the power that openEMS found absorbed in a sphere was 54\%
+above the quasi-static answer, and the Elmer heat model built from that power inherited the error
+and lost 10\% of its energy balance. The chain of programs carries numerical errors forward as
+faithfully as it carries files. In C2,
 the board had no ground plane, so the agent correctly skipped the electromagnetic analysis.
 Before deciding, however, it called a read-only openEMS tool, which the rule did not allow.
 

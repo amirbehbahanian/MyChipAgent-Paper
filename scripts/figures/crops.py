@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 FIG = ROOT / "results" / "figures"
@@ -29,13 +29,25 @@ CROPS = {
 }
 
 
+# Marks drawn on a crop, in the crop's pixels: (x, y, radius). The B15 mark is the one design rule
+# error KiCad's DRC reports on that board: a starved thermal relief on J4 pad 1 (+3V3_OBC) at
+# x 133.5, y 131.5 mm. The board outline runs 100 to 190 mm by 100 to 196 mm and fills the crop,
+# about 22.06 pixels per mm, so the pad sits at about (740, 698).
+MARKS = {"crop-b15-board": [(740, 698, 70)]}
+RED = (239, 68, 68)  # theme.RED
+
+
 def main():
     for name, (src, box) in CROPS.items():
         im = Image.open(FIG / src)
         w, h = im.size
         l, t, r, b = box
         assert 0 <= l < r <= w and 0 <= t < b <= h, (name, im.size, box)
-        im.crop(box).save(OUT / f"{name}.png", dpi=(600, 600))
+        out = im.crop(box).convert("RGB")
+        draw = ImageDraw.Draw(out)
+        for mx, my, mr in MARKS.get(name, []):
+            draw.ellipse((mx - mr, my - mr, mx + mr, my + mr), outline=RED, width=10)
+        out.save(OUT / f"{name}.png", dpi=(600, 600))
         print("wrote", name, (r - l, b - t))
 
 

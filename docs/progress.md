@@ -317,3 +317,15 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   (category, difficulty, excluded); `fig1-cluster-map` redrawn for the paper (pairs numbered as
   their test runs, a list of the pairs beside the map; the cluster shading was tried and dropped
   because the 2-D map overlaps the clusters). `scripts/exp1/figures.py` now sets `theme.PAPER`.
+- **2026-12-10** The review round's fixes, on Amir's ask. New title stating the two claims apart.
+  Exploratory failure-type test with Benjamini-Hochberg FDR (`scripts/exp1/failure-fdr.mjs`,
+  `results/exp1-failure-fdr.md`): design rule violations fell with experience, q = 0.010; missing
+  files q = 0.078; unconnected pads q = 1.0. New C1 file-flow figure (`e2-8-c1-flow`); the task
+  matrix caption no longer says its lines are files. B15's failing pad circled on its render (J4 pad
+  1, +3V3_OBC, starved thermal; found by KiCad's DRC on a copy of the board); it is a 3.3 V pad, not
+  a ground pad as the text first said. Text: T14 (not the fifteenth run) timed out; experiment 2 as
+  9 of 16 first, 12 after the fixes; E15's second pass missed one check; the second pass's late
+  addition stated in Results; B4 and B7 are separate layouts; temperatures and impedances called
+  simulated; call counts instead of "cheap". Two verified board-design references added (PCB-Bench,
+  ICLR 2026; PCBWorld, arXiv 2607.05915) and Benjamini-Hochberg 1995. Abstract (197 words), data and
+  code availability written; author contributions and competing interests left for the authors.

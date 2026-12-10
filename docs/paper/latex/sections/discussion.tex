@@ -9,7 +9,9 @@ weights\cite{shinn2023reflexion,zhao2024expel,wang2025awm}. The difference is wh
 lives. Here it belongs to the tool, not to the agent or the task, and it carried over to boards
 the agent had never built.
 
-The pattern of failures shows how the experience helped. It removed most design rule violations
+The pattern of failures shows how the experience helped. An exploratory test of each kind of
+failure, corrected for multiple comparisons, singles out design rule violations as the failure that
+experience reduced. It removed most design rule violations
 and every missing manufacturing file, but it left unconnected pads untouched. These are not
 random. The design rule check that the agent can call reports violations, so the agent can see a
 violation, look up a rule and fix it. The same check does not report unconnected pads, so the
@@ -33,9 +35,12 @@ Instead, runs without experience more often ended with design rule errors they c
 and several of their final replies asked the reader to fix these before manufacture. A design for this question would let the agent
 ask, and count how often it does.
 
-The second experiment shows that the hand-offs between programs work, and that they are cheap.
-Each hand-off took the agent only a few tool calls, because the receiving server reads the file
-itself; the effort of a design lies in building the board, not in moving it between programs. One request carried a
+The second experiment shows that the hand-offs between programs work. Each hand-off took the agent
+two to six tool calls, against 55 to 77 calls to build and route a board, because the receiving
+server reads the file itself. The effort of a design lies in building the board, not in moving it
+between programs. The hand-offs also carry errors: in B9 the openEMS result was 54\% high, and the
+Elmer model built from it inherited the error. An automated chain therefore needs a check at each
+step, not only at the end. One request carried a
 regulator from schematic to simulation, board, enclosure, electromagnetic analysis and thermal
 analysis, with no person between the steps. Most earlier engineering agents work inside a single
 tool or a fixed flow\cite{wu2024chateda,lai2025analogcoder,ni2024mechagents}, or rely on an
@@ -58,7 +63,8 @@ passes, so one pass is not enough to judge an agent. The test boards were chosen
 training boards, so the result shows near transfer only. The training ran on an earlier build of
 the environment than the tests, which differs only in how much of the library fits in the prompt.
 Experience was tested for one program, KiCad; in the second experiment every repository started
-empty, so experience across programs remains untested. Automatic routing was not available on the
+empty, so experience across programs remains untested. The runs tested the whole library at once,
+so they do not show which rules helped; runs with single rules removed would answer that. Automatic routing was not available on the
 test machine, so every board was routed by the agent, step by step. Finally, the authors built the
 environment. To limit bias, the cases, the conditions, the tests and the analysis were fixed in a
 written plan before the first run, every run was scored by an automatic checker, and every record

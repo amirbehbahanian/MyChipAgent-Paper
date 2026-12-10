@@ -25,8 +25,8 @@
 \linenumbers
 
 % Working title; to be settled when the results are written.
-\title{Tool experience and cross-tool hand-offs let a language-model agent carry an
-electronic design through five engineering programs}
+\title{Experience stored with each tool improves a language-model agent's circuit board designs,
+and file hand-offs carry a design through five engineering programs}
 \author{Amir Behbahanian \and Kyungjin Moon}
 \date{}
 
@@ -35,7 +35,7 @@ electronic design through five engineering programs}
 \maketitle
 
 \begin{abstract}
-% To be written last.
+\input{sections/abstract}
 \end{abstract}
 
 \section*{Introduction}
@@ -51,19 +51,27 @@ electronic design through five engineering programs}
 \input{sections/methods}
 
 \section*{Data availability}
-% To be written.
+Every run of both experiments is kept in the companion repository: the prompt, the full trace of
+the agent's messages and tool calls, the application's report, the checker's result, the files the
+agent made, and a ledger with times, tokens and costs. The repository also holds the bank of board
+requests, the split, the frozen experience library, and the summaries and figures in this paper. It
+will be made public at \url{https://github.com/amirbehbahanian/MyChipAgent-Paper} on publication.
 
 \section*{Code availability}
-% To be written.
+The scripts that ran the experiments, checked the runs, computed the statistics and drew the figures
+are in the same repository. Pallas14 is free to use: its Windows installer is published, free
+of charge, as a release of that repository, with its SHA256 hash. The source of Pallas14 is not public.
 
 \bibliographystyle{naturemag}
 % bibtex runs inside ../build, so the path is relative to that folder.
 \bibliography{../latex/references}
 
 \section*{Author contributions}
-% To be written.
+% To be completed by the authors.
+[To be completed by the authors.]
 
 \section*{Competing interests}
-% To be written.
+% To be confirmed by the authors.
+[To be confirmed by the authors.]
 
 \end{document}
