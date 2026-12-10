@@ -100,5 +100,8 @@ after the build.
 
 ## Licence
 
-The run files, reports and scripts in this repo are under the MIT licence (see `LICENSE`).
-The IDE's source is not in this repo.
+Everything in this repo is under the MIT licence (see `LICENSE`): the run files, reports and
+scripts, and the IDE's source code in `source/`. Pallas14 is open source.
+
+- The KiCAD MCP server (mixelpixx) and the FreeCAD MCP server (neka-nat) under `source/mcps/`
+  keep their own MIT licences, in their folders.

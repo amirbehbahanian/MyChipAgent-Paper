@@ -11,8 +11,9 @@ in the private repo (`MyChipAgent`, one folder up on Amir's machine); `source/` 
   only code: the private repo's tracked files under `IDE/` (no README, probes or `.env`), and the
   two MIT-licensed MCP servers the build needs under `mcps/` (no docs, tests or examples). It is
   the private repo's commit `1b00929` (0.1.3). Refresh it only when Amir asks, by copying
-  tracked files again, never notes, docs, trials or the experience case studies. No licence
-  is chosen yet, so do not call it "open source" until Amir picks one.
+  tracked files again, never notes, docs, trials or the experience case studies. Amir chose
+  the MIT licence and "open source" (2026-12-10); the root `LICENSE` covers it. The two
+  third-party servers keep their own MIT licences.
 - **This repo holds** what a reader needs to check the paper: the run files, the reports, the
   produced files, the figure scripts, the installer's hash and the source snapshot.
 - **The installer is a GitHub Release asset, not a git file.** It is about 700 MB; git's limit
