@@ -1,0 +1,471 @@
+{# Flow without a thermal question (phase 4′′b): the fluid region (a box, or an enclosure's
+   cavity) with the solids cut out, solved with Elmer's Navier-Stokes solver as laminar,
+   creeping (no convection term), turbulent (k-epsilon, k-omega SST or Spalart-Allmaras, with
+   the wall distance from Elmer's distance solver), compressible (a perfect gas with the heat
+   equation beside it), non-Newtonian (power law, Carreau, Cross) or through porous zones
+   (bodies that are fluid with a resistivity); with species carried by the flow
+   (AdvectionDiffusion per species), the viscous and pressure forces on the walls from
+   Calculate Loads, and the shear rate from Elmer's own post-processor.
+
+   Variables: mesh_dir, output_name, kind, regime {creeping, turbulence (null or
+   {model 'ke'|'sst'|'sa', k, dissipation, wall 'noslip'|'law', layer_m}), compressible (null or
+   {gamma, cp, temperature_C, pressure_Pa}), viscosity_model (null or {model, exponent, critical,
+   nominal, difference, transition})}, fluid {density, viscosity}, bodies [{id, name, fluid (bool),
+   porous (null or [rx, ry, rz])}], species [{name, diffusivity, initial}], transient (null or {dt,
+   steps, bdf_order}), solver {ss_max_iterations, ss_tolerance, nonlinear_iterations,
+   nonlinear_tolerance, relaxation, newton_after_iterations, newton_after_tolerance,
+   linear_max_iterations, linear_tolerance, preconditioner, stabilize, turbulence_relaxation,
+   turbulence_direct (bool)}, initial_velocity [vx, vy, vz], walls [{bc, id, name, k (index)}],
+   faces [{bc, id, name, kind, velocity [vx,vy,vz], pressure, axis, temperature_C, species [{name,
+   value}]}], append {simulation, constants, flow_solver, material}, samples (null or {from [x,y,z],
+   to [x,y,z], divisions}). #}
+! {{ title }}
+! Written by Pallas14 from flow.sif.jinja on {{ written }}.
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "{{ mesh_dir }}"
+  Include Path ""
+  Results Directory ""
+End
+
+Simulation
+  Coordinate System = Cartesian 3D
+  Coordinate Mapping(3) = 1 2 3
+  Coordinate Scaling = Real 1.0e-3
+{% if transient %}
+  Simulation Type = Transient
+  Timestepping Method = BDF
+  BDF Order = {{ transient.bdf_order }}
+  Timestep Intervals = {{ transient.steps }}
+  Timestep Sizes = {{ transient.dt | sci }}
+  Output Intervals = {{ transient.steps }}
+{% else %}
+  Simulation Type = Steady State
+  Output Intervals = 1
+{% endif %}
+  Steady State Max Iterations = {{ solver.ss_max_iterations }}
+  Max Output Level = 4
+{{ append.simulation }}
+End
+
+Constants
+  Stefan Boltzmann = 5.670374419e-8
+{{ append.constants }}
+End
+
+{% for b in bodies %}
+Body {{ b.id }}
+  Name = "{{ b.name }}"
+  Target Bodies(1) = {{ b.id }}
+{% if b.fluid %}
+  Equation = 1
+  Material = {{ b.id }}
+  Initial Condition = 1
+{% else %}
+  Equation = 2
+  Material = {{ b.id }}
+{% endif %}
+End
+
+{% endfor %}
+Equation 1
+  Name = "flow"
+  Active Solvers({{ active_count }}) = {{ active_solvers | join(" ") }}
+{% if regime.creeping %}
+  NS Convect = False
+{% endif %}
+{% if convection_computed %}
+  Convection = Computed
+{% endif %}
+End
+
+Equation 2
+  Name = "a solid in the flow (no equation)"
+  Active Solvers(1) = {{ output_solver }}
+End
+
+{% if regime.turbulence %}
+Solver {{ distance_solver }}
+  Exec Solver = Before all
+  Equation = Distance
+  Procedure = "DistanceSolve" "DistanceSolver1"
+  Variable = "Wall Distance"
+End
+
+{% endif %}
+Solver {{ flow_solver }}
+  Equation = Navier-Stokes
+  Procedure = "FlowSolve" "FlowSolver"
+  Variable = Flow Solution[Velocity:3 Pressure:1]
+{% if solver.stabilize %}
+  Stabilize = True
+{% else %}
+  Bubbles = True
+{% endif %}
+  Calculate Loads = True
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+  Nonlinear System Convergence Tolerance = {{ solver.nonlinear_tolerance | sci }}
+  Nonlinear System Max Iterations = {{ solver.nonlinear_iterations }}
+  Nonlinear System Newton After Iterations = {{ solver.newton_after_iterations }}
+  Nonlinear System Newton After Tolerance = {{ solver.newton_after_tolerance | sci }}
+  Nonlinear System Relaxation Factor = {{ solver.relaxation }}
+{% if solver.linear_solver == "direct" %}
+  Linear System Solver = Direct
+  Linear System Direct Method = umfpack
+{% else %}
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  BiCGstabl polynomial degree = 4
+  Linear System Max Iterations = {{ solver.linear_max_iterations }}
+  Linear System Convergence Tolerance = {{ solver.linear_tolerance | sci }}
+  Linear System Preconditioning = {{ solver.preconditioner }}
+  Linear System Abort Not Converged = False
+  Linear System Residual Output = 0
+{% endif %}
+{{ append.flow_solver }}
+End
+
+{% if regime.turbulence %}
+Solver {{ turbulence_solver }}
+{% if regime.turbulence.model == "sst" %}
+  Equation = SST K-Omega
+  Procedure = "SSTKomega" "SSTKomega"
+  Variable = "ko[Kinetic Energy:1 Kinetic Dissipation:1]"
+{% elif regime.turbulence.model == "sa" %}
+  Equation = Spalart-Allmaras
+  Procedure = "Spalart-Allmaras" "SpalartAllmaras"
+  Variable = Turbulent Viscosity
+{% else %}
+  Equation = K-Epsilon
+  Procedure = "KESolver" "KESolver"
+  Variable = "KEpsilon[Kinetic Energy:1 Kinetic Dissipation:1]"
+{% endif %}
+{% if structured %}
+  Stabilization Method = String Bubbles
+  Nonlinear System Max Iterations = 1
+  Nonlinear System Convergence Tolerance = 1.0e-5
+  Nonlinear System Newton After Iterations = 20
+  Nonlinear System Newton After Tolerance = 1.0e-3
+  Nonlinear System Relaxation Factor = {{ solver.turbulence_relaxation }}
+{% else %}
+  Nonlinear System Max Iterations = 5
+  Nonlinear System Convergence Tolerance = 1.0e-3
+  Nonlinear System Newton After Iterations = 20
+  Nonlinear System Newton After Tolerance = 1.0e-3
+  Nonlinear System Relaxation Factor = {{ solver.turbulence_relaxation }}
+  Steady State Relaxation Factor = {{ solver.turbulence_relaxation }}
+{% endif %}
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+{% if solver.turbulence_direct %}
+  Linear System Solver = Direct
+  Linear System Direct Method = umfpack
+{% else %}
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  Linear System Preconditioning = ILU1
+  Linear System Max Iterations = {{ solver.linear_max_iterations }}
+  Linear System Convergence Tolerance = {{ solver.linear_tolerance | sci }}
+  Linear System Abort Not Converged = False
+  Linear System Residual Output = 0
+{% endif %}
+End
+
+{% endif %}
+{% if regime.compressible %}
+Solver {{ heat_solver }}
+  Equation = Heat Equation
+  Procedure = "HeatSolve" "HeatSolver"
+  Variable = Temperature
+  Stabilize = True
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+  Nonlinear System Max Iterations = 1
+  Nonlinear System Convergence Tolerance = 1.0e-6
+  Nonlinear System Relaxation Factor = {{ solver.relaxation }}
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  Linear System Max Iterations = {{ solver.linear_max_iterations }}
+  Linear System Convergence Tolerance = {{ solver.linear_tolerance | sci }}
+  Linear System Preconditioning = ILU1
+  Linear System Abort Not Converged = False
+  Linear System Residual Output = 0
+End
+
+{% endif %}
+{% for s in species %}
+Solver {{ s.solver }}
+  Equation = "{{ s.name }} transport"
+  Procedure = "AdvectionDiffusion" "AdvectionDiffusionSolver"
+  Variable = {{ s.name }}
+  Variable DOFs = 1
+  Stabilize = True
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+  Nonlinear System Max Iterations = 1
+  Nonlinear System Convergence Tolerance = 1.0e-6
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  Linear System Max Iterations = {{ solver.linear_max_iterations }}
+  Linear System Convergence Tolerance = {{ solver.linear_tolerance | sci }}
+  Linear System Preconditioning = ILU1
+  Linear System Abort Not Converged = False
+  Linear System Residual Output = 0
+End
+
+{% endfor %}
+Solver {{ shear_solver }}
+  Exec Solver = After Timestep
+  Equation = "shear rate"
+  Procedure = "ShearrateSolver" "ShearrateSolver"
+  Variable = Shearrate
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  Linear System Max Iterations = 500
+  Linear System Convergence Tolerance = 1.0e-8
+  Linear System Preconditioning = ILU0
+  Linear System Residual Output = 0
+End
+
+Solver {{ output_solver }}
+  Exec Solver = After Simulation
+  Equation = ResultOutput
+  Procedure = "ResultOutputSolve" "ResultOutputSolver"
+  Output File Name = "{{ output_name }}"
+  Output Directory = "."
+  Output Format = vtu
+  Ascii Output = True
+  Save Geometry Ids = True
+End
+
+Solver {{ scalars_solver }}
+  Exec Solver = After Timestep
+  Equation = SaveScalars
+  Procedure = "SaveData" "SaveScalars"
+  Filename = "scalars.dat"
+  Variable 1 = Velocity
+  Operator 1 = max abs
+  Variable 2 = Pressure
+  Operator 2 = max
+  Variable 3 = Pressure
+  Operator 3 = min
+  Variable 4 = Time
+{# Per named face: the mean pressure and the flow through it (the velocity component along its axis, integrated);
+   per wall group: the force the fluid puts on it (the solver's nodal loads summed). The column labels carry the
+   mask names. #}
+{% for fc in faces %}
+  Variable {{ fc.col }} = Pressure
+  Operator {{ fc.col }} = boundary int
+  Mask Name {{ fc.col }} = face{{ fc.k }}
+  Variable {{ fc.col + 1 }} = Pressure
+  Operator {{ fc.col + 1 }} = area
+  Mask Name {{ fc.col + 1 }} = face{{ fc.k }}
+  Variable {{ fc.col + 2 }} = Velocity {{ fc.axis }}
+  Operator {{ fc.col + 2 }} = boundary int
+  Mask Name {{ fc.col + 2 }} = face{{ fc.k }}
+  Variable {{ fc.col + 3 }} = Shearrate
+  Operator {{ fc.col + 3 }} = boundary max
+  Mask Name {{ fc.col + 3 }} = face{{ fc.k }}
+  Variable {{ fc.col + 4 }} = Shearrate
+  Operator {{ fc.col + 4 }} = boundary int
+  Mask Name {{ fc.col + 4 }} = face{{ fc.k }}
+{% endfor %}
+{% for w in walls %}
+  Variable {{ w.col }} = Flow Solution Loads 1
+  Operator {{ w.col }} = boundary sum
+  Mask Name {{ w.col }} = wall{{ w.k }}
+  Variable {{ w.col + 1 }} = Flow Solution Loads 2
+  Operator {{ w.col + 1 }} = boundary sum
+  Mask Name {{ w.col + 1 }} = wall{{ w.k }}
+  Variable {{ w.col + 2 }} = Flow Solution Loads 3
+  Operator {{ w.col + 2 }} = boundary sum
+  Mask Name {{ w.col + 2 }} = wall{{ w.k }}
+  Variable {{ w.col + 3 }} = Shearrate
+  Operator {{ w.col + 3 }} = boundary max
+  Mask Name {{ w.col + 3 }} = wall{{ w.k }}
+  Variable {{ w.col + 4 }} = Shearrate
+  Operator {{ w.col + 4 }} = boundary int
+  Mask Name {{ w.col + 4 }} = wall{{ w.k }}
+  Variable {{ w.col + 5 }} = Pressure
+  Operator {{ w.col + 5 }} = area
+  Mask Name {{ w.col + 5 }} = wall{{ w.k }}
+{% endfor %}
+End
+
+{% if samples %}
+Solver {{ line_solver }}
+  Exec Solver = After Simulation
+  Equation = SaveLine
+  Procedure = "SaveData" "SaveLine"
+  Filename = "line.dat"
+  Polyline Coordinates(2,3) = Real {{ samples.from | join(" ") }} {{ samples.to | join(" ") }}
+  Polyline Divisions(1) = {{ samples.divisions }}
+End
+
+{% endif %}
+{% for b in bodies %}
+Material {{ b.id }}
+  Name = "{{ b.name }}"
+{% if b.fluid %}
+  Density = Real {{ fluid.density | sci }}
+  Viscosity = Real {{ fluid.viscosity | sci }}
+{% if regime.turbulence %}
+{% if regime.turbulence.model == "sst" %}
+  Viscosity Model = sst k-omega
+{% elif regime.turbulence.model == "sa" %}
+  Viscosity Model = Spalart-Allmaras
+{% else %}
+  Viscosity Model = ke
+{% if structured %}
+  KE SigmaK = 1.00
+  KE SigmaE = 1.30
+  KE C1 = 1.44
+  KE C2 = 1.92
+  KE Cmu = 0.09
+  KE Clip = Real 1.0e-6
+{% endif %}
+{% endif %}
+{% endif %}
+{% if regime.viscosity_model %}
+  Viscosity Model = String "{{ regime.viscosity_model.model }}"
+  Viscosity Exponent = Real {{ regime.viscosity_model.exponent | sci }}
+  Critical Shear Rate = Real {{ regime.viscosity_model.critical | sci }}
+  Nominal Shear Rate = Real {{ regime.viscosity_model.nominal | sci }}
+  Viscosity Difference = Real {{ regime.viscosity_model.difference | sci }}
+  Viscosity Transition = Real {{ regime.viscosity_model.transition | sci }}
+{% endif %}
+{% if regime.compressible %}
+  Compressibility Model = perfect gas
+  Specific Heat Ratio = Real {{ regime.compressible.gamma | sci }}
+  Heat Capacity = Real {{ regime.compressible.cp | sci }}
+  Heat Conductivity = Real {{ regime.compressible.conductivity | sci }}
+  Reference Pressure = Real {{ regime.compressible.pressure_Pa | sci }}
+{% endif %}
+{% if b.porous %}
+  ! Elmer multiplies this by the viscosity (NavierStokes.F90), so it is the inverse permeability 1/k in 1/m², the person's resistivity over the viscosity.
+  ! One keyword per component: the array form crashes this Elmer build's flow solver in 3D at its second assembly (heap corruption, measured 2026-10-12); the per-component path reads each value with GetReal and runs.
+  Porous Media = Logical True
+  Porous Resistivity 1 = Real {{ b.porous.0 | sci }}
+  Porous Resistivity 2 = Real {{ b.porous.1 | sci }}
+  Porous Resistivity 3 = Real {{ b.porous.2 | sci }}
+{% endif %}
+{% for s in species %}
+  {{ s.name }} Diffusivity = Real {{ s.diffusivity | sci }}
+{% endfor %}
+{{ append.material }}
+{% else %}
+  Density = Real 1000.0
+{% endif %}
+End
+
+{% endfor %}
+Initial Condition 1
+  Velocity 1 = Real {{ initial_velocity.0 | sci }}
+  Velocity 2 = Real {{ initial_velocity.1 | sci }}
+  Velocity 3 = Real {{ initial_velocity.2 | sci }}
+  Pressure = Real 0.0
+{% if regime.turbulence %}
+{% if regime.turbulence.model == "sa" %}
+  Turbulent Viscosity = Real {{ regime.turbulence.nu_t | sci }}
+{% else %}
+  Kinetic Energy = Real {{ regime.turbulence.k | sci }}
+  Kinetic Dissipation = Real {{ regime.turbulence.dissipation | sci }}
+{% endif %}
+{% endif %}
+{% if regime.compressible %}
+  Temperature = Real {{ regime.compressible.temperature_C | sci }}
+{% endif %}
+{% for s in species %}
+  {{ s.name }} = Real {{ s.initial | sci }}
+{% endfor %}
+End
+
+{% for w in walls %}
+Boundary Condition {{ w.bc }}
+  Name = "{{ w.name }}"
+  Target Boundaries(1) = {{ w.id }}
+  wall{{ w.k }} = Logical True
+  Save Scalars = True
+{% if regime.turbulence %}
+{% if structured %}
+  Noslip Wall BC = Logical True
+  Distance = Real 0.0
+{% else %}
+  Noslip Wall BC = Logical True
+{% endif %}
+{% else %}
+  Velocity 1 = Real 0.0
+  Velocity 2 = Real 0.0
+  Velocity 3 = Real 0.0
+{% endif %}
+{% if regime.compressible %}
+  Temperature = Real {{ regime.compressible.temperature_C | sci }}
+{% endif %}
+End
+
+{% endfor %}
+{% for fc in faces %}
+Boundary Condition {{ fc.bc }}
+  Name = "{{ fc.name }}"
+  Target Boundaries(1) = {{ fc.id }}
+  face{{ fc.k }} = Logical True
+  Save Scalars = True
+{% if fc.kind == "inlet" %}
+{% if fc.profile %}
+  Velocity {{ fc.comp }} = Variable Coordinate
+    Real MATC "{{ fc.profile }}"
+  Velocity {{ fc.other1 }} = Real 0.0
+  Velocity {{ fc.other2 }} = Real 0.0
+{% else %}
+  Velocity 1 = Real {{ fc.velocity.0 | sci }}
+  Velocity 2 = Real {{ fc.velocity.1 | sci }}
+  Velocity 3 = Real {{ fc.velocity.2 | sci }}
+{% endif %}
+{% if regime.turbulence %}
+{% if regime.turbulence.model == "sa" %}
+  Turbulent Viscosity = Real {{ regime.turbulence.nu_t | sci }}
+{% else %}
+  Kinetic Energy = Real {{ regime.turbulence.k | sci }}
+  Kinetic Dissipation = Real {{ regime.turbulence.dissipation | sci }}
+{% endif %}
+{% endif %}
+{% if regime.compressible %}
+  Temperature = Real {{ fc.temperature_C | sci }}
+{% endif %}
+{% for s in fc.species %}
+  {{ s.name }} = Real {{ s.value | sci }}
+{% endfor %}
+{% elif fc.kind == "outlet" %}
+  Pressure = Real {{ fc.pressure | sci }}
+{% elif fc.kind == "open" %}
+  Pressure = Real {{ fc.pressure | sci }}
+{% elif fc.kind == "slip" %}
+  Velocity {{ fc.axis }} = Real 0.0
+{% elif fc.kind == "wall" %}
+{% if regime.turbulence %}
+{% if structured %}
+  Velocity {{ fc.axis }} = Real 0.0
+  Wall Law = Logical True
+  Boundary Layer Thickness = Real {{ wall_law.distance_m | sci }}
+  Distance = Real 0.0
+{% else %}
+  Noslip Wall BC = Logical True
+{% endif %}
+{% else %}
+  Velocity 1 = Real 0.0
+  Velocity 2 = Real 0.0
+  Velocity 3 = Real 0.0
+{% endif %}
+{% if regime.compressible %}
+  Temperature = Real {{ regime.compressible.temperature_C | sci }}
+{% endif %}
+{% elif fc.kind == "pressure_inlet" %}
+  Pressure = Real {{ fc.pressure | sci }}
+{% if regime.compressible %}
+  Temperature = Real {{ fc.temperature_C | sci }}
+{% endif %}
+{% for s in fc.species %}
+  {{ s.name }} = Real {{ s.value | sci }}
+{% endfor %}
+{% endif %}
+End
+
+{% endfor %}

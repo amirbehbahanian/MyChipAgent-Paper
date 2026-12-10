@@ -1,0 +1,338 @@
+{# Structural analysis of solid bodies (phase 4′′a): linear elasticity (StressSolve) or large
+   deformation (ElasticSolve) on one conformal mesh (bodies in contact meshed apart), with the
+   analysis kinds Elmer offers on the same solver: static, thermal stress (the temperature
+   uniform, or mapped by Elmer from a thermal run's own result file), eigenmodes, buckling
+   (stability), transient (Bossak) and harmonic.
+
+   Rendered by the IDE's Elmer server (jinja.mjs). Lengths in the mesh are millimetres;
+   Coordinate Scaling turns them into metres so every value below is SI.
+
+   Variables: mesh_dir, output_name, analysis, nonlinear, neo_hookean, bodies [{id, name, E, nu,
+   density, alpha, gravity (null or [gx,gy,gz] in m/s²)}], temperature (null or {uniform (bool),
+   value_C, reference_C, map (null or {mesh_rel, result_file})}), eigen (null or {count, stability}),
+   transient (null or {dt, steps}), harmonic (null or {frequency, alpha, beta}), solver
+   {linear_solver 'iterative'|'direct', max_iterations, tolerance, preconditioner, nonlinear_iterations,
+   nonlinear_tolerance, relaxation, ss_tolerance, calculate_principal}, contact (bool), supports
+   [{bc, id, name, fixed [bool,bool,bool], value [ux,uy,uz] in m}], loads [{bc, id, name, traction
+   [tx,ty,tz] Pa}], contacts [{bc, id, name, kind 'tie'|'slip', slave_bc, slave_id}], append
+   {simulation, solver, material}, scalars_named (bool). #}
+! {{ title }}
+! Written by Pallas14 from structural.sif.jinja on {{ written }}.
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "{{ mesh_dir }}"
+  Include Path ""
+  Results Directory ""
+End
+
+Simulation
+  Coordinate System = Cartesian 3D
+  Coordinate Mapping(3) = 1 2 3
+  Coordinate Scaling = Real 1.0e-3
+{% if transient %}
+  Simulation Type = Transient
+  Timestepping Method = Bossak
+  Bossak Alpha = Real -0.05
+  Timestep Intervals = {{ transient.steps }}
+  Timestep Sizes = {{ transient.dt | sci }}
+  Output Intervals = {{ transient.steps }}
+{% else %}
+  Simulation Type = Steady State
+  Output Intervals = 1
+{% endif %}
+  Steady State Max Iterations = 1
+  Max Output Level = 4
+{% if contact %}
+  Initialize Dirichlet Conditions = False
+{% endif %}
+{{ append.simulation }}
+End
+
+Constants
+  Stefan Boltzmann = 5.670374419e-8
+End
+
+{% for b in bodies %}
+Body {{ b.id }}
+  Name = "{{ b.name }}"
+  Target Bodies(1) = {{ b.id }}
+  Equation = 1
+  Material = {{ b.id }}
+{% if b.gravity %}
+  Body Force = {{ b.id }}
+{% endif %}
+  Initial Condition = 1
+End
+
+{% endfor %}
+Equation 1
+  Name = "elasticity"
+{% if temperature_map %}
+  Active Solvers(2) = 1 2
+{% else %}
+  Active Solvers(1) = 1
+{% endif %}
+End
+
+Solver 1
+{% if nonlinear %}
+  Equation = Nonlinear elasticity
+  Procedure = "ElasticSolve" "ElasticSolver"
+{% if neo_hookean %}
+  Neo-Hookean Material = True
+{% endif %}
+{% else %}
+  Equation = Linear elasticity
+  Procedure = "StressSolve" "StressSolver"
+{% endif %}
+  Variable = -dofs 3 Displacement
+{% if temperature %}
+  Exported Variable 1 = Temperature
+{% endif %}
+{% if calculate_loads %}
+  Calculate Stresses = True
+  Calculate Loads = True
+{% if solver.calculate_principal %}
+  Calculate Principal = True
+{% endif %}
+{% endif %}
+  Displace Mesh = False
+{% if eigen %}
+  Eigen Analysis = True
+  Eigen System Values = {{ eigen.count }}
+  Eigen System Select = Smallest Magnitude
+  Eigen System Convergence Tolerance = 1.0e-9
+{% if eigen.stability %}
+  Stability Analysis = True
+{% endif %}
+{% endif %}
+{% if harmonic %}
+  Harmonic Analysis = True
+  Frequency = Real {{ harmonic.frequency | sci }}
+  Rayleigh Damping = Logical True
+  Rayleigh Damping Alpha = Real {{ harmonic.alpha | sci }}
+  Rayleigh Damping Beta = Real {{ harmonic.beta | sci }}
+{% endif %}
+{% if transient %}
+  Time Derivative Order = 2
+{% endif %}
+{% if contact %}
+  Apply Contact BCs = Logical True
+  Save Contact = Logical True
+{% endif %}
+{% if solver.linear_solver == "direct" %}
+  Linear System Solver = Direct
+  Linear System Direct Method = umfpack
+{% else %}
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  BiCGstabl polynomial degree = 4
+  Linear System Max Iterations = {{ solver.max_iterations }}
+  Linear System Convergence Tolerance = {{ solver.tolerance | sci }}
+  Linear System Preconditioning = {{ solver.preconditioner }}
+  Linear System Abort Not Converged = False
+  Linear System Residual Output = 0
+{% endif %}
+  Nonlinear System Max Iterations = {{ solver.nonlinear_iterations }}
+  Nonlinear System Convergence Tolerance = {{ solver.nonlinear_tolerance | sci }}
+  Nonlinear System Relaxation Factor = {{ solver.relaxation }}
+{% if nonlinear %}
+  Nonlinear System Newton After Iterations = 3
+  Nonlinear System Newton After Tolerance = 1.0e-3
+{% endif %}
+{% if contact %}
+  Nonlinear System Convergence Without Constraints = Logical True
+{% endif %}
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+{{ append.solver }}
+End
+
+{% if temperature_map %}
+! Elmer maps the thermal run's temperature from that run's mesh and result file onto this mesh.
+Solver 2
+  Exec Solver = Before all
+  Equation = "temperature from the thermal run"
+  Procedure = "Mesh2MeshSolver" "Mesh2MeshSolver"
+  Variable = Temperature
+  Mesh = "{{ temperature.map.mesh_rel }}"
+  Restart File = File "{{ temperature.map.result_file }}"
+  Restart Error Continue = Logical True
+  Target Mesh Solver Index = Integer 1
+  Variable 1 = Temperature
+End
+
+{% endif %}
+{% if temperature_map %}
+Solver 3
+{% else %}
+Solver 2
+{% endif %}
+  Exec Solver = After Simulation
+  Equation = ResultOutput
+  Procedure = "ResultOutputSolve" "ResultOutputSolver"
+  Output File Name = "{{ output_name }}"
+  Output Directory = "."
+  Output Format = vtu
+  Ascii Output = True
+  Save Geometry Ids = True
+{% if eigen %}
+  Eigen Analysis = True
+{% endif %}
+End
+
+{% if temperature_map %}
+Solver 4
+{% else %}
+Solver 3
+{% endif %}
+{% if transient %}
+  Exec Solver = After Timestep
+{% else %}
+  Exec Solver = After Simulation
+{% endif %}
+  Equation = SaveScalars
+  Procedure = "SaveData" "SaveScalars"
+  Filename = "scalars.dat"
+{% if eigen %}
+  Save Eigenvalues = True
+{% elif harmonic %}
+  Variable 1 = Displacement HarmonicMode1
+  Operator 1 = max abs
+{% else %}
+{# The solver's own numbers, named columns: the displacement extremes, the stress extremes, the reaction force
+   on each support (the nodal loads summed over its faces), the contact force on each contact pair. #}
+  Variable 1 = Displacement
+  Operator 1 = max abs
+  Variable 2 = vonmises
+  Operator 2 = max
+  Variable 3 = vonmises
+  Operator 3 = mean
+  Variable 4 = Time
+{% for s in supports %}
+  Variable {{ s.col }} = Displacement Loads 1
+  Operator {{ s.col }} = boundary sum
+  Mask Name {{ s.col }} = support{{ s.k }}
+  Variable {{ s.col + 1 }} = Displacement Loads 2
+  Operator {{ s.col + 1 }} = boundary sum
+  Mask Name {{ s.col + 1 }} = support{{ s.k }}
+  Variable {{ s.col + 2 }} = Displacement Loads 3
+  Operator {{ s.col + 2 }} = boundary sum
+  Mask Name {{ s.col + 2 }} = support{{ s.k }}
+{% endfor %}
+{% for c in contacts %}
+  Variable {{ c.col }} = Displacement Contact Normalload
+  Operator {{ c.col }} = boundary int
+  Mask Name {{ c.col }} = contact{{ c.k }}
+  Variable {{ c.col + 1 }} = Displacement Contact Normalload
+  Operator {{ c.col + 1 }} = boundary max
+  Mask Name {{ c.col + 1 }} = contact{{ c.k }}
+  Variable {{ c.col + 2 }} = Displacement Contact Normalload
+  Operator {{ c.col + 2 }} = boundary min
+  Mask Name {{ c.col + 2 }} = contact{{ c.k }}
+  Variable {{ c.col + 3 }} = Displacement Contact Active
+  Operator {{ c.col + 3 }} = boundary sum
+  Mask Name {{ c.col + 3 }} = contact{{ c.k }}
+{% endfor %}
+{% endif %}
+End
+
+{% for b in bodies %}
+Material {{ b.id }}
+  Name = "{{ b.name }}"
+  Youngs modulus = Real {{ b.E | sci }}
+  Poisson ratio = Real {{ b.nu | sci }}
+  Density = Real {{ b.density | sci }}
+{% if temperature %}
+  Heat Expansion Coefficient = Real {{ b.alpha | sci }}
+  Reference Temperature = Real {{ temperature.reference_C | sci }}
+{% endif %}
+{{ append.material }}
+End
+
+{% endfor %}
+{% for b in bodies %}
+{% if b.gravity %}
+Body Force {{ b.id }}
+  Name = "{{ b.name }} weight"
+  Stress Bodyforce 1 = Real {{ b.gravity.0 | sci }}
+  Stress Bodyforce 2 = Real {{ b.gravity.1 | sci }}
+  Stress Bodyforce 3 = Real {{ b.gravity.2 | sci }}
+End
+
+{% endif %}
+{% endfor %}
+Initial Condition 1
+  Displacement 1 = 0.0
+  Displacement 2 = 0.0
+  Displacement 3 = 0.0
+{% if temperature_uniform %}
+  Temperature = Real {{ temperature.value_C | sci }}
+{% endif %}
+End
+
+{% for s in supports %}
+Boundary Condition {{ s.bc }}
+  Name = "{{ s.name }}"
+  Target Boundaries(1) = {{ s.id }}
+  support{{ s.k }} = Logical True
+{% if s.fixed.0 %}
+  Displacement 1 = Real {{ s.value.0 | sci }}
+{% endif %}
+{% if s.fixed.1 %}
+  Displacement 2 = Real {{ s.value.1 | sci }}
+{% endif %}
+{% if s.fixed.2 %}
+  Displacement 3 = Real {{ s.value.2 | sci }}
+{% endif %}
+End
+
+{% endfor %}
+{% for l in loads %}
+Boundary Condition {{ l.bc }}
+  Name = "{{ l.name }}"
+  Target Boundaries(1) = {{ l.id }}
+{% if l.normal_force %}
+{% if nonlinear %}
+  Normal Surface Traction = Real {{ l.normal_force | sci }}
+{% else %}
+  Normal Force = Real {{ l.normal_force | sci }}
+{% endif %}
+{% else %}
+  Force 1 = Real {{ l.traction.0 | sci }}
+  Force 2 = Real {{ l.traction.1 | sci }}
+  Force 3 = Real {{ l.traction.2 | sci }}
+{% endif %}
+End
+
+{% endfor %}
+{% for c in contacts %}
+! The slave side of the contact "{{ c.name }}".
+Boundary Condition {{ c.slave_bc }}
+  Name = "{{ c.name }} (slave)"
+  Target Boundaries(1) = {{ c.slave_id }}
+  Normal-Tangential Displacement = Logical True
+  Mass Consistent Normals = Logical True
+End
+
+! The master side: tied to the slave, or pressing on it and free to slide.
+Boundary Condition {{ c.bc }}
+  Name = "{{ c.name }}"
+  Target Boundaries(1) = {{ c.id }}
+  contact{{ c.k }} = Logical True
+  Mortar BC = Integer {{ c.slave_bc }}
+{% if c.kind == "tie" %}
+  Tie Contact = Logical True
+{% else %}
+  Slip Contact = Logical True
+  Mortar BC Nonlinear = Logical True
+  Mortar BC Initial Contact Depth = Real 1.0e-6
+{% endif %}
+  Plane Projector = Logical True
+  Galerkin Projector = Logical True
+  Normal-Tangential Displacement = Logical True
+  Mass Consistent Normals = Logical True
+  Save Contact = Logical True
+End
+
+{% endfor %}

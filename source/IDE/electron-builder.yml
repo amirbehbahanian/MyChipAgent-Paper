@@ -1,0 +1,52 @@
+# The Windows installer (phase 7, research cut, 2026-11-07).
+#
+# Build with the build tag in the environment, which both electron-vite (the
+# sign-ins the build offers, see settings/store.ts) and the artifact name read:
+#   PALLAS_BUILD=research npm run dist     both sign-ins; the installer Amir runs the paper's experiments through
+#   PALLAS_BUILD=public   npm run dist     Codex sign-in only; the installer on the paper repo's release
+#
+# No asar archive: the four MCP servers run from the tree on the exe as Node and
+# resolve @modelcontextprotocol/sdk from the node_modules beside them, the prompt
+# is read from the tree, and the two agent binaries (claude.exe, codex.exe) must
+# be real files. The whole runtime tree therefore ships as plain files under
+# <install>\resources\app\ and installers/platform.ts's resourceRoot points at it.
+# Unsigned: Windows shows a SmartScreen warning on first run; signing is phase 7's
+# open item for the public release.
+appId: com.pallas14.ide
+productName: Pallas14
+copyright: Pallas14
+asar: false
+npmRebuild: false
+compression: normal
+forceCodeSigning: false
+directories:
+  output: dist
+  buildResources: build
+# The app icon, cut from the website logo (frontend/public/img/logo.webp) since 0.1.1; 0.1.0 had
+# Electron's default. build/icon.ico holds 16 to 256 px; resources/icon.png is the window's.
+icon: build/icon.ico
+files:
+  - out/**
+  - agent/prompts/**
+  - mcp-servers/**
+  - resources/**
+  - package.json
+  - "!**/__pycache__/**"
+  - "!mcp-servers/**/*.ts"
+  - "!**/*.map"
+  - "!**/.env"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: Pallas14-Setup-${version}-${env.PALLAS_BUILD}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  artifactName: Pallas14-Setup-${version}-${env.PALLAS_BUILD}.${ext}

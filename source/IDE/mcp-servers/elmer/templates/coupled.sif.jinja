@@ -1,0 +1,303 @@
+{# Fluid-structure interaction (phase 4′′c): a flexible body in a stream, Elmer's Navier-Stokes
+   solver on the fluid, ElasticSolve (large deformation) on the body and MeshSolve carrying the
+   body's motion into the fluid mesh, coupled through the FSI condition on the body's wetted
+   surface, marched in time (the steady coupled loop diverges; a transient with the elasticity
+   relaxed holds, measured 2026-10-12).
+
+   Variables: mesh_dir, output_name, fluid {density, viscosity}, bodies [{id, name, fluid, flexible,
+   E, nu, density}], transient {dt, steps}, solver {coupled_iterations, ss_tolerance,
+   flow_nonlinear_iterations, flow_relaxation, elastic_relaxation, elastic_nonlinear_iterations,
+   linear_max_iterations, linear_tolerance}, initial_velocity [vx, vy, vz], walls [{bc, id, name, k,
+   flexible (bool)}], faces [{bc, id, name, kind, velocity, axis, pressure}], supports [{bc, id,
+   name, k}], append {simulation, flow_solver, elastic_solver}. #}
+! {{ title }}
+! Written by Pallas14 from coupled.sif.jinja on {{ written }}.
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "{{ mesh_dir }}"
+End
+
+Simulation
+  Coordinate System = Cartesian 3D
+  Coordinate Scaling = Real 1.0e-3
+  Simulation Type = Transient
+  Timestepping Method = BDF
+  BDF Order = 2
+  Timestep Intervals = {{ transient.steps }}
+  Timestep Sizes = {{ transient.dt | sci }}
+  Output Intervals = {{ transient.steps }}
+  Steady State Max Iterations = {{ solver.coupled_iterations }}
+  Steady State Min Iterations = 2
+  Max Output Level = 4
+{{ append.simulation }}
+End
+
+Constants
+End
+
+{% for b in bodies %}
+Body {{ b.id }}
+  Name = "{{ b.name }}"
+  Target Bodies(1) = {{ b.id }}
+{% if b.fluid %}
+  Equation = 1
+{% elif b.flexible %}
+  Equation = 2
+{% elif b.moving %}
+  Equation = 4
+{% else %}
+  Equation = 3
+{% endif %}
+  Material = {{ b.id }}
+  Initial Condition = 1
+End
+
+{% endfor %}
+Equation 1
+  Name = "flow and the moving mesh"
+  Active Solvers(2) = 1 3
+End
+
+Equation 2
+  Name = "the flexible body"
+  Active Solvers(1) = 2
+End
+
+Equation 3
+  Name = "a rigid body (no equation)"
+  Active Solvers(1) = 4
+End
+
+Equation 4
+  Name = "a rigid body moved on a prescribed path (the mesh solver carries it)"
+  Active Solvers(1) = 3
+End
+
+Solver 1
+  Equation = Navier-Stokes
+  Procedure = "FlowSolve" "FlowSolver"
+  Variable = Flow Solution[Velocity:3 Pressure:1]
+  Stabilize = True
+  Calculate Loads = True
+  Nonlinear System Max Iterations = {{ solver.flow_nonlinear_iterations }}
+  Nonlinear System Convergence Tolerance = 1.0e-5
+  Nonlinear System Newton After Iterations = 2
+  Nonlinear System Newton After Tolerance = 1.0e-2
+  Nonlinear System Relaxation Factor = {{ solver.flow_relaxation }}
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  BiCGstabl polynomial degree = 4
+  Linear System Max Iterations = {{ solver.linear_max_iterations }}
+  Linear System Convergence Tolerance = {{ solver.linear_tolerance | sci }}
+  Linear System Preconditioning = ILU1
+  Linear System Residual Output = 0
+  Linear System Abort Not Converged = False
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+{{ append.flow_solver }}
+End
+
+Solver 2
+  Exec Solver = {{ elastic.exec }}
+  Equation = Elasticity
+  Procedure = "ElasticSolve" "ElasticSolver"
+  Variable = -dofs 3 Displacement
+  Calculate Loads = True
+  Calculate Stresses = True
+  Time Derivative Order = 2
+  Nonlinear System Max Iterations = {{ solver.elastic_nonlinear_iterations }}
+  Nonlinear System Convergence Tolerance = 1.0e-5
+  Nonlinear System Newton After Iterations = 3
+  Nonlinear System Newton After Tolerance = 1.0e-3
+  Nonlinear System Relaxation Factor = {{ solver.elastic_relaxation }}
+  Linear System Solver = Direct
+  Linear System Direct Method = umfpack
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+{{ append.elastic_solver }}
+End
+
+Solver 3
+  Equation = Mesh Update
+  Procedure = "MeshSolve" "MeshSolver"
+  Variable = -dofs 3 Mesh Update
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  Linear System Max Iterations = {{ solver.linear_max_iterations }}
+  Linear System Convergence Tolerance = {{ solver.linear_tolerance | sci }}
+  Linear System Preconditioning = ILU1
+  Linear System Residual Output = 0
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+End
+
+Solver 4
+  Exec Solver = After Simulation
+  Equation = ResultOutput
+  Procedure = "ResultOutputSolve" "ResultOutputSolver"
+  Output File Name = "{{ output_name }}"
+  Output Directory = "."
+  Output Format = vtu
+  Ascii Output = True
+  Save Geometry Ids = True
+End
+
+Solver 5
+  Exec Solver = After Timestep
+  Equation = SaveScalars
+  Procedure = "SaveData" "SaveScalars"
+  Filename = "scalars.dat"
+  Variable 1 = Time
+  Variable 2 = Displacement
+  Operator 2 = max abs
+  Variable 5 = Mesh Update
+  Operator 5 = max abs
+  Variable 3 = Velocity
+  Operator 3 = max abs
+  Variable 4 = Pressure
+  Operator 4 = max
+{% for w in walls %}
+  Variable {{ w.col }} = Flow Solution Loads 1
+  Operator {{ w.col }} = boundary sum
+  Mask Name {{ w.col }} = wall{{ w.k }}
+  Variable {{ w.col + 1 }} = Flow Solution Loads 2
+  Operator {{ w.col + 1 }} = boundary sum
+  Mask Name {{ w.col + 1 }} = wall{{ w.k }}
+  Variable {{ w.col + 2 }} = Flow Solution Loads 3
+  Operator {{ w.col + 2 }} = boundary sum
+  Mask Name {{ w.col + 2 }} = wall{{ w.k }}
+{% endfor %}
+{% for s in supports %}
+  Variable {{ s.col }} = Displacement Loads 1
+  Operator {{ s.col }} = boundary sum
+  Mask Name {{ s.col }} = support{{ s.k }}
+  Variable {{ s.col + 1 }} = Displacement Loads 2
+  Operator {{ s.col + 1 }} = boundary sum
+  Mask Name {{ s.col + 1 }} = support{{ s.k }}
+  Variable {{ s.col + 2 }} = Displacement Loads 3
+  Operator {{ s.col + 2 }} = boundary sum
+  Mask Name {{ s.col + 2 }} = support{{ s.k }}
+{% endfor %}
+End
+
+{% for b in bodies %}
+Material {{ b.id }}
+  Name = "{{ b.name }}"
+{% if b.fluid %}
+  Density = Real {{ fluid.density | sci }}
+  Viscosity = Real {{ fluid.viscosity | sci }}
+  Youngs Modulus = Real 1.0
+  Poisson Ratio = Real 0.3
+{% else %}
+  Density = Real {{ b.density | sci }}
+  Youngs Modulus = Real {{ b.E | sci }}
+  Poisson Ratio = Real {{ b.nu | sci }}
+{% endif %}
+End
+
+{% endfor %}
+Initial Condition 1
+  Velocity 1 = Real {{ initial_velocity.0 | sci }}
+  Velocity 2 = Real {{ initial_velocity.1 | sci }}
+  Velocity 3 = Real {{ initial_velocity.2 | sci }}
+  Pressure = Real 0.0
+  Displacement 1 = Real 0.0
+  Displacement 2 = Real 0.0
+  Displacement 3 = Real 0.0
+End
+
+{% for w in walls %}
+Boundary Condition {{ w.bc }}
+  Name = "{{ w.name }}"
+  Target Boundaries(1) = {{ w.id }}
+  wall{{ w.k }} = Logical True
+  Save Scalars = True
+  Velocity 1 = Real 0.0
+  Velocity 2 = Real 0.0
+  Velocity 3 = Real 0.0
+{% if w.flexible %}
+  FSI BC = Logical True
+  Mesh Update 1 = Equals Displacement 1
+  Mesh Update 2 = Equals Displacement 2
+  Mesh Update 3 = Equals Displacement 3
+{% elif w.motion %}
+  Velocity {{ w.motion.axis1 }} = Equals "Mesh Velocity {{ w.motion.axis1 }}"
+{% for r in w.motion.rows %}
+{% if r.moving %}
+  Mesh Update {{ r.ax }} = Variable Time
+    Real MATC "{{ w.motion.expr }}"
+{% else %}
+  Mesh Update {{ r.ax }} = Real 0.0
+{% endif %}
+{% endfor %}
+{% else %}
+  Mesh Update 1 = Real 0.0
+  Mesh Update 2 = Real 0.0
+  Mesh Update 3 = Real 0.0
+{% endif %}
+End
+
+{% endfor %}
+{% for fc in faces %}
+Boundary Condition {{ fc.bc }}
+  Name = "{{ fc.name }}"
+  Target Boundaries(1) = {{ fc.id }}
+{% if fc.kind == "inlet" %}
+  Velocity 1 = Real {{ fc.velocity.0 | sci }}
+  Velocity 2 = Real {{ fc.velocity.1 | sci }}
+  Velocity 3 = Real {{ fc.velocity.2 | sci }}
+  Mesh Update 1 = Real 0.0
+  Mesh Update 2 = Real 0.0
+  Mesh Update 3 = Real 0.0
+{% elif fc.kind == "piston" %}
+  Velocity {{ fc.motion.axis1 }} = Equals "Mesh Velocity {{ fc.motion.axis1 }}"
+{% for r in fc.motion.rows %}
+{% if r.moving %}
+  Mesh Update {{ r.ax }} = Variable Time
+    Real MATC "{{ fc.motion.expr }}"
+{% else %}
+  Velocity {{ r.ax }} = Real 0.0
+  Mesh Update {{ r.ax }} = Real 0.0
+{% endif %}
+{% endfor %}
+{% elif fc.kind == "outlet" %}
+  Pressure = Real {{ fc.pressure | sci }}
+  Mesh Update 1 = Real 0.0
+  Mesh Update 2 = Real 0.0
+  Mesh Update 3 = Real 0.0
+{% elif fc.kind == "open" %}
+  Pressure = Real {{ fc.pressure | sci }}
+  Mesh Update 1 = Real 0.0
+  Mesh Update 2 = Real 0.0
+  Mesh Update 3 = Real 0.0
+{% elif fc.kind == "slip" %}
+  Velocity {{ fc.axis }} = Real 0.0
+  Mesh Update {{ fc.axis }} = Real 0.0
+{% elif fc.kind == "wall" %}
+  Velocity 1 = Real 0.0
+  Velocity 2 = Real 0.0
+  Velocity 3 = Real 0.0
+  Mesh Update 1 = Real 0.0
+  Mesh Update 2 = Real 0.0
+  Mesh Update 3 = Real 0.0
+{% endif %}
+End
+
+{% endfor %}
+{% for s in supports %}
+Boundary Condition {{ s.bc }}
+  Name = "{{ s.name }}"
+  Target Boundaries(1) = {{ s.id }}
+  support{{ s.k }} = Logical True
+  Save Scalars = True
+  Displacement 1 = Real 0.0
+  Displacement 2 = Real 0.0
+  Displacement 3 = Real 0.0
+  ! A held face the fluid washes is a wall to it, and the mesh stays put there.
+  Velocity 1 = Real 0.0
+  Velocity 2 = Real 0.0
+  Velocity 3 = Real 0.0
+  Mesh Update 1 = Real 0.0
+  Mesh Update 2 = Real 0.0
+  Mesh Update 3 = Real 0.0
+End
+
+{% endfor %}

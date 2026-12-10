@@ -1,0 +1,126 @@
+{# Plates (phase 4′′a): a flat thin body in the x-y plane solved with Elmer's Reissner-Mindlin
+   plate solver (Smitc): a deflection and two rotations per node, a pressure over the plate,
+   edges clamped or simply supported; static or eigenmodes.
+
+   Variables: mesh_dir, output_name, bodies [{id, name, E, nu, density, thickness, pressure}],
+   eigen (null or {count}), solver {max_iterations, tolerance, ss_tolerance, linear_solver},
+   supports [{bc, id, name, fixed [3 bools: deflection, rotation about x, rotation about y]}],
+   append {simulation, solver, material}. #}
+! {{ title }}
+! Written by Pallas14 from plate.sif.jinja on {{ written }}.
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "{{ mesh_dir }}"
+End
+
+Simulation
+  Coordinate System = Cartesian 2D
+  Coordinate Scaling = Real 1.0e-3
+  Simulation Type = Steady State
+  Steady State Max Iterations = 1
+  Output Intervals = 1
+  Max Output Level = 4
+{{ append.simulation }}
+End
+
+{% for b in bodies %}
+Body {{ b.id }}
+  Name = "{{ b.name }}"
+  Target Bodies(1) = {{ b.id }}
+  Equation = 1
+  Material = {{ b.id }}
+  Body Force = {{ b.id }}
+End
+
+{% endfor %}
+Equation 1
+  Active Solvers(1) = 1
+End
+
+Solver 1
+  Equation = Plate Solver
+  Procedure = "Smitc" "SmitcSolver"
+{% if eigen %}
+  Eigen Analysis = True
+  Eigen System Values = {{ eigen.count }}
+  Eigen System Select = Smallest Magnitude
+  Eigen System Convergence Tolerance = 1.0e-9
+{% endif %}
+{% if solver.linear_solver == "direct" %}
+  Linear System Solver = Direct
+  Linear System Direct Method = umfpack
+{% else %}
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  BiCGstabl polynomial degree = 4
+  Linear System Preconditioning = ILU1
+  Linear System Max Iterations = {{ solver.max_iterations }}
+  Linear System Convergence Tolerance = {{ solver.tolerance | sci }}
+  Linear System Abort Not Converged = False
+  Linear System Residual Output = 0
+{% endif %}
+  Nonlinear System Max Iterations = 1
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+{{ append.solver }}
+End
+
+Solver 2
+  Exec Solver = After Simulation
+  Equation = ResultOutput
+  Procedure = "ResultOutputSolve" "ResultOutputSolver"
+  Output File Name = "{{ output_name }}"
+  Output Directory = "."
+  Output Format = vtu
+  Ascii Output = True
+  Save Geometry Ids = True
+{% if eigen %}
+  Eigen Analysis = True
+{% endif %}
+End
+
+Solver 3
+  Exec Solver = After Simulation
+  Equation = SaveScalars
+  Procedure = "SaveData" "SaveScalars"
+  Filename = "scalars.dat"
+{% if eigen %}
+  Save Eigenvalues = True
+{% else %}
+  Variable 1 = Deflection 1
+  Operator 1 = max abs
+{% endif %}
+End
+
+{% for b in bodies %}
+Material {{ b.id }}
+  Name = "{{ b.name }}"
+  Youngs Modulus = Real {{ b.E | sci }}
+  Poisson Ratio = Real {{ b.nu | sci }}
+  Density = Real {{ b.density | sci }}
+  Thickness = Real {{ b.thickness | sci }}
+{{ append.material }}
+End
+
+Body Force {{ b.id }}
+  Name = "{{ b.name }} pressure"
+  Pressure = Real {{ b.pressure | sci }}
+End
+
+{% endfor %}
+{% for s in supports %}
+Boundary Condition {{ s.bc }}
+  Name = "{{ s.name }}"
+  Target Boundaries(1) = {{ s.id }}
+{% if s.fixed.0 %}
+  Deflection 1 = Real 0
+{% endif %}
+{% if s.fixed.1 %}
+  Deflection 2 = Real 0
+{% endif %}
+{% if s.fixed.2 %}
+  Deflection 3 = Real 0
+{% endif %}
+End
+
+{% endfor %}

@@ -1,14 +1,20 @@
 # MyChipAgent-Paper
 
-The public companion repo for a scholarly paper: the experiments and the Windows build of the
-Pallas14 IDE they ran on. The IDE's source lives in a private repo (`MyChipAgent`, one folder
-up on Amir's machine); this repo never holds it.
+The companion repo for a scholarly paper: the experiments, the Windows build of the Pallas14
+IDE they ran on, and a copy of the IDE's source code in `source/`. The IDE is still developed
+in the private repo (`MyChipAgent`, one folder up on Amir's machine); `source/` is a snapshot.
 
 ## Decisions, and why
 
-- **Two repos.** The source repo stays private. This one is public and holds only what a
-  reader needs to check the paper: the run files, the reports, the produced files, the figure
-  scripts and the installer's hash.
+- **Two repos, source copied in (2026-12-10).** The IDE is developed in the private repo. Amir
+  chose to put its source code here too, so readers can see and build what ran. `source/` holds
+  only code: the private repo's tracked files under `IDE/` (no README, probes or `.env`), and the
+  two MIT-licensed MCP servers the build needs under `mcps/` (no docs, tests or examples). It is
+  the private repo's commit `1b00929` (0.1.3). Refresh it only when Amir asks, by copying
+  tracked files again, never notes, docs, trials or the experience case studies. No licence
+  is chosen yet, so do not call it "open source" until Amir picks one.
+- **This repo holds** what a reader needs to check the paper: the run files, the reports, the
+  produced files, the figure scripts, the installer's hash and the source snapshot.
 - **The installer is a GitHub Release asset, not a git file.** It is about 700 MB; git's limit
   is 100 MB per file. `installer/` is ignored and holds local copies only.
 - **Two builds from one source commit.** The research build offers both vendor sign-ins and
@@ -50,6 +56,8 @@ up on Amir's machine); this repo never holds it.
 | `scripts/scrub.mjs`, `scripts/checksum.ps1` | The scrub check, the installer hashes |
 | `results/` | Summaries and figures made from the ledgers |
 | `installer/` | Local copies of the installers (ignored) |
+| `source/` | The IDE's source code (0.1.3, private repo commit `1b00929`) and the two third-party MCP servers it bundles |
+| `docs/paper/latex/`, `docs/paper/build/` | The paper's LaTeX sources; the built PDF |
 
 ## Every session, in this order
 

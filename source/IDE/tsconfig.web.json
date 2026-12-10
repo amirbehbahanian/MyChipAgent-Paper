@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "noEmit": true
+  },
+  "include": ["app/renderer/src/**/*", "app/preload/api.ts", "agent/events.ts", "agent/conversations.ts", "installers/common.ts", "installers/kicad.ts", "installers/kicad-python.ts", "installers/freecad.ts", "installers/freecad-python.ts", "installers/platform.ts", "installers/ngspice.ts", "installers/elmer.ts",
+    "installers/openems.ts", "installers/types.ts", "mcp-servers/kicad/types.ts", "mcp-servers/ngspice/types.ts", "mcp-servers/elmer/types.ts",
+    "mcp-servers/openems/types.ts", "mcp-servers/freecad/process.ts", "settings/types.ts"]
+}

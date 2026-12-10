@@ -1,0 +1,155 @@
+{# Shells (phase 4′′a): thin bodies as a surface mesh in 3D solved with Elmer's ShellSolver
+   (Reissner-Naghdi), each with its thickness, under a pressure along the director and forces
+   on named edges; static, or eigenmodes. The director per node is written beside the mesh by
+   the server from the mesh's own surface normals (mesh.director).
+
+   Variables: mesh_dir, output_name, bodies [{id, name, E, nu, density, thickness, pressure}],
+   eigen (null or {count}), large_deflection (bool), solver {nonlinear_iterations,
+   nonlinear_tolerance, ss_tolerance, max_iterations, tolerance, linear_solver}, supports [{bc, id,
+   name, fixed [6 bools]}], loads [{bc, id, name, force [fx,fy,fz] total newtons on the edge}],
+   append {simulation, solver, material}. #}
+! {{ title }}
+! Written by Pallas14 from shell.sif.jinja on {{ written }}.
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "{{ mesh_dir }}"
+End
+
+Simulation
+  Coordinate System = Cartesian 3D
+  Coordinate Scaling = Real 1.0e-3
+  Simulation Type = Steady State
+  Steady State Max Iterations = 1
+  Output Intervals = 1
+  Max Output Level = 4
+{{ append.simulation }}
+End
+
+{% for b in bodies %}
+Body {{ b.id }}
+  Name = "{{ b.name }}"
+  Target Bodies(1) = {{ b.id }}
+  Equation = 1
+  Material = {{ b.id }}
+  Body Force = {{ b.id }}
+End
+
+{% endfor %}
+Equation 1
+  Active Solvers(1) = 1
+End
+
+Solver 1
+  Equation = "Shell equations"
+  Procedure = "ShellSolver" "ShellSolver"
+{% if large_deflection %}
+  Large Deflection = True
+{% else %}
+  Large Deflection = False
+{% endif %}
+{% if eigen %}
+  Eigen Analysis = True
+  Eigen System Values = {{ eigen.count }}
+  Eigen System Select = Smallest Magnitude
+  Eigen System Convergence Tolerance = 1.0e-9
+{% endif %}
+{% if solver.linear_solver == "direct" %}
+  Linear System Solver = Direct
+  Linear System Direct Method = umfpack
+{% else %}
+  Linear System Solver = Iterative
+  Linear System Iterative Method = GCR
+  Linear System GCR Restart = 100
+  Linear System Preconditioning = ILU2
+  Linear System Max Iterations = {{ solver.max_iterations }}
+  Linear System Convergence Tolerance = {{ solver.tolerance | sci }}
+  Linear System Abort Not Converged = False
+  Linear System Residual Output = 0
+{% endif %}
+  Nonlinear System Max Iterations = {{ solver.nonlinear_iterations }}
+  Nonlinear System Convergence Tolerance = {{ solver.nonlinear_tolerance | sci }}
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+{{ append.solver }}
+End
+
+Solver 2
+  Exec Solver = After Simulation
+  Equation = ResultOutput
+  Procedure = "ResultOutputSolve" "ResultOutputSolver"
+  Output File Name = "{{ output_name }}"
+  Output Directory = "."
+  Output Format = vtu
+  Ascii Output = True
+  Save Geometry Ids = True
+{% if eigen %}
+  Eigen Analysis = True
+{% endif %}
+End
+
+Solver 3
+  Exec Solver = After Simulation
+  Equation = SaveScalars
+  Procedure = "SaveData" "SaveScalars"
+  Filename = "scalars.dat"
+{% if eigen %}
+  Save Eigenvalues = True
+{% else %}
+  Variable 1 = U
+  Operator 1 = max abs
+  Variable 2 = U 3
+  Operator 2 = max abs
+{% endif %}
+End
+
+{% for b in bodies %}
+Material {{ b.id }}
+  Name = "{{ b.name }}"
+  Youngs Modulus = Real {{ b.E | sci }}
+  Poisson Ratio = Real {{ b.nu | sci }}
+  Density = Real {{ b.density | sci }}
+  Shell Thickness = Real {{ b.thickness | sci }}
+{{ append.material }}
+End
+
+Body Force {{ b.id }}
+  Name = "{{ b.name }} pressure"
+  Normal Pressure = Real {{ b.pressure | sci }}
+End
+
+{% endfor %}
+{% for s in supports %}
+Boundary Condition {{ s.bc }}
+  Name = "{{ s.name }}"
+  Target Boundaries(1) = {{ s.id }}
+{% if s.fixed.0 %}
+  U 1 = Real 0
+{% endif %}
+{% if s.fixed.1 %}
+  U 2 = Real 0
+{% endif %}
+{% if s.fixed.2 %}
+  U 3 = Real 0
+{% endif %}
+{% if s.fixed.3 %}
+  DNU 1 = Real 0
+{% endif %}
+{% if s.fixed.4 %}
+  DNU 2 = Real 0
+{% endif %}
+{% if s.fixed.5 %}
+  DNU 3 = Real 0
+{% endif %}
+End
+
+{% endfor %}
+{% for l in loads %}
+Boundary Condition {{ l.bc }}
+  Name = "{{ l.name }}"
+  Target Boundaries(1) = {{ l.id }}
+  Resultant Force 1 = Real {{ l.force.0 | sci }}
+  Resultant Force 2 = Real {{ l.force.1 | sci }}
+  Resultant Force 3 = Real {{ l.force.2 | sci }}
+End
+
+{% endfor %}

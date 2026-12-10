@@ -1,0 +1,418 @@
+{# Steady (or transient) conduction in several solid bodies meshed as one
+   conformal set (phase 4′): each body its own material and, when it heats, its
+   own volumetric heat source; convection and linearised radiation on the outer
+   surfaces, a warmer still air on the surfaces inside a closed enclosure, and
+   named faces held at a temperature, given a flux, or convecting on their own.
+
+   When the person asked for the fluid to be modelled, one more body is the
+   fluid: the Navier-Stokes solver runs on it (buoyancy through the Boussinesq
+   term, or a stream from an inlet), the heat equation carries its convection,
+   its walls are no-slip, and its exposed faces are inlets, outlets, open faces,
+   far faces at the room temperature or slip faces, as named.
+
+   Rendered by the IDE's Elmer server (jinja.mjs) and run with ElmerSolver in
+   the run's folder. Lengths in the mesh are millimetres; Coordinate Scaling
+   turns them into metres so every value below is SI.
+
+   Variables: mesh_dir, bodies [{id, name, fluid, anisotropic, k, k_inplane,
+   k_through, density, heat_capacity, watts, q_volumetric}], fluid (null or
+   {id, density, viscosity, conductivity, heat_capacity, expansion,
+   reference_C, buoyancy, gravity [gx, gy, gz], initial_velocity [vx, vy, vz]}),
+   transient (null or {dt, steps, bdf_order, start_C}), initial_C, solver
+   {ss_max_iterations, ss_tolerance, flow_nonlinear_iterations,
+   flow_nonlinear_tolerance, flow_relaxation, heat_relaxation,
+   newton_after_iterations, newton_after_tolerance, linear_max_iterations,
+   linear_tolerance, preconditioner, stabilize}, outer {id, h, external_C},
+   inside (null or {id, h, external_C}), walls (null or {id}), faces [{id, bc,
+   name, kind, temperature_C, flux, h, external_C, velocity [vx, vy, vz],
+   axis}], append {simulation, constants, flow_solver, heat_solver,
+   fluid_material}, output_name. #}
+! {{ title }}
+! Written by Pallas14 from thermal3d.sif.jinja on {{ written }}.
+
+Header
+  CHECK KEYWORDS Warn
+  Mesh DB "." "{{ mesh_dir }}"
+  Include Path ""
+  Results Directory ""
+End
+
+Simulation
+  Coordinate System = Cartesian
+  Coordinate Mapping(3) = 1 2 3
+  Coordinate Scaling = Real 1.0e-3
+{% if transient %}
+  Simulation Type = Transient
+  Timestepping Method = BDF
+  BDF Order = {{ transient.bdf_order }}
+  Timestep Intervals = {{ transient.steps }}
+  Timestep Sizes = {{ transient.dt | sci }}
+  Output Intervals = {{ transient.steps }}
+{% else %}
+  Simulation Type = Steady State
+  Output Intervals = 1
+{% endif %}
+  Steady State Max Iterations = {{ solver.ss_max_iterations }}
+  Max Output Level = 4
+{# Elmer's own result file beside the mesh, so a later structural run (phase 4′′) can have Elmer map this
+   temperature field onto its mesh with Mesh2MeshSolver; the server never interpolates it. #}
+  Output File = "thermal.result"
+{{ append.simulation }}
+End
+
+Constants
+  Stefan Boltzmann = 5.670374419e-8
+{% if fluid %}
+  Gravity(4) = {{ fluid.gravity_dir | join(" ") }} 9.81
+{% endif %}
+{{ append.constants }}
+End
+
+{% for b in bodies %}
+Body {{ b.id }}
+  Name = "{{ b.name }}"
+  Target Bodies(1) = {{ b.id }}
+{% if b.fluid %}
+  Equation = 2
+{% elif b.joule %}
+  Equation = {{ joule.equation }}
+{% elif b.phase_change %}
+  Equation = {{ phase.equation }}
+{% else %}
+  Equation = 1
+{% endif %}
+  Material = {{ b.id }}
+{% if b.fluid %}
+{% if fluid.buoyancy %}
+  Body Force = {{ b.id }}
+{% endif %}
+{% elif b.joule %}
+  Body Force = {{ b.id }}
+{% elif b.watts > 0 or b.heat_map %}
+  Body Force = {{ b.id }}
+{% endif %}
+  Initial Condition = 1
+End
+
+{% endfor %}
+Equation 1
+  Name = "heat in a solid"
+{% if heat_map and fluid %}
+  Active Solvers(2) = 2 {{ heat_map.solver }}
+{% elif heat_map %}
+  Active Solvers(2) = 1 {{ heat_map.solver }}
+{% elif fluid %}
+  Active Solvers(1) = 2
+{% else %}
+  Active Solvers(1) = 1
+{% endif %}
+End
+
+{% if phase %}
+Equation {{ phase.equation }}
+  Name = "heat with melting or solidification"
+{% if fluid %}
+  Active Solvers(1) = 2
+{% else %}
+  Active Solvers(1) = 1
+{% endif %}
+  Phase Change Model = Spatial 2
+  Check Latent Heat Release = True
+End
+
+{% endif %}
+{% if joule %}
+Equation {{ joule.equation }}
+  Name = "heat and current in a conductor"
+{% if fluid %}
+  Active Solvers(2) = 2 {{ joule.solver }}
+{% else %}
+  Active Solvers(2) = 1 {{ joule.solver }}
+{% endif %}
+End
+
+Solver {{ joule.solver }}
+  Exec Solver = Before Simulation
+  Equation = Static Current
+  Procedure = "StatCurrentSolve" "StatCurrentSolver"
+  Variable = Potential
+  Calculate Joule Heating = True
+  Calculate Volume Current = True
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  Linear System Max Iterations = 2000
+  Linear System Convergence Tolerance = 1.0e-10
+  Linear System Preconditioning = ILU1
+  Linear System Residual Output = 0
+  Steady State Convergence Tolerance = 1.0e-6
+End
+
+{% endif %}
+{% if fluid %}
+Equation 2
+  Name = "flow and heat in the fluid"
+  Active Solvers(2) = 1 2
+  Convection = Computed
+End
+
+Solver 1
+  Equation = Navier-Stokes
+  Procedure = "FlowSolve" "FlowSolver"
+  Variable = Flow Solution[Velocity:3 Pressure:1]
+{% if solver.stabilize %}
+  Stabilize = True
+{% else %}
+  Bubbles = True
+{% endif %}
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+  Nonlinear System Convergence Tolerance = {{ solver.flow_nonlinear_tolerance | sci }}
+  Nonlinear System Max Iterations = {{ solver.flow_nonlinear_iterations }}
+  Nonlinear System Newton After Iterations = {{ solver.newton_after_iterations }}
+  Nonlinear System Newton After Tolerance = {{ solver.newton_after_tolerance | sci }}
+  Nonlinear System Relaxation Factor = {{ solver.flow_relaxation }}
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  BiCGstabl polynomial degree = 4
+  Linear System Max Iterations = {{ solver.linear_max_iterations }}
+  Linear System Convergence Tolerance = {{ solver.linear_tolerance | sci }}
+  Linear System Preconditioning = {{ solver.preconditioner }}
+  Linear System Abort Not Converged = False
+  Linear System Residual Output = 0
+{{ append.flow_solver }}
+End
+
+Solver 2
+{% else %}
+Solver 1
+{% endif %}
+  Equation = Heat Equation
+  Procedure = "HeatSolve" "HeatSolver"
+  Variable = Temperature
+{% if fluid %}
+  Stabilize = True
+{% endif %}
+  Steady State Convergence Tolerance = {{ solver.ss_tolerance | sci }}
+{% if phase %}
+{# The enthalpy phase-change model makes the heat equation nonlinear: iterate it, with the relaxation the Stefan spike needed. #}
+  Nonlinear System Max Iterations = 100
+  Nonlinear System Convergence Tolerance = 1.0e-5
+  Nonlinear System Newton After Iterations = 3
+  Nonlinear System Newton After Tolerance = 1.0e-2
+  Nonlinear System Relaxation Factor = 0.5
+{% else %}
+  Nonlinear System Max Iterations = 1
+  Nonlinear System Convergence Tolerance = 1.0e-8
+  Nonlinear System Relaxation Factor = {{ solver.heat_relaxation }}
+{% endif %}
+  Linear System Solver = Iterative
+  Linear System Iterative Method = BiCGStabl
+  BiCGstabl polynomial degree = 2
+  Linear System Max Iterations = {{ max_iterations }}
+  Linear System Convergence Tolerance = {{ tolerance | sci }}
+  Linear System Preconditioning = ILU1
+  Linear System Abort Not Converged = True
+  Linear System Residual Output = 0
+{{ append.heat_solver }}
+End
+
+{% if fluid %}
+Solver 3
+{% else %}
+Solver 2
+{% endif %}
+  Exec Solver = After Simulation
+  Equation = ResultOutput
+  Procedure = "ResultOutputSolve" "ResultOutputSolver"
+  Output File Name = "{{ output_name }}"
+  Output Directory = "."
+  Output Format = vtu
+  Ascii Output = True
+  Save Geometry Ids = True
+End
+
+{% if fluid %}
+Solver 4
+{% else %}
+Solver 3
+{% endif %}
+  Exec Solver = After Timestep
+  Equation = SaveScalars
+  Procedure = "SaveData" "SaveScalars"
+  Filename = "scalars.dat"
+  Variable 1 = Temperature
+  Operator 1 = max
+  Variable 2 = Temperature
+  Operator 2 = min
+  Variable 3 = Temperature
+  Operator 3 = mean
+{# The solver's own integrals over every boundary condition below (each carries Save Scalars = True): the
+   temperature integral and the area give each face's mean, the diffusive flux gives the heat conducted through it
+   (negative leaving the body behind it). The numbering must stay contiguous: Elmer stops reading at the first gap. #}
+  Variable 4 = Temperature
+  Operator 4 = boundary int
+  Variable 5 = Temperature
+  Operator 5 = area
+  Variable 6 = Temperature
+  Operator 6 = diffusive flux
+  Coefficient 6 = Heat Conductivity
+End
+
+{% for b in bodies %}
+Material {{ b.id }}
+  Name = "{{ b.name }}"
+{% if b.fluid %}
+  Density = {{ fluid.density | sci }}
+  Viscosity = {{ fluid.viscosity | sci }}
+  Heat Conductivity = {{ fluid.conductivity | sci }}
+  Heat Capacity = {{ fluid.heat_capacity | sci }}
+  Heat Expansion Coefficient = {{ fluid.expansion | sci }}
+  Reference Temperature = {{ fluid.reference_C | sci }}
+{{ append.fluid_material }}
+{% elif b.anisotropic %}
+  Heat Conductivity(3,3) = Real {{ b.k_inplane | sci }} 0.0 0.0 \
+                                0.0 {{ b.k_inplane | sci }} 0.0 \
+                                0.0 0.0 {{ b.k_through | sci }}
+  Density = {{ b.density | sci }}
+  Heat Capacity = {{ b.heat_capacity | sci }}
+{% elif b.phase_change %}
+  Heat Conductivity = Real {{ b.k | sci }}
+  Density = {{ b.density | sci }}
+  Enthalpy = Variable Temperature
+    Real
+      -273.0 {{ b.phase_change.h_cold | sci }}
+      {{ b.phase_change.t1 | sci }} {{ b.phase_change.h1 | sci }}
+      {{ b.phase_change.t2 | sci }} {{ b.phase_change.h2 | sci }}
+      3000.0 {{ b.phase_change.h_hot | sci }}
+    End
+  Phase Change Intervals(2,1) = Real {{ b.phase_change.t1 | sci }} {{ b.phase_change.t2 | sci }}
+{% else %}
+  Heat Conductivity = Real {{ b.k | sci }}
+  Density = {{ b.density | sci }}
+  Heat Capacity = {{ b.heat_capacity | sci }}
+{% endif %}
+{% if b.joule %}
+  Electric Conductivity = Real {{ b.electric_conductivity | sci }}
+{% endif %}
+End
+
+{% endfor %}
+{% for b in bodies %}
+{% if b.fluid %}
+{% if fluid.buoyancy %}
+Body Force {{ b.id }}
+  Name = "buoyancy"
+  Boussinesq = True
+End
+
+{% endif %}
+{% elif b.joule %}
+Body Force {{ b.id }}
+  Name = "{{ b.name }} Joule heat"
+  Joule Heat = Logical True
+{% if b.watts > 0 %}
+  Volumetric Heat Source = Real {{ b.q_volumetric | sci }}
+{% endif %}
+End
+
+{% elif b.watts > 0 or b.heat_map %}
+Body Force {{ b.id }}
+  Name = "{{ b.name }} heat"
+{% if b.watts > 0 %}
+  Volumetric Heat Source = Real {{ b.q_volumetric | sci }}
+{% endif %}
+{% if b.heat_map %}
+{# The field run's absorption field, mapped onto this mesh by the solver below; Elmer's Heat Source is per unit mass, so it multiplies by this body's density itself. #}
+  Heat Source = Equals {{ heat_map.variable }}
+{% endif %}
+End
+
+{% endif %}
+{% endfor %}
+{% if heat_map %}
+! Elmer maps the field run's absorption field (W/kg) from that run's grid and result file onto this mesh.
+Solver {{ heat_map.solver }}
+  Exec Solver = Before all
+  Equation = "heat source from the field run"
+  Procedure = "Mesh2MeshSolver" "Mesh2MeshSolver"
+  Variable = {{ heat_map.variable }}
+  Mesh = "{{ heat_map.mesh_rel }}"
+  Restart File = File "{{ heat_map.result_file }}"
+  Restart Error Continue = Logical True
+  Target Mesh Solver Index = Integer 1
+  Variable 1 = {{ heat_map.variable }}
+End
+{% endif %}
+Initial Condition 1
+  Temperature = {{ initial_C | sci }}
+{% if fluid %}
+  Velocity 1 = {{ fluid.initial_velocity.0 | sci }}
+  Velocity 2 = {{ fluid.initial_velocity.1 | sci }}
+  Velocity 3 = {{ fluid.initial_velocity.2 | sci }}
+  Pressure = 0.0
+{% endif %}
+End
+
+! The solid skin: convection and linearised radiation to the surrounding air.
+Boundary Condition 1
+  Name = "outer"
+  Target Boundaries(1) = {{ outer.id }}
+  Save Scalars = True
+  Heat Transfer Coefficient = {{ outer.h | sci }}
+  External Temperature = {{ outer.external_C | sci }}
+End
+
+{% if inside %}
+! The surfaces inside the enclosure: still, warmer air.
+Boundary Condition {{ inside.bc }}
+  Name = "inside the enclosure"
+  Target Boundaries(1) = {{ inside.id }}
+  Save Scalars = True
+  Heat Transfer Coefficient = {{ inside.h | sci }}
+  External Temperature = {{ inside.external_C | sci }}
+End
+
+{% endif %}
+{% if walls %}
+! Where the fluid touches a solid: no slip; the temperature is continuous.
+Boundary Condition {{ walls.bc }}
+  Name = "fluid walls"
+  Target Boundaries(1) = {{ walls.id }}
+  Save Scalars = True
+  Velocity 1 = 0.0
+  Velocity 2 = 0.0
+  Velocity 3 = 0.0
+End
+
+{% endif %}
+{% for fc in faces %}
+Boundary Condition {{ fc.bc }}
+  Name = "{{ fc.name }}"
+  Target Boundaries(1) = {{ fc.id }}
+  Save Scalars = True
+{% if fc.kind == "fixed" %}
+  Temperature = {{ fc.temperature_C | sci }}
+{% elif fc.kind == "flux" %}
+  Heat Flux = {{ fc.flux | sci }}
+{% elif fc.kind == "convection" %}
+  Heat Transfer Coefficient = {{ fc.h | sci }}
+  External Temperature = {{ fc.external_C | sci }}
+{% elif fc.kind == "inlet" %}
+  Velocity 1 = {{ fc.velocity.0 | sci }}
+  Velocity 2 = {{ fc.velocity.1 | sci }}
+  Velocity 3 = {{ fc.velocity.2 | sci }}
+  Temperature = {{ fc.temperature_C | sci }}
+{% elif fc.kind == "outlet" %}
+  Pressure = 0.0
+{% elif fc.kind == "open" %}
+  Pressure = 0.0
+{% elif fc.kind == "far" %}
+  Pressure = 0.0
+  Temperature = {{ fc.temperature_C | sci }}
+{% elif fc.kind == "slip" %}
+  Velocity {{ fc.axis }} = 0.0
+{% elif fc.kind == "potential" %}
+  Potential = Real {{ fc.volts | sci }}
+{% endif %}
+End
+
+{% endfor %}
