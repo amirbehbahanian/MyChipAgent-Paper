@@ -1,0 +1,204 @@
+% Methods. Sources: docs/plan-experiment-1.md and docs/plan-experiment-2.md (the plans, written
+% before the first run), experiments/exp1/prompts.md, experiments/exp2/tasks.json, and the
+% scripts under scripts/.
+
+\subsection*{The Pallas14 environment}
+
+Pallas14 is a desktop application for Windows. It gives an LLM agent five engineering programs,
+each wrapped as an MCP server. KiCad~10 draws schematics and lays out printed circuit
+boards\cite{kicad}; it is reached through an open-source KiCad MCP server with 189 tools. ngspice
+simulates circuits\cite{ngspice}. FreeCAD builds solid models and enclosures and checks that a
+board fits\cite{freecad}. Elmer solves thermal and structural problems by the finite element
+method\cite{malinen2013elmer}. openEMS solves electromagnetic problems by the finite-difference
+time-domain method\cite{liebig2013openems}. Gmsh meshes the solids that pass between
+programs\cite{geuzaine2009gmsh}. The ngspice, Elmer and openEMS servers, and part of the FreeCAD
+server, were written for Pallas14. The Elmer and openEMS servers also offer a reference check,
+which runs a case with a known answer and reports the error.
+
+The agent is Claude Opus 5.5 (\texttt{claude-opus-5-5}), reached through the Claude Agent SDK.
+One model was used for every run. A system prompt describes each program, the order of a full
+design and the files passed between programs. For the experiments, the application ran without
+its window: \texttt{Pallas14.exe --run <file>} sends one request through the same back end that
+the window uses, with the same prompt, tools and saved conversation. The agent could not ask
+questions, because nobody could answer. Every prompt told it to make reasonable assumptions,
+list them and carry on.
+
+\subsection*{MCP experience}
+
+Each MCP server has its own experience repository, a folder outside any project. It holds three
+kinds of file. \texttt{PITFALLS.md} lists numbered rules. Each rule gives the evidence first and
+then one sentence that starts with ``Do'' or ``Don't''. \texttt{RUNS.md} is a ledger with one row
+per recorded run: the request, the outcome and a link to the write-up. The folder
+\texttt{runs/} holds one write-up per run, with the request, what was built, the lessons learned
+and a detailed record. Four tools let the agent list, read, write and edit these files, and
+nothing else.
+
+The application adds every rule, and the last ten ledger rows, to the end of the system prompt.
+The agent is told to read the rules of a program before its first call to that program, and to
+read the write-up of any earlier run that looks like the current request. When asked to record a
+run, the agent writes the write-up, adds a ledger row and adds its new rules. Rules are merged,
+not appended. A lesson that sharpens an existing rule rewrites that rule in place and keeps the
+old evidence. Rules must stay general: they describe tool behaviour, ordering and arithmetic, not
+the part numbers or sizes of one board. A run that crosses programs is recorded once in each
+program's repository.
+
+\subsection*{Cross-MCP transfer}
+
+The programs form a small graph, and every edge is a file. The KiCad schematic is exported to an
+ngspice netlist. The routed KiCad board goes to FreeCAD as a STEP solid, for the enclosure and the
+fit check. The same board file goes to openEMS, which models a trace over the board's ground
+pour, and to Elmer, which models the board's heat. The enclosure that FreeCAD saves goes to
+Elmer as well, which measures its size and walls itself. Solids built in FreeCAD reach openEMS
+and Elmer through Gmsh. No file is copied or retyped by hand. A stage is skipped, not failed,
+when its program is missing, when the file it needs was not made, or when the board has nothing
+for it, such as a board with no ground plane for openEMS. A skipped stage must not be filled with
+estimates.
+
+\subsection*{Experiment 1: the bank of board requests}
+
+We built the cases from real boards that people have designed and published. We collected 161
+board projects from public sources: every project listed in the KiCad ``Made with KiCad''
+gallery (67 projects), and featured community projects, starter templates, development boards,
+shields and power modules on the Flux design platform (94 projects). Manufacturer stack-up
+templates and single-part libraries were left out, because they are design presets rather than
+boards. The sources were read on 14 August 2026.
+
+Each project became one request, written the way a person asks for a board in plain words. A
+request states what the board must do, its main parts and interfaces and any fixed size or shape,
+but it leaves the hard engineering choices unstated: packages, layer count, pin assignment,
+decoupling, protection and connectors. The gap between what a request says and what a working
+board needs is what the agent must close. Each request was given a difficulty tag (easy, medium
+or hard) and one of fourteen categories, such as power and battery, motors and motion control, or
+development boards and shields. The name of the original project was kept with each request for
+the record, and it was removed from the text the agent received.
+
+Nineteen requests were excluded before any run, by one rule read from the text: the board needs a
+soldered memory bus, length matching, or controlled impedance on a stated dielectric. The tool
+chain cannot express these features, so such a board would fail in every condition and add only
+ties. This left 142 eligible requests: 51 easy, 66 medium and 25 hard (Fig.~\ref{fig:bank}).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig0-prompt-bank.pdf}
+  \caption{\textbf{The bank of board requests.} The 161 requests by category and difficulty, with
+  the 19 excluded before any run hatched. Each request is based on a published board project.}
+  \label{fig:bank}
+\end{figure}
+
+\subsection*{Experiment 1: choosing the training and test boards}
+
+The training and test boards had to be similar enough for experience to transfer, and the two
+sets had to match in difficulty. We chose them by clustering, with a deterministic script and a
+fixed seed. First, each request was described in three ways. Its text was turned into a sentence
+embedding\cite{reimers2019sbert}. Its engineering features were read from the text with a fixed
+vocabulary: the role of the board, the processor family, the power source and supply voltage, the
+current class, high voltage, isolation, radio, analog front end, the interfaces named, the form
+factor and the layer count. Its hardness was scored from six features: the difficulty tag, the
+number of interfaces, the number of special demands, the current class, the compute class and the
+length of the request.
+
+The similarity of two requests combined the three: 0.3 times the cosine similarity of the
+embeddings, 0.4 times the agreement of the engineering features, and 0.3 times the closeness of the
+hardness scores. The weights were fixed before the script ran and were not tuned on any outcome.
+Average-linkage clustering on this similarity was cut at 20 clusters, and single requests joined
+their nearest cluster, which left 16 clusters of 2 to 42 requests.
+
+Fifteen pairs were then drawn. The pairs were first shared among the difficulty tags in proportion
+to the eligible bank (5 easy, 7 medium and 3 hard), and then among the clusters by how many
+requests of that tag each held. Inside a cluster and tag, the most similar pair was taken first,
+and each request was used once. Two pairs with a similarity of 0.9 or more were skipped as the same
+board described twice. Finally, a seeded coin sent one member of each pair to training and the
+other to testing. The fifteen pairs came from 8 of the 16 clusters, with similarities from 0.74
+to 0.89 (Fig.~\ref{fig:split}). The two sets match in difficulty by construction, and their mean
+hardness scores were 0.347 for training and 0.372 for testing, against about 0.35 for the bank.
+Each test board therefore resembles one training board, so the experiment measures near transfer.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig1-cluster-map.pdf}
+  \caption{\textbf{The training and test boards on a map of the bank.} Each point is one of the 142
+  eligible requests, placed by multidimensional scaling so that similar requests sit close
+  together. A line joins the two members of each pair: a training case (circle) and its test case
+  (square). The number is the pair's, as used for the test runs (pair 9 is runs E09 and B09). The
+  list gives each pair with its similarity. Long lines are an artefact of flattening the
+  similarities into two dimensions.}
+  \label{fig:split}
+\end{figure}
+
+\subsection*{Experiment 1: conditions and runs}
+
+There were three conditions. In \emph{training}, the agent built the fifteen training boards in
+order, starting from an empty repository, and recorded each run at the end. The library grew
+from run to run and was frozen after the last one. In the condition \emph{without experience},
+the KiCad repository was deleted before each run, and the application recreated it empty. In the
+condition \emph{with experience}, the repository was replaced by the frozen library before each
+run. The prompt also gained one sentence telling the agent to read the rules and the matching
+write-ups. That sentence is part of the treatment. The runner hashed the repository before and
+after every test run. No test run changed the library.
+
+Every prompt asked for the whole board: the schematic, the electrical rule check, placement,
+routing, the design rule check and the export of manufacturing files. Each run had a limit of
+5,400 seconds and the application's limit of 200 turns. The two runs of each test board went back
+to back, in a seeded order that alternated which condition came first, so that drift in the
+model or the machine fell on both conditions. All runs used one Windows laptop, one at a time.
+The automatic router was not available on this machine, so the agent routed every board itself.
+
+Training ran on build 0.1.0 of Pallas14. That build cut the rules in the prompt at 24,000
+characters, and the frozen library has 28,646. Before any test run, the limit was raised in
+build 0.1.2, which carries the whole library; nothing else changed. All test runs used 0.1.2. The
+plan fixed one run per test board and condition. After the first pass had been run and analysed,
+a second pass of all thirty test runs was added, with the same build, library and prompts. The
+pooled test below was fixed in the plan before the second pass began.
+
+\subsection*{Experiment 1: acceptance tests}
+
+After each run, a checker outside the agent tested the files the run left, using the KiCad
+command-line tool. The generic mandatory checks were: the project, schematic and board files
+exist; the board has at least three footprints, two nets and one track; the electrical rule
+check reports no errors; the design rule check reports no violations and no unconnected items;
+and the Gerber, drill and schematic files were exported. Task-specific checks came from each
+request, such as a layer count, a fixed outline or a named connector. A run was \emph{full} when
+every mandatory check passed and \emph{partial} when a board existed but at least one mandatory
+check failed. Other outcomes were defined for runs with no board, but none occurred. The checks
+were written before the first run.
+
+\subsection*{Experiment 2: tasks}
+
+Experiment 2 had sixteen tasks, each with pass rules fixed before the runs. Part A tested one
+program at a time against a known answer. A1 built a timer board in KiCad, judged by the checker
+of experiment 1. A2 measured the bandwidth of two RC stages separated by an ideal buffer in
+ngspice. A3 fit-checked a block in a FreeCAD enclosure at two clearances. A4 and A5 ran the
+reference checks of Elmer and openEMS. Part B combined two or three programs along the edges of
+the graph. These tasks used a 12~V to 5~V regulator board with a serial link, or simple solids
+built in FreeCAD: a heated sphere, a rectangular waveguide and an absorbing sphere. The rules
+compared each result with a closed form, such as the microstrip impedance of Hammerstad and
+Jensen\cite{hammerstad1980microstrip}, or with a balance, such as the energy balance of a thermal
+model. Part C sent the regulator board through all five programs. In C2 the board had no ground
+plane, so the agent had to skip openEMS. Every task started with all five repositories empty.
+
+An automatic checker applied each rule to the run's trace and to the result files the programs
+wrote. A second script then read the result files directly, and we compared both against the
+runs by hand. Runs that failed because of the environment were rerun under new names, and the
+first runs were kept. After the first runs, four defects in Pallas14 were found and fixed in build
+0.1.3, and the four tasks they affected were rerun on that build.
+
+\subsection*{Statistical analysis}
+
+The primary outcome was full success. For each test board, we took the share of its runs that
+were full in each condition, and the difference between conditions. We tested these paired
+differences with a two-sided exact Wilcoxon signed-rank test\cite{wilcoxon1945}. Boards with no
+difference were dropped, tied ranks received their mean rank, and the $p$ value was computed by
+listing every assignment of signs. For each pass alone, where each difference is $-1$, $0$ or
+$+1$, we report the exact sign test. The share of checks passed was compared in the same way. As
+an exploratory measure of circular work, we counted tool calls that repeated an earlier call in
+the same run, with the same tool and the same input. All tests were two-sided at the 5\% level.
+
+\subsection*{Records}
+
+Every run left a folder with its prompt, the report the application wrote, the full trace of the
+agent's messages and tool calls, the checker's result and the files the agent made. A ledger
+holds one row per run, with the outcome, the checks, the number of tool calls and errors, the
+time, the tokens and the cost the vendor reported, and the hashes of the prompt, the trace and
+the experience repository before and after the run. Home-folder paths were removed from every
+file before release. Each change to the plan after the first run is listed, with its date and
+reason, in the plan documents of the companion repository.

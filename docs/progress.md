@@ -282,3 +282,38 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   `scripts/exp1/summarise-repeat.mjs` writes `results/exp1-repeat-summary.md` (per pass and
   pooled tests); `summarise.mjs` now limits its paired table to the first pass and says so.
   0.1.3 reinstalled afterwards (exe hash `cc05896b`).
+- **2026-12-10** The paper started in `docs/paper/` (sources in `latex/`, the built PDF in
+  `build/`; MiKTeX, `latexmk`). Introduction, Results and Discussion written; the other sections
+  have headings only. New exploratory measure of circular work, not in the plan:
+  `scripts/exp1/loops.mjs` writes `results/exp1-loops.md` (repeated identical tool calls per run;
+  experience cut tool calls in 12 of 15 cases, p = 0.03, but not exact repeats, p = 0.48).
+  Figure e1-3's caption corrected to say the 30 test runs with experience read the library.
+  Methods written. The figure scripts take `--paper`, which draws the same figures without the
+  title and caption text into `results/figures/paper/`; the paper uses those.
+- **2026-12-10** All figures redrawn in the IDE's colours on a light page (Amir's choice): one
+  shared module, `scripts/figures/theme.py` (indigo for training, amber for without experience,
+  green for with experience, red for failures, navy text), used by `exp1_results.py`,
+  `exp2_figures.py` and `scripts/exp1/figures.py`. Every figure is now also saved as a vector PDF;
+  the paper uses the PDFs, so nothing pixelates. With `--paper` the figures are drawn close to the
+  paper's text width (PNG at 600 dpi), so their text prints at about 7 to 8 pt.
+- **2026-12-10** One colour rule for every figure, after Amir noticed mixed schemes: deep indigo
+  (the IDE's `--indigo`) for with experience and for pass; slate grey for without experience;
+  light indigo for training and for a pass after the 0.1.3 fixes; red for fail only. Set in
+  `scripts/figures/theme.py`; this replaces the amber and green of the entry above.
+- **2026-12-10** The paper's Results now show both ideas with evidence. Experiment 1: a figure of
+  the library rules the runs cited (`e1-6-rules-cited`; all 30 runs with experience cited rules,
+  9.1 on average, none of the 30 without), and KiCad renders of the cubesat board with and without
+  experience (E15 full; B15 one starved thermal). Experiment 2: a step-by-step account of C1 with a
+  four-panel figure (board render, the agent's plan, Elmer, openEMS; cut from the run's own render
+  and IDE views by `scripts/figures/crops.py`), a figure of tool calls per program for every
+  multi-program task and C1 call by call (`e2-7-multi-tool`), and the free-air against enclosure
+  heat maps (`e2-6`). Overlaps removed: four separated rows in e1-1, a swarm instead of jitter in
+  e1-2, the e2-4 legend moved below, stacked stage labels in e2-7. The Discussion adds rule R27
+  (the library knew the connectivity blind spot) and the low cost of each hand-off.
+- **2026-12-10** Methods now explain the dataset and the split. The bank's origin comes from the
+  private repo's `docs/board_ideas/initial-prompts.md`: 161 public board projects collected by
+  Amir (67 from KiCad's "Made with KiCad" gallery, 94 from Flux), read 2026-08-14, each turned
+  into a plain request that leaves the hard choices unstated. New figure `fig0-prompt-bank`
+  (category, difficulty, excluded); `fig1-cluster-map` redrawn for the paper (pairs numbered as
+  their test runs, a list of the pairs beside the map; the cluster shading was tried and dropped
+  because the 2-D map overlaps the clusters). `scripts/exp1/figures.py` now sets `theme.PAPER`.

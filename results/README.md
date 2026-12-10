@@ -41,6 +41,7 @@ table for a reader.
 | `exp2-review.md`, `exp2-review.json` | The 16 tasks of experiment 2, each rule re-derived from the tools' own result files. 12 of 16 pass; agrees with the checker on all 16 | `node scripts/review/exp2-review.mjs` |
 | `exp1-summary.md`, `exp1-runs.csv`, `exp2-summary.md`, `exp2-runs.csv` | The ledgers summarised | `node scripts/exp1/summarise.mjs`, `node scripts/exp2/summarise.mjs` |
 | `exp1-repeat-summary.md` | Experiment 1 test runs over both passes: per pass and pooled, with the planned Wilcoxon test | `node scripts/exp1/summarise-repeat.mjs` |
+| `exp1-loops.md`, `exp1-loops.csv` | Exploratory, not in the plan: repeated identical tool calls, tool calls and errors per test run, paired by case | `node scripts/exp1/loops.mjs` |
 
 ## Figures of the results
 
@@ -54,6 +55,12 @@ training blue, without experience orange, with experience green; pass green, fai
 | `e1-3-library-growth` | Rules and characters in the experience library after each training run, and each run's outcome | `experiments/exp1/library/after-T*` |
 | `e1-4-failure-kinds` | Which mandatory checks the partial boards failed, per condition, as a share of runs | ledger |
 | `e1-5-cost-paired` | Minutes and dollars with against without experience, case by case, mean of both passes | ledger |
+| `fig0-prompt-bank` | The 161 requests by category and difficulty, with the 19 excluded | `experiments/exp1/cases.json` |
+| `e1-6-rules-cited` | The library rules cited by the runs with experience, with the control (none in the runs without) | traces |
+| `e2-7-multi-tool` | Tool calls per program in each multi-program task; the C1 run call by call with its stage markers | traces |
+| `paper/crop-*.png` | Panels cut from the board renders and IDE screenshots for the paper (`scripts/figures/crops.py`) | renders, screenshots |
+
+`results/figures/paper/` holds the same figures without the title and caption text drawn in the image, sized for the paper's text width, as PDF (vector), SVG and 600 dpi PNG (`--paper` on any figure script). All figures use the IDE's colours from `scripts/figures/theme.py`.
 | `e2-1-task-matrix` | The 16 tasks against the five tools, pass, fail, or pass after the 0.1.3 fixes | ledger |
 | `e2-2-accuracy` | Each quantitative result's error against its closed form or balance, with the pre-registered limit | `exp2-review.json` and the tools' result files |
 | `e2-3-ngspice-filter` | A2: ngspice's AC and step response of the buffered RC filter against the closed form | `A2/.../ac.raw`, `tran.raw` |

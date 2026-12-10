@@ -1,0 +1,70 @@
+% Discussion. What the results mean, how they relate to earlier work, and their limits.
+
+The first experiment supports the main part of our hypothesis. An agent that read the
+experience of fifteen earlier boards finished twice as many new boards in full as the same agent
+without it, and the gain held in both passes. The experience was written by the agent itself, in
+plain language, without changes to the model. In this it follows earlier agents that learn from
+reflections, insights or stored workflows rather than from new
+weights\cite{shinn2023reflexion,zhao2024expel,wang2025awm}. The difference is where the memory
+lives. Here it belongs to the tool, not to the agent or the task, and it carried over to boards
+the agent had never built.
+
+The pattern of failures shows how the experience helped. It removed most design rule violations
+and every missing manufacturing file, but it left unconnected pads untouched. These are not
+random. The design rule check that the agent can call reports violations, so the agent can see a
+violation, look up a rule and fix it. The same check does not report unconnected pads, so the
+agent can only check them by hand, and the experience did not change how often that hand check
+failed. The library even held a rule for this blind spot, R27, which warns that zero design rule
+errors is not proof of connectivity, and 13 runs with experience cited it. A rule can tell the agent
+to look, but it cannot replace a check the tool does not make. Experience therefore helped where
+the tool gave the agent a signal to act on. This
+agrees with the finding that models correct their own mistakes poorly without an outside
+signal\cite{huang2024selfcorrect}. It also suggests two complementary ways to improve such
+agents: record what the agent learns, and make the tools report every condition the final test
+will check.
+
+The second part of the hypothesis, about circular work and human help, is only partly supported.
+Runs with experience made fewer tool calls and met fewer tool errors, which points to less trial
+and error. But they repeated earlier calls about as often as runs without experience, so exact
+repetition, the loop reported in other agent studies\cite{liu2024agentbench,yang2024sweagent,cemri2025mast},
+did not fall measurably. The question of human help could not be tested directly. Each run was a
+single request that could not be answered, and no run in either condition ended with a question.
+Instead, runs without experience more often ended with design rule errors they could not clear,
+and several of their final replies asked the reader to fix these before manufacture. A design for this question would let the agent
+ask, and count how often it does.
+
+The second experiment shows that the hand-offs between programs work, and that they are cheap.
+Each hand-off took the agent only a few tool calls, because the receiving server reads the file
+itself; the effort of a design lies in building the board, not in moving it between programs. One request carried a
+regulator from schematic to simulation, board, enclosure, electromagnetic analysis and thermal
+analysis, with no person between the steps. Most earlier engineering agents work inside a single
+tool or a fixed flow\cite{wu2024chateda,lai2025analogcoder,ni2024mechagents}, or rely on an
+engineer to steer the design\cite{blocklove2023chipchat}. The failures in this experiment were of
+two kinds. Some were numerical: a dipole, a waveguide and an absorbing sphere fell outside strict
+limits, and in the sphere task the error passed from openEMS into Elmer. Others were defects of
+the environment itself, which appeared only when the programs ran together and were fixed between
+runs. This matches the finding of MCP benchmarks that real servers expose problems that tests of
+single functions do not\cite{luo2025mcpuniverse,wang2026mcpbench}. End-to-end tasks are therefore
+worth running as tests of the tools, not only of the agent.
+
+The cost of experience is small. The library is carried in the prompt, so the median run cost about
+a tenth more, and the median time rose by three minutes. In exchange, the share of complete boards
+doubled. Because the library is plain text, a person can also read it, correct it or share it
+with another user of the same tool.
+
+The study has clear limits. It used one model, one machine and fifteen test boards, each built
+twice per condition. Single runs varied; eight board and condition pairs changed outcome between
+passes, so one pass is not enough to judge an agent. The test boards were chosen to resemble the
+training boards, so the result shows near transfer only. The training ran on an earlier build of
+the environment than the tests, which differs only in how much of the library fits in the prompt.
+Experience was tested for one program, KiCad; in the second experiment every repository started
+empty, so experience across programs remains untested. Automatic routing was not available on the
+test machine, so every board was routed by the agent, step by step. Finally, the authors built the
+environment. To limit bias, the cases, the conditions, the tests and the analysis were fixed in a
+written plan before the first run, every run was scored by an automatic checker, and every record
+is public.
+
+Future work should follow from these limits. Experience should be built and tested for all five
+programs and for designs that pass between them. Larger and more varied sets of boards, other
+models and repeated runs would show how far the effect reaches. Letting the agent ask questions
+would test whether experience reduces the need for human help, which this study could not measure.

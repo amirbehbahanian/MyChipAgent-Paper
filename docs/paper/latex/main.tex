@@ -1,0 +1,69 @@
+% The paper, laid out in the order of a Scientific Reports article:
+% Abstract, Introduction, Results, Discussion, Methods, then the end matter.
+% Build with MiKTeX from this folder: latexmk   (latexmkrc sends every output to ../build)
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage[super,sort&compress,comma]{natbib}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
+\usepackage{float}
+
+% Figures are read from the repository's results folder: the paper versions, drawn without the
+% title and caption text (scripts/figures/*.py --paper).
+\graphicspath{{../../../results/figures/paper/}}
+
+\onehalfspacing
+\linenumbers
+
+% Working title; to be settled when the results are written.
+\title{Tool experience and cross-tool hand-offs let a language-model agent carry an
+electronic design through five engineering programs}
+\author{Amir Behbahanian \and Kyungjin Moon}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+% To be written last.
+\end{abstract}
+
+\section*{Introduction}
+\input{sections/introduction}
+
+\section*{Results}
+\input{sections/results}
+
+\section*{Discussion}
+\input{sections/discussion}
+
+\section*{Methods}
+\input{sections/methods}
+
+\section*{Data availability}
+% To be written.
+
+\section*{Code availability}
+% To be written.
+
+\bibliographystyle{naturemag}
+% bibtex runs inside ../build, so the path is relative to that folder.
+\bibliography{../latex/references}
+
+\section*{Author contributions}
+% To be written.
+
+\section*{Competing interests}
+% To be written.
+
+\end{document}

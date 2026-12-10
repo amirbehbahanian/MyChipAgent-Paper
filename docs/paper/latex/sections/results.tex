@@ -1,0 +1,307 @@
+% Results. Every number here comes from a file in the companion repository:
+% results/exp1-repeat-summary.md, results/exp1-summary.md, results/exp1-loops.md,
+% results/exp1-review.md, results/exp2-summary.md and results/exp2-review.md.
+
+Both experiments ran on one laptop, with one model (Claude Opus 5.5) acting through the installed
+Pallas14 application. Each run received a single written request and could not ask questions.
+A checker outside the agent scored every run against tests fixed before the first run (Methods).
+
+\subsection*{The agent wrote its own experience library}
+
+In the training phase of experiment 1, the agent built fifteen printed circuit boards in KiCad,
+one after another, from an empty experience repository. After each board it was asked to record
+what it had learned. Fourteen of the fifteen runs did so; the fifteenth hit the 90-minute limit
+before it could write. The rules file grew from 10 rules after the first board to 53 rules after
+the last (Fig.~\ref{fig:library}). The frozen library holds 53 rules in 28,646 characters, plus a
+ledger of the runs and 14 write-ups. Eight of the fifteen training boards passed every mandatory
+check. The library was then frozen and was not changed again.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{e1-3-library-growth.pdf}
+  \caption{\textbf{The experience library grown during training.} Bars give the number of rules
+  in the KiCad rules file after each training run; the grey line gives its size in characters.
+  Filled markers are runs that passed every mandatory check. The dashed line marks the prompt
+  limit of the build used in training (Methods).}
+  \label{fig:library}
+\end{figure}
+
+\subsection*{Experience doubled the number of complete boards}
+
+Fifteen new boards, not seen in training, were each built four times: twice with the frozen
+library and twice with an empty repository. A board counts as \emph{full} when it passes every
+mandatory check, from the electrical rule check to the manufacturing files. With experience, 16
+of 30 runs were full (53\%). Without it, 8 of 30 were full (27\%). The result held in both passes:
+8 of 15 with experience in each pass, against 3 and then 5 of 15 without
+(Table~\ref{tab:exp1}).
+
+For each board we took the share of its runs that were full, with and without experience. The
+share was higher with experience for 8 boards, lower for 1 and equal for 6
+(Fig.~\ref{fig:pairs}). A two-sided exact Wilcoxon signed-rank test on these paired shares, fixed
+in the plan before the second pass, gives $p = 0.035$. The share of individual checks passed
+tells the same story: 96.2\% with experience against 85.9\% without. It was higher with
+experience for 11 of the 13 boards that differed ($p = 0.002$). Neither pass alone reaches
+significance at the 5\% level, because each has only five boards whose outcome differs between
+conditions.
+
+\begin{table}[tbp]
+  \centering
+  \caption{\textbf{Outcomes of the test runs in experiment 1.} Full: every mandatory check passed.
+  Tests compare the two conditions board by board, two-sided.}
+  \label{tab:exp1}
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{Full boards} & \multicolumn{2}{c}{Checks passed} \\
+    & With experience & Without & With experience & Without \\
+    \midrule
+    Pass 1 & 8 of 15 & 3 of 15 & 96.0\% & 87.9\% \\
+    Pass 2 & 8 of 15 & 5 of 15 & 96.4\% & 83.9\% \\
+    Both passes & 16 of 30 & 8 of 30 & 96.2\% & 85.9\% \\
+    \midrule
+    Test, both passes & \multicolumn{2}{c}{Wilcoxon, $p = 0.035$} & \multicolumn{2}{c}{Wilcoxon, $p = 0.002$} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{e1-1-paired-outcomes.pdf}
+  \caption{\textbf{The fifteen test boards, with and without experience.} Each row is one board.
+  The upper pair of markers are the two runs with experience; the lower pair are the two runs
+  without. The horizontal position is the share of checks passed. Filled markers are full runs.
+  Circles are the first pass and diamonds the second.}
+  \label{fig:pairs}
+\end{figure}
+
+Single runs varied. Eight of the thirty board and condition pairs changed outcome between the two
+passes, four in each condition. The gap between conditions, however, did not reverse in any pass.
+
+\subsection*{Experience removed the errors the agent could see}
+
+Figure~\ref{fig:failures} shows which mandatory checks the partial boards failed. Without
+experience, 18 of 30 runs ended with design rule violations, such as holes placed too close
+together or ground pads with too few connections to the copper pour. With experience, 3 of 30 did.
+Without experience, 7 runs also ended without the manufacturing files; with experience, none did. One kind of failure did not change: 14 runs in each condition left at least one pad
+unconnected. The design rule check that the agent calls inside Pallas14 does not report
+unconnected pads, while the final checker does. The agent knew this. By a simple text search, 44 of
+the 60 final replies mention unconnected pads together with this limit or a check made by hand.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{e1-4-failure-kinds.pdf}
+  \caption{\textbf{Why partial boards were partial.} Each bar is the share of runs in a condition
+  that failed a mandatory check; the count is at its end. A run can fail several checks. Training
+  had 15 runs; each test condition had 30.}
+  \label{fig:failures}
+\end{figure}
+
+\subsection*{How the agent used its experience}
+
+The runs with experience did not only have the library; they used it. All 30 of them cited
+library rules by number in their reasoning or replies, on average 9.1 different rules per run
+(Fig.~\ref{fig:rules}). None of the 30 runs without experience cited a rule, which shows that the
+count is not an artefact of part names such as resistor R1. The rules cited most often are about
+procedure, not about any one board. R1 registers KiCad's libraries before any part is placed.
+R5 forces a save after the board is refilled. R2 checks whether the automatic router is
+available and, when it is not, plans the placement for routing by hand. R21 runs the design rule
+check once before the copper pours are added, so that routing errors and pour errors are not
+confused.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{e1-6-rules-cited.pdf}
+  \caption{\textbf{The rules the agent used.} The twelve library rules cited most often by the 30
+  runs with experience, with each rule in short form. A rule counts once per run. None of the 30
+  runs without experience cited any rule.}
+  \label{fig:rules}
+\end{figure}
+
+The cubesat main board shows the difference in a single case (Fig.~\ref{fig:boards}). With
+experience, the agent read the write-up of the most similar training run, a PocketQube satellite
+board, and ran the design rule check before adding the pours, as R21 advises. Its board passed
+all 14 checks. Without experience, the agent placed and routed its own board, but one ground pad was left with too few connections to the copper pour. The word ``starved'',
+which KiCad uses for this error, appears 26 times in that run's trace as the agent tried to clear
+it. The board ended partial, with 13 of 14 checks. The library holds two rules for exactly this
+error, R6 and R7, both learned in training.
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{crop-e15-board.png}\\[2pt]
+    \small (a) With experience (E15): full, 14 of 14 checks
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{crop-b15-board.png}\\[2pt]
+    \small (b) Without experience (B15): partial, 13 of 14 checks
+  \end{minipage}
+  \caption{\textbf{The same cubesat request, built by the agent with and without experience.} Top
+  views rendered by KiCad from the agents' own board files, first pass. The board without
+  experience failed the design rule check on one ground pad with too few connections to the pour
+  (a starved thermal relief), the error that library rules R6 and R7 address.}
+  \label{fig:boards}
+\end{figure}
+
+\subsection*{Effort, circular work and cost}
+
+The runs with experience did less work for a better result. They made fewer tool calls on average
+(399 against 451), fewer for 12 of the 15 boards (Wilcoxon, $p = 0.03$). They also hit fewer tool
+errors (2.0 against 6.1 per run; 9 of the 11 boards that differed, $p = 0.08$). We also counted
+calls that exactly repeated an earlier call, with the same tool and the same input, as a measure of
+circular work. This measure was not in the plan and is exploratory. Such repeats made up 10.7\% of
+calls with experience and 11.7\% without, and the paired difference was not significant
+($p = 0.48$). No run in either condition ended by asking a person a question. The runs with
+experience read the repository between one and four times each.
+
+Time and cost changed little (Fig.~\ref{fig:condition}). The median run took 35 minutes with
+experience and 32 without. The median cost was \$10.82 against \$9.80, because the library is
+carried in the agent's prompt on every turn. Two runs without experience reached the 90-minute
+limit; none with experience did.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{e1-2-by-condition.pdf}
+  \caption{\textbf{Outcome, checks, time and cost by condition.} Training (15 runs), without
+  experience (30 runs) and with experience (30 runs). In the two right panels each dot is one run
+  and the black bar is the median. Runs that reached the time limit reported no cost and are left
+  out of the cost panel.}
+  \label{fig:condition}
+\end{figure}
+
+\subsection*{The five servers work alone and hand designs to each other}
+
+Experiment 2 tested sixteen tasks with pass rules fixed in advance. Five tasks used one server
+each. Nine used two or three servers that pass files between them. Two used all five. Every task
+started with empty experience repositories, so this experiment tests the servers and the
+hand-offs, not experience. Twelve of the sixteen tasks passed (Fig.~\ref{fig:exp2}).
+
+Where a closed-form answer exists, the tools came close to it (Fig.~\ref{fig:accuracy}). The
+ngspice bandwidth of a buffered RC filter was within 0.2\% of theory. Elmer reproduced a heated
+sphere within 1.5\% on a 2~mm mesh and 0.5\% on a 1~mm mesh, and a loaded cantilever within
+2\%. openEMS reproduced the impedance of a coaxial line within 2.7\%. A regulator drawn in KiCad and
+simulated in ngspice gave its 5~V output within 0.003\%. A board trace exported from KiCad to
+openEMS gave an impedance within 13\% of the closed form. Board heat models in Elmer, built from
+KiCad and from a FreeCAD enclosure, balanced their energy exactly.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{e2-1-task-matrix.pdf}
+  \caption{\textbf{The sixteen tasks of experiment 2.} Each row is a task. Dots mark the servers the
+  task uses; lines mark the files passed between them. Light indigo marks tasks that passed after
+  the four defects were fixed; red marks failures. Part A uses one server, part B two or three,
+  part C all five.}
+  \label{fig:exp2}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{e2-2-accuracy.pdf}
+  \caption{\textbf{How close each tool came to the closed-form answer.} Each value is read from the
+  solver's own result file. Black bars mark the limit fixed before the runs. The error bar on B5
+  reflects the tool's 0.01~$^\circ$C rounding of a 0.02~K temperature rise.}
+  \label{fig:accuracy}
+\end{figure}
+
+\subsection*{One request through five programs}
+
+In the main end-to-end task (C1), one request took a 12~V to 5~V regulator board through all five
+programs (Fig.~\ref{fig:c1}). The agent first wrote a plan of ten stages and then worked through
+it in order, marking each stage as it started and finished (Fig.~\ref{fig:multitool}b). It drew the
+schematic in KiCad and passed the electrical rule check. It exported the schematic to an ngspice
+netlist and found the 5~V rail at 4.9999~V. It placed and routed the board by hand, added a ground
+pour on the bottom layer and passed the design rule check with no violations and no unconnected
+pads. It then sent the routed board to FreeCAD, which built a 48 by 38 by 19.5~mm ABS enclosure
+with 2~mm walls and confirmed a clearance of 2.0~mm around the board, against the 1.5~mm required.
+The same board file went to openEMS, which gave the serial trace a characteristic impedance of
+118.5~$\Omega$. Finally, Elmer read both the board and the enclosure file and found the regulator
+at 138.7~$^\circ$C, with the air inside the sealed box at 62.7~$^\circ$C and the energy balance
+closed. All nine pass rules held, and no person touched the files between steps. The run took 9.8
+minutes and cost \$2.53.
+
+The run also shows the agent handling trouble on its own. A dialog blocked FreeCAD's window, so the
+agent built the enclosure with FreeCAD running without a window. It reported that the openEMS
+field had not fully settled at the end of the simulation, rather than hiding it. At the end it
+listed five lessons for the next run, such as raising the openEMS step limit and never quoting a
+thermal result for a sealed box without the rise of the air inside it.
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}[t]{0.43\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{crop-c1-board.png}\\[2pt]
+    \small (a) KiCad: the routed board
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.55\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{crop-c1-plan.png}\\[2pt]
+    \small (b) The agent's plan, each stage with its result
+  \end{minipage}\\[8pt]
+  \begin{minipage}[t]{0.55\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{crop-c1-elmer.png}\\[2pt]
+    \small (c) Elmer: the board's heat inside the FreeCAD enclosure
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.43\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{crop-c1-openems.png}\\[2pt]
+    \small (d) openEMS: the serial trace
+  \end{minipage}
+  \caption{\textbf{One request through five programs (task C1).} (a) The board the agent laid out,
+  rendered by KiCad. (b) The plan the agent wrote and completed, as Pallas14 shows it, with the
+  headline number of each stage: ngspice's 5~V rail, the design rule check, FreeCAD's enclosure
+  and fit check, openEMS's 118.5~$\Omega$ trace and Elmer's 138.7~$^\circ$C hot spot. (c) Elmer's
+  temperature map of the board's top face in the sealed enclosure. (d) openEMS's reflection (S11)
+  and transmission (S21) of the trace up to 2~GHz, in magnitude and phase. Panels (b) to (d) are taken from the
+  application's own views of the run's result files.}
+  \label{fig:c1}
+\end{figure}
+
+Figure~\ref{fig:multitool}a shows how the work divided across programs in every task that used
+more than one. Building and routing the board takes most of the effort: KiCad drew 55 to 77 tool
+calls in each task that routed a board. Each hand-off to another program took only two to six calls,
+because the file passes directly and the receiving server reads it itself. In C1, 71 of the 81
+calls that drove a program went to KiCad, 3 to ngspice, 2 to FreeCAD, 3 to openEMS and 2 to Elmer.
+The longest task, B8 (27 minutes), was long because of the openEMS field solver, not the hand-offs.
+The agent made four field-run calls on the board and its enclosure. An early run failed its power
+check and was set aside, and a later run with a finer mesh closed the balance.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{e2-7-multi-tool.pdf}
+  \caption{\textbf{How the runs across programs went.} (a) For each task with two or more
+  programs, the tool calls split by the program they drove, with the run time; plan and stage
+  calls are left out. (b) The C1 run call by call, coloured by program, with the stage markers the
+  agent set as it went.}
+  \label{fig:multitool}
+\end{figure}
+
+The enclosure matters to the result, which is why the hand-off from FreeCAD to Elmer is worth
+having. The same regulator in free air (B4) peaked at 82.1~$^\circ$C. Inside the enclosure that
+FreeCAD built (B7), it reached 139.5~$^\circ$C, because the still air in the box warmed by 37.7~K
+(Fig.~\ref{fig:thermal}). An agent that analysed the board alone would have missed this.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{e2-6-elmer-board.pdf}
+  \caption{\textbf{The same board in free air and in its enclosure.} Elmer's temperature of the top
+  copper, with 0.7~W in the regulator U1. Left, B4: the board in free air. Right, B7: the board
+  inside the enclosure FreeCAD built, which Elmer measured from FreeCAD's STEP file. Outlines mark
+  the parts. Energy balance 1.00 in both.}
+  \label{fig:thermal}
+\end{figure}
+
+Four tasks failed. In A5, the openEMS half-wave dipole resonated 8.2\% away from theory, against a
+5\% rule; the tool's own check allows 10\%. In B6, openEMS found the cutoff of a rectangular
+waveguide at the right frequency, but the transmission curve never crossed the $-3$~dB level the
+rule asked for. In B9, the power that openEMS found absorbed in a sphere was 54\% above the
+quasi-static answer, and the Elmer heat model built from it lost 10\% of its energy balance. In C2,
+the board had no ground plane, so the agent correctly skipped the electromagnetic analysis.
+Before deciding, however, it called a read-only openEMS tool, which the rule did not allow.
+
+The experiment also exposed four defects in the environment. A heat source was never written into
+the detailed Elmer model, openEMS read a solid body from a STEP file as a hollow shell, a plane
+wave was scaled wrongly, and every tool call was cut off after ten minutes. These were fixed in
+the next build, and three of the affected tasks (A4, B5 and B8) passed when run again. B9 was also run again and
+still failed on accuracy, as reported above. The first, failed runs are kept in the record.
+

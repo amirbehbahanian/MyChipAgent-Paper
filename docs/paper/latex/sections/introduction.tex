@@ -1,0 +1,70 @@
+% Introduction. Five paragraphs: tool use by language models; MCP and software as tools;
+% where these systems fail; the two contributions; the outline of the paper.
+
+Large language models (LLMs) no longer only answer questions. They now act through external
+tools. Early systems taught a model to call a search engine, a calculator or a translator from
+inside its own text\cite{schick2023toolformer}. Others routed each request to an expert
+module\cite{karpas2022mrkl} or let the model browse the web as it wrote\cite{nakano2021webgpt}.
+ReAct then interleaved reasoning with action\cite{yao2023react}. The model plans a step, calls a
+tool, reads the result and revises its plan. This loop is now the common pattern of LLM agents.
+Later work lets the model write a program and hand it to an interpreter\cite{gao2023pal,wang2024codeact},
+or choose among thousands of models and application programming interfaces (APIs)
+\cite{shen2023hugginggpt,qin2024toolllm,patil2024gorilla}. Surveys of the field see tool use as
+the main way to give a model what it lacks on its own, such as exact arithmetic, current facts
+and the ability to act\cite{mialon2023augmented,qin2024toollearning}.
+
+Until recently, each pair of model and tool needed its own interface. The Model Context Protocol
+(MCP), released by Anthropic in late 2024, removes this cost\cite{anthropic2024mcp}. A tool is
+wrapped once as an MCP server. The server lists its functions and their arguments, and any MCP
+client can find and call them. The protocol spread quickly, and its design and security risks
+have been surveyed\cite{hou2025mcp}. New benchmarks run agents against live MCP servers on
+realistic, multi-step tasks\cite{luo2025mcpuniverse,wang2026mcpbench}. At the same time,
+scientific and engineering software has been handed to LLM agents. ChemCrow gives a model
+eighteen chemistry tools\cite{bran2024chemcrow}. Coscientist plans and runs chemical experiments
+on laboratory hardware\cite{boiko2023coscientist}. Software agents edit and test real code bases
+through purpose-built interfaces\cite{jimenez2024swebench,yang2024sweagent}. In hardware design,
+agents drive a chip design flow through generated scripts\cite{wu2024chateda}, design a processor
+through conversation\cite{blocklove2023chipchat}, and design analog circuits checked by a circuit
+simulator\cite{lai2025analogcoder}. In mechanics, agent teams write and run finite element codes
+for elasticity problems\cite{ni2024mechagents}.
+
+These studies also show where tool-using agents fail. In AgentBench, many failed tasks end when
+the agent runs out of turns, often after it has repeated the same output many
+times\cite{liu2024agentbench}. Software agents fall into chains of repeated edits that tend to
+continue once started\cite{yang2024sweagent}. A study of multi-agent systems names step repetition
+and weak checking of results among the main causes of failure\cite{cemri2025mast}. Without an
+outside signal, a model often cannot correct its own mistakes\cite{huang2024selfcorrect}. On live
+MCP servers, the best models finish fewer than half of the tasks. Long chains of calls, large
+tool sets and dependencies between calls are the main obstacles\cite{luo2025mcpuniverse,wang2026mcpbench}.
+In engineering design, the build cycle is often left open or closed by a person. The Chip-Chat
+processor was designed with an engineer steering the model\cite{blocklove2023chipchat}. The chip
+design, analog and mechanics agents each work inside one tool or one fixed
+flow\cite{wu2024chateda,lai2025analogcoder,ni2024mechagents}. A real product, however, passes
+through several programs. A circuit is drawn and simulated, laid out on a board, fitted into an
+enclosure, and checked for heat and for electromagnetic behaviour. Each program has its own file
+formats, conventions and failure modes. Each hand-off between programs is one more place where an
+agent can stop, loop, or ask a person what to do.
+
+This paper makes two contributions toward an agent that carries a design through such a chain on
+its own. The first is \emph{MCP experience}, a memory kept with each MCP server. Each server has an
+experience repository with a ledger of past runs, a file of rules learned from them, and a short
+write-up of each run. The agent reads the repository before its first call to the tool. When
+asked, it records what the run taught it. Earlier work keeps experience with the agent or the
+task, as reflections\cite{shinn2023reflexion}, insights\cite{zhao2024expel}, reusable
+workflows\cite{wang2025awm} or a library of skills\cite{wang2024voyager}. Keeping it with the tool
+means that a lesson about a program, such as a design rule it enforces or a call sequence that
+fails, reaches every later run that uses that program. We hypothesise that an agent with this
+experience completes more designs in full than the same agent without it, with fewer circular
+repairs and fewer requests for human help. The second contribution is \emph{cross-MCP transfer}.
+The servers pass the files of a design directly to each other. A schematic drawn in KiCad is
+simulated in ngspice. The board is fitted into an enclosure in FreeCAD. Its heat and
+electromagnetic behaviour are analysed in Elmer and openEMS. No person moves files or converts
+formats between the steps. Both ideas are built into Pallas14, an integrated development
+environment that runs these five programs as MCP servers for an LLM agent.
+
+The Results section reports two experiments. In the first, an agent builds fifteen boards to fill
+the experience repository. It then builds fifteen boards it has not seen, twice each, with and
+without that experience. The second experiment tests each server alone and the useful groups of
+servers together. The Discussion relates the results to the failures described above. The
+Methods section describes the environment, the experience repository, the hand-offs between
+servers and the design of both experiments.

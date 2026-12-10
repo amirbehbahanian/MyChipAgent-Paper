@@ -21,14 +21,23 @@ from matplotlib.lines import Line2D
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments" / "exp2"
 RUNS = EXP / "runs"
-OUT = ROOT / "results" / "figures"
+import sys
+# --paper: the same figures without the title and caption text drawn in the image, for the paper,
+# whose LaTeX captions carry that text. Written to results/figures/paper/.
+PAPER = "--paper" in sys.argv
+OUT = ROOT / "results" / "figures" / ("paper" if PAPER else "")
 OUT.mkdir(parents=True, exist_ok=True)
 
-SLOTS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
-SURFACE, INK, INK2, INK3, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#8a8984", "#e8e7e3"
-PASS, FAIL, FIXED = SLOTS[2], SLOTS[7], SLOTS[0]
-HEAT = LinearSegmentedColormap.from_list("heat", ["#0d366b", "#2a78d6", "#86b6ef", "#fbe3a1", "#eda100", "#eb6834", "#b3261e"])
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import theme  # the IDE's colours on a light page; shared by every figure script
+theme.PAPER = "--paper" in sys.argv
 
+SLOTS = theme.SLOTS
+SURFACE, INK, INK2, INK3, GRID = theme.SURFACE, theme.INK, theme.INK2, theme.INK3, theme.GRID
+PASS, FAIL, FIXED = theme.PASS, theme.FAIL, theme.FIXED
+HEAT = theme.HEAT
+
+theme.apply()
 mpl.rcParams.update({
     "font.family": "DejaVu Sans",
     "figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "savefig.facecolor": SURFACE,
@@ -42,16 +51,15 @@ mpl.rcParams.update({
 
 
 def header(fig, title, text, top=0.86):
+    if PAPER:
+        return
     fig.suptitle(title, x=0.01, y=0.995, ha="left", va="top", fontsize=13, fontweight="bold")
     fig.text(0.01, 0.94, text, color=INK2, fontsize=9.5, ha="left", va="top", wrap=True)
     fig.subplots_adjust(top=top)
 
 
 def save(fig, name):
-    fig.savefig(OUT / f"{name}.png", dpi=300, bbox_inches="tight")
-    fig.savefig(OUT / f"{name}.svg", bbox_inches="tight")
-    plt.close(fig)
-    print("wrote", name)
+    theme.finish(fig, OUT, name, PAPER)
 
 
 def jload(p):
@@ -113,7 +121,7 @@ def fig_matrix():
         if r["outcome"] == "machine" or (r["run"] in ("A4", "A4r2")):
             continue  # machine failures: sign-in lapse (A4), Elmer not detected at start-up (A4r2)
         by.setdefault(r["run"].split("r")[0] if r["run"][-2:-1] == "r" else r["run"], []).append(r)
-    fig, ax = plt.subplots(figsize=(8.6, 7.2))
+    fig, ax = plt.subplots(figsize=theme.size((8.6, 7.2), (7.8, 6.2)))
     for y, t in enumerate(order):
         rs = by[t]
         first, last = rs[0], rs[-1]
@@ -197,7 +205,7 @@ def fig_accuracy():
         ("B9", "openEMS → Elmer", "heated by the field run, energy balance", abs(b9t - 1) * 100, 2, None),
     ]
     floor = 1e-3
-    fig, ax = plt.subplots(figsize=(9.2, 7.4))
+    fig, ax = plt.subplots(figsize=theme.size((9.2, 7.4), (4.4, 6.0)))
     for y, (task, tool, what, err, lim, unc) in enumerate(items):
         ok = err <= lim
         col = PASS if ok else FAIL
@@ -238,7 +246,7 @@ def fig_filter():
     f3 = math.sqrt(math.sqrt(2) - 1) * fc1
     meas = jload(d / "result.json")
     bw = next(m["value"] for m in meas["ngspice_measurements"] + meas["measurements"] if "3db" in m["name"].lower())
-    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 4.2), gridspec_kw={"width_ratios": [1.35, 1]})
+    fig, (a, b) = plt.subplots(1, 2, figsize=theme.size((11, 4.2), (7.2, 3.2)), gridspec_kw={"width_ratios": [1.35, 1]})
     a.semilogx(f, gt, color=INK3, lw=4, alpha=0.35, label="closed form, two buffered poles")
     a.semilogx(f, g, color=SLOTS[0], label="ngspice AC analysis, v(out)/v(in)")
     a.axhline(-3.0103, color=INK3, lw=0.8, ls=(0, (3, 3)))
@@ -262,7 +270,7 @@ def fig_filter():
 
 # ------------------------------------------------------------------ e2-4 openEMS: the board trace
 def fig_trace():
-    fig, axs = plt.subplots(1, 2, figsize=(11, 4.3))
+    fig, axs = plt.subplots(1, 2, figsize=theme.size((11, 4.3), (7.2, 3.2)))
     for run, p, col in [("B3", RUNS / "B3/workspace/openems/output/b3-tx-long/b3-tx-long.sparams.json", SLOTS[0]), ("C1", RUNS / "C1/workspace/openems/output/regulator-c1/regulator-c1.sparams.json", SLOTS[1])]:
         m = jload(p)
         f = np.array(m["frequencies_Hz"]) / 1e9
@@ -278,8 +286,8 @@ def fig_trace():
     ref = jload(RUNS / "B3/workspace/openems/output/b3-tx-long/b3-tx-long.sparams.json")["line"]["microstrip_reference"]
     axs[1].axhline(134.7, color=INK, lw=1.2, label="closed form 134.7 Ω (Hammerstad–Jensen, zero thickness)")
     axs[1].axhline(ref["z0_ohm"], color=INK3, lw=1.2, ls=(0, (5, 2)), label=f"tool's reference {ref['z0_ohm']:.1f} Ω (with copper thickness)")
-    axs[0].set_xlabel("frequency, GHz"); axs[0].set_ylabel("dB"); axs[0].set_title("S-parameters of the TX trace"); axs[0].grid(alpha=0.6); axs[0].legend(ncol=2)
-    axs[1].set_xlabel("frequency, GHz"); axs[1].set_ylabel("ohms"); axs[1].set_title("Characteristic impedance"); axs[1].grid(alpha=0.6); axs[1].legend(fontsize=7.5, loc="upper right"); axs[1].set_ylim(60, 220)
+    axs[0].set_xlabel("frequency, GHz"); axs[0].set_ylabel("dB"); axs[0].set_title("S-parameters of the TX trace"); axs[0].grid(alpha=0.6); axs[0].legend(ncol=2, loc="lower right")
+    axs[1].set_xlabel("frequency, GHz"); axs[1].set_ylabel("ohms"); axs[1].set_title("Characteristic impedance"); axs[1].grid(alpha=0.6); axs[1].legend(fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=1); axs[1].set_ylim(60, 220)
     header(fig, "B3 and C1, KiCAD → openEMS: the 0.25 mm UART trace over the bottom ground pour",
            "The board the agent routed is cut out around the trace and solved by openEMS through gerber2ems. Shaded: the band the tool "
            "takes the median impedance over (dashed). Both runs are within the 15 % limit; the power check closes in both.", top=0.8)
@@ -287,9 +295,93 @@ def fig_trace():
     save(fig, "e2-4-openems-trace")
 
 
+# ------------------------------------------------------------------ e2-7 how the multi-tool runs went
+FREECAD_VENDOR = {"execute_code", "create_document", "create_object", "edit_object", "delete_object", "get_objects",
+                  "get_object", "get_view", "insert_part_from_library", "get_parts_list", "list_documents", "save_document"}
+PLAN_TOOLS = {"set_plan", "set_stage", "TodoWrite"}
+
+
+def program_of(name):
+    """The program a tool call drives, or None for the plan and experience tools."""
+    if name in PLAN_TOOLS or name.startswith("experience_"):
+        return None
+    for p in ("ngspice", "openems", "elmer", "freecad"):
+        if name.startswith(p + "_"):
+            return p
+    if name in FREECAD_VENDOR:
+        return "freecad"
+    return "kicad"
+
+
+def trace_events(run):
+    return [json.loads(l) for l in (RUNS / run / "trace.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def fig_multitool():
+    progs = ["kicad", "ngspice", "freecad", "openems", "elmer"]
+    latest = {"B5": "B5r1", "B8": "B8r1", "B9": "B9r1"}
+    tasks = ["B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "C1", "C2"]
+    led = {r["run"]: r for r in ledger}
+    fig, (a, b) = plt.subplots(2, 1, figsize=theme.size((10, 7.6), (6.8, 6.6)), gridspec_kw={"height_ratios": [1.6, 1]})
+    # (a) tool calls per program, per task
+    for i, task in enumerate(tasks):
+        run = latest.get(task, task)
+        calls = [program_of(e["call"]["name"]) for e in trace_events(run) if e["type"] == "tool_call"]
+        left = 0
+        for pg in progs:
+            n = sum(c == pg for c in calls)
+            if n:
+                a.barh(i, n, left=left, color=theme.PROGRAM[pg], height=0.64, edgecolor=SURFACE, linewidth=0.8)
+                left += n
+        ok = review[task]["review_pass"]
+        a.text(left + 1.5, i, f"{led[run]['run_ms'] / 60000:.1f} min" + ("" if ok else "  · fail"), va="center", fontsize=8,
+               color=INK2 if ok else theme.FAIL)
+    a.set_yticks(range(len(tasks)), [latest.get(t, t) for t in tasks]); a.invert_yaxis(); a.tick_params(axis="y", length=0)
+    a.set_xlabel("tool calls, by program (plan and stage calls left out)"); a.grid(axis="x"); a.set_xlim(0, 112)
+    a.set_title("(a) Tool calls in each multi-program task", loc="left")
+    a.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=theme.PROGRAM[pg]) for pg in progs],
+             labels=[theme.PROGRAM_NAME[pg] for pg in progs], ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.16), handlelength=1.2)
+    # (b) C1, call by call, with the agent's own stage markers
+    ev = trace_events("C1"); k = 0; stage_at = []
+    for e in ev:
+        if e["type"] != "tool_call":
+            continue
+        nm = e["call"]["name"]
+        if nm == "set_stage" and e["call"]["input"].get("status") == "running":
+            stage_at.append((k, e["call"]["input"]["id"]))
+        pg = program_of(nm)
+        if pg:
+            b.add_patch(plt.Rectangle((k, 0), 0.9, 1, color=theme.PROGRAM[pg], lw=0)); k += 1
+    # Stage labels on stacked levels: each goes on the lowest level whose last label has ended,
+    # with a dashed leader down to the strip, so no two labels can overlap.
+    per_char = 1.15 * k / 81  # label width in call units, measured at this figure's width
+    level_end, levels = [], []
+    for x, sid in stage_at:
+        w = per_char * len(sid) + 1.2
+        lv = next((i for i, e in enumerate(level_end) if e <= x), len(level_end))
+        if lv == len(level_end):
+            level_end.append(0)
+        level_end[lv] = x + w; levels.append(lv)
+    for (x, sid), lv in zip(stage_at, levels):
+        y = 1.18 + 0.36 * lv
+        b.plot([x, x], [0, y - 0.04], color=INK3, lw=0.7, ls=(0, (2, 2)), zorder=1)
+        b.text(x + 0.25, y, sid, fontsize=7.5, color=INK2, va="center", ha="left", zorder=3,
+               bbox=dict(boxstyle="square,pad=0.15", fc=SURFACE, ec="none"))  # hides any leader behind it
+    b.set_xlim(0, k); b.set_ylim(0, 1.18 + 0.36 * max(levels) + 0.25); b.set_yticks([])
+    for s in ("left",):
+        b.spines[s].set_visible(False)
+    b.set_xlabel("tool call number in C1 (the agent's stage markers dashed)")
+    b.set_title("(b) The C1 run through all five programs, call by call", loc="left", pad=4)
+    header(fig, "Experiment 2: how the runs across programs went",
+           "Each bar is one task's run, split by the program each tool call drove. KiCad work dominates every task that builds a board; "
+           "the hand-offs to ngspice, FreeCAD, openEMS and Elmer take a few calls each.", top=0.86)
+    fig.subplots_adjust(hspace=0.55 if PAPER else 0.5)
+    save(fig, "e2-7-multi-tool")
+
+
 # ------------------------------------------------------------------ e2-5 openEMS: the waveguide
 def fig_waveguide():
-    fig, ax = plt.subplots(figsize=(8.5, 4.2))
+    fig, ax = plt.subplots(figsize=theme.size((8.5, 4.2), (6.8, 3.6)))
     for name, col, lab, lw, z in [("wr90-b6-zref", SLOTS[1], "the agent's second run (fixed reference impedance; power check failed)", 1.6, 2), ("wr90-b6", SLOTS[0], "main run (TE10 ports with the guide's own mode impedance); undefined below cutoff", 3.2, 3)]:
         m = jload(RUNS / f"B6/workspace/openems/output/{name}/{name}.field.json")
         f = np.array(m["frequencies_Hz"]) / 1e9
@@ -316,7 +408,7 @@ def fig_thermal():
         a = np.array(r["values"], dtype=float).reshape(r["ny"], r["nx"])
         data.append((run, lab, m, r, a))
     vmin = min(d[4].min() for d in data); vmax = max(d[4].max() for d in data)
-    fig, axs = plt.subplots(1, 2, figsize=(12, 4.6))
+    fig, axs = plt.subplots(1, 2, figsize=theme.size((12, 4.6), (7.4, 3.4)))
     for ax, (run, lab, m, r, a) in zip(axs, data):
         ext = [r["x0"], r["x0"] + r["nx"] * r["cell"], r["y0"] + r["ny"] * r["cell"], r["y0"]]
         im = ax.imshow(a, cmap=HEAT, vmin=vmin, vmax=vmax, extent=ext, interpolation="bilinear")
@@ -348,3 +440,4 @@ if __name__ == "__main__":
     fig_trace()
     fig_waveguide()
     fig_thermal()
+    fig_multitool()

@@ -11,6 +11,7 @@ twenty-hue palette.
 from __future__ import annotations
 
 import json
+import sys
 import warnings
 from pathlib import Path
 
@@ -28,15 +29,22 @@ from sklearn.manifold import MDS
 
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments" / "exp1"
-OUT = ROOT / "results" / "figures"
+sys.path.insert(0, str(ROOT / "scripts" / "figures"))
+import theme  # the IDE's colours on a light page; shared by every figure script
+
+# --paper: without the title and caption text, into results/figures/paper/.
+PAPER = "--paper" in sys.argv
+theme.PAPER = PAPER
+OUT = ROOT / "results" / "figures" / ("paper" if PAPER else "")
 OUT.mkdir(parents=True, exist_ok=True)
 
-SLOTS = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
-BLUE_RAMP = ["#cde2fb", "#b7d3f6", "#9ec5f4", "#86b6ef", "#6da7ec", "#5598e7", "#3987e5", "#2a78d6", "#256abf", "#1c5cab", "#184f95", "#104281", "#0d366b"]
-SURFACE, INK, INK2, INK3, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#8a8984", "#e8e7e3"
-BLUE_CMAP = LinearSegmentedColormap.from_list("paper_blue", BLUE_RAMP)
-SIDE_COLOR = {"train": SLOTS[0], "test": SLOTS[1], "not chosen": INK3, "pool": INK3}
-COND_COLOR = {"train": SLOTS[0], "base": SLOTS[1], "experience": SLOTS[2]}
+SLOTS = theme.SLOTS
+_OLD_BLUE_RAMP = ["#cde2fb", "#b7d3f6", "#9ec5f4", "#86b6ef", "#6da7ec", "#5598e7", "#3987e5", "#2a78d6", "#256abf", "#1c5cab", "#184f95", "#104281", "#0d366b"]
+BLUE_RAMP = ["#e0e2fd", "#c7cafc", "#b0b5fb", "#9aa0f8", "#8189f6", "#6c72f3", "#6366f1", "#5a54ec", "#4f46e5", "#4338ca", "#3730a3", "#312e81", "#1e1b4b"]
+SURFACE, INK, INK2, INK3, GRID = theme.SURFACE, theme.INK, theme.INK2, theme.INK3, theme.GRID
+BLUE_CMAP = LinearSegmentedColormap.from_list("ide_indigo", BLUE_RAMP)
+SIDE_COLOR = {"train": theme.TRAINING, "test": theme.EXPERIENCE, "not chosen": INK3, "pool": INK3}
+COND_COLOR = theme.COND
 DIFF_COLOR = {"easy": BLUE_RAMP[3], "medium": BLUE_RAMP[7], "hard": BLUE_RAMP[11]}
 
 sns.set_theme(style="white", font="DejaVu Sans")
@@ -68,47 +76,93 @@ N = len(ids)
 
 
 def header(fig, title, text, top=0.88):
+    if PAPER:
+        return
     fig.suptitle(title, x=0.01, y=0.99, ha="left", va="top", fontsize=13, fontweight="bold")
     fig.text(0.01, 0.945, text, color=INK2, fontsize=9.5, ha="left", va="top", wrap=True)
     fig.subplots_adjust(top=top)
 
 
 def save(fig, name):
-    fig.savefig(OUT / f"{name}.png", dpi=200, bbox_inches="tight")
-    fig.savefig(OUT / f"{name}.svg", bbox_inches="tight")
-    plt.close(fig)
-    print("wrote", name)
+    theme.finish(fig, OUT, name, PAPER)
 
 
 def legend_outside(ax, handles, labels, title=None, ncol=1):
     ax.legend(handles, labels, title=title, loc="upper left", bbox_to_anchor=(1.01, 1), ncol=ncol, title_fontsize=9, handletextpad=0.6, borderaxespad=0)
 
 
+# ---------------------------------------------------------------- 0. the prompt bank
+
+def fig_bank():
+    """The 161 requests by category and difficulty, with the 19 excluded before any run."""
+    allc = json.loads((EXP / "cases.json").read_text(encoding="utf-8"))["cases"]
+    cats = sorted({c["category"] for c in allc})
+    name = lambda c: c.split("-", 1)[1].replace("-", " ")
+    tags = ["easy", "medium", "hard"]
+    col = {"easy": theme.BLUE_RAMP[2], "medium": theme.TRAINING, "hard": theme.EXPERIENCE}
+    fig, ax = plt.subplots(figsize=theme.size((10, 5.6), (6.6, 4.4)))
+    order = sorted(cats, key=lambda c: -sum(x["category"] == c for x in allc))
+    for i, c in enumerate(order):
+        left = 0
+        for tg in tags:
+            n = sum(x["category"] == c and x["difficulty"] == tg and x["eligible"] for x in allc)
+            if n:
+                ax.barh(i, n, left=left, color=col[tg], height=0.66, edgecolor=SURFACE, linewidth=0.6); left += n
+        ex = sum(x["category"] == c and not x["eligible"] for x in allc)
+        if ex:
+            ax.barh(i, ex, left=left, color=SURFACE, edgecolor=INK3, hatch="////", height=0.66, linewidth=0.6); left += ex
+        ax.text(left + 0.6, i, str(left), va="center", fontsize=7.5, color=INK2)
+    ax.set_yticks(range(len(order)), [name(c) for c in order], fontsize=8); ax.invert_yaxis(); ax.tick_params(axis="y", length=0)
+    ax.set_xlabel("requests in the bank"); ax.grid(axis="x")
+    n_ex = sum(not x["eligible"] for x in allc)
+    hs = [plt.Rectangle((0, 0), 1, 1, color=col[tg]) for tg in tags] + [plt.Rectangle((0, 0), 1, 1, fc=SURFACE, ec=INK3, hatch="////")]
+    ax.legend(hs, [f"{tg} ({sum(x['difficulty'] == tg and x['eligible'] for x in allc)})" for tg in tags] + [f"excluded ({n_ex})"], loc="lower right", fontsize=7.5)
+    header(fig, f"The prompt bank: {len(allc)} requests by category and difficulty",
+           f"{len(allc) - n_ex} eligible; {n_ex} excluded before any run because they need a soldered memory bus, length matching or controlled impedance.", top=0.86)
+    save(fig, "fig0-prompt-bank")
+
+
 # ---------------------------------------------------------------- 1. the cluster map
 
 def fig_cluster_map():
+    """The pool on one map: each pair numbered as its test runs
+    are (pair k is E0k and B0k), and the pairs listed beside the map."""
+    from scipy.spatial import ConvexHull
     mds = MDS(n_components=2, dissimilarity="precomputed", random_state=20261107, n_init=8, normalized_stress="auto")
     xy = mds.fit_transform(D)
     pos = {i: xy[k] for k, i in enumerate(ids)}
-    fig, ax = plt.subplots(figsize=(13, 10))
+    fig = plt.figure(figsize=theme.size((13, 8.5), (7.0, 4.9)))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.55, 1], wspace=0.02)
+    ax, lx = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
+    rest = [k for k, i in enumerate(ids) if side_of[i] == "not chosen"]
+    ax.scatter(xy[rest, 0], xy[rest, 1], s=9, facecolors=SURFACE, edgecolors=INK3, linewidths=0.6, zorder=2)
     for p in split["pairs"]:
         a, b = pos[p["train"]], pos[p["test"]]
-        ax.plot([a[0], b[0]], [a[1], b[1]], color=INK3, lw=1.2, alpha=0.8, zorder=1)
-    rest = [k for k, i in enumerate(ids) if side_of[i] == "not chosen"]
-    ax.scatter(xy[rest, 0], xy[rest, 1], s=28, facecolors=SURFACE, edgecolors=INK3, linewidths=1.1, zorder=2)
+        ax.plot([a[0], b[0]], [a[1], b[1]], color=INK3, lw=0.8, zorder=1)
     for side, mk in [("train", "o"), ("test", "s")]:
         sel = [k for k, i in enumerate(ids) if side_of[i] == side]
-        ax.scatter(xy[sel, 0], xy[sel, 1], s=110, marker=mk, color=SIDE_COLOR[side], edgecolors=SURFACE, linewidths=2, zorder=3)
-        for k in sel:
-            ax.annotate(ids[k], xy[k], xytext=(6, 4 if side == "train" else -11), textcoords="offset points", fontsize=7.5, color=INK2, zorder=4)
-    for c in split["clusters"]:
-        pts = np.array([pos[m] for m in c["members"]])
-        cx, cy = pts.mean(axis=0)
-        ax.text(cx, cy, str(c["cluster"]), ha="center", va="center", fontsize=15, fontweight="bold", color=INK3, alpha=0.45, zorder=0)
+        ax.scatter(xy[sel, 0], xy[sel, 1], s=26, marker=mk, color=SIDE_COLOR[side], edgecolors=SURFACE, linewidths=0.8, zorder=3)
+    for p in split["pairs"]:  # the pair's number beside its test case
+        x, y = pos[p["test"]]
+        left = p["pair"] in (4,)  # pair 4's test case sits just left of pair 5's; label it on its left
+        ax.annotate(str(p["pair"]), (x, y), xytext=(-4 if left else 4, 3), textcoords="offset points", fontsize=7, fontweight="bold",
+                    color=theme.EXPERIENCE, zorder=4, ha="right" if left else "left")
     ax.set_xticks([]); ax.set_yticks([]); sns.despine(ax=ax, left=True, bottom=True)
-    hs = [plt.Line2D([], [], marker="o", ls="", color=SIDE_COLOR["train"], ms=9), plt.Line2D([], [], marker="s", ls="", color=SIDE_COLOR["test"], ms=9), plt.Line2D([], [], marker="o", ls="", mfc=SURFACE, mec=INK3, ms=6)]
-    legend_outside(ax, hs, ["train (15)", "test (15)", f"rest of the pool ({len(rest)})"])
-    header(fig, f"The {N} eligible prompts on one map, with the 15 chosen pairs", f"Multidimensional scaling of 1 minus the hybrid similarity ({W['semantic']} semantic, {W['engineering']} engineering, {W['hardness']} hardness). A line joins the two cases of a pair. The large gray numbers sit at the centre of each of the {len(split['clusters'])} clusters.", top=0.9)
+    hs = [plt.Line2D([], [], marker="o", ls="", color=SIDE_COLOR["train"], ms=5), plt.Line2D([], [], marker="s", ls="", color=SIDE_COLOR["test"], ms=5),
+          plt.Line2D([], [], marker="o", ls="", mfc=SURFACE, mec=INK3, ms=3.5)]
+    ax.legend(hs, ["training case", "test case", f"rest of the pool ({len(rest)})"], loc="upper center",
+              bbox_to_anchor=(0.5, -0.01), ncol=3, fontsize=7, handletextpad=0.4, columnspacing=1.2)
+    # the pairs, listed
+    lx.axis("off")
+    lx.text(0, 1.0, "pair   test case  ←  training case", fontsize=7, fontweight="bold", color=INK, va="top", transform=lx.transAxes)
+    for j, p in enumerate(sorted(split["pairs"], key=lambda q: q["pair"])):
+        y = 0.94 - j * 0.0615
+        lx.text(0.0, y, f"{p['pair']:>2}", fontsize=7, fontweight="bold", color=theme.EXPERIENCE, va="top", transform=lx.transAxes)
+        lx.text(0.09, y, p["test"], fontsize=7, color=INK, va="top", transform=lx.transAxes)
+        lx.text(0.09, y - 0.026, f"←  {p['train']}  ({p['similarity']:.2f})", fontsize=6.3, color=INK3, va="top", transform=lx.transAxes)
+    header(fig, f"The {N} eligible prompts on one map, with the 15 chosen pairs",
+           f"Multidimensional scaling of 1 minus the hybrid similarity ({W['semantic']} semantic, {W['engineering']} engineering, {W['hardness']} hardness). "
+           "A line joins the two cases of a pair; the number is the pair's, as in the test runs E01 to E15.", top=0.9)
     save(fig, "fig1-cluster-map")
 
 
@@ -313,6 +367,7 @@ def fig_schedule():
 
 
 if __name__ == "__main__":
+    fig_bank()
     fig_cluster_map()
     fig_heatmap()
     fig_dendrogram()
