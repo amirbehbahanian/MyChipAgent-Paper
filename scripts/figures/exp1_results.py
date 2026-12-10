@@ -50,8 +50,29 @@ def save(fig, name):
 rows = [json.loads(l) for l in (EXP / "ledger.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 test = [r for r in rows if r["condition"] != "train"]
 cases = sorted({r["case"] for r in test})
-pair = {c: {r["condition"]: r for r in test if r["case"] == c} for c in cases}
 frac = lambda r: r["checks_passed"] / r["checks_total"]
+is_repeat = lambda r: re.search(r"-\d+$", r["run"]) is not None
+# runs[case][condition] = [pass 1 run, pass 2 run, ...], in pass order
+runs = {c: {k: sorted([r for r in test if r["case"] == c and r["condition"] == k], key=lambda r: (is_repeat(r), r["run"])) for k in ("base", "experience")} for c in cases}
+NPASS = min(len(v) for c in cases for v in runs[c].values())
+full_share = lambda rs: sum(r["outcome"] == "full" for r in rs) / len(rs)
+check_share = lambda rs: sum(frac(r) for r in rs) / len(rs)
+
+
+def exact_wilcoxon(d):
+    """Exact Wilcoxon signed-rank on paired differences, mid-ranks for ties; returns (n, W+, two-sided p)."""
+    nz = [x for x in d if abs(x) > 1e-12]; n = len(nz); a = [abs(x) for x in nz]
+    order = sorted(range(n), key=lambda i: a[i]); rk = [0.0] * n; i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and abs(a[order[j + 1]] - a[order[i]]) < 1e-12: j += 1
+        for k in range(i, j + 1): rk[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    w = sum(rk[i] for i in range(n) if nz[i] > 0); ge = le = 0
+    for m in range(2 ** n):
+        s = sum(rk[i] for i in range(n) if m >> i & 1)
+        ge += s >= w - 1e-9; le += s <= w + 1e-9
+    return n, w, min(1.0, 2 * min(ge, le) / 2 ** n)
 
 
 def checks(run):
@@ -60,31 +81,41 @@ def checks(run):
 
 # ------------------------------------------------------------------ e1-1 the paired result
 def fig_pairs():
-    order = sorted(cases, key=lambda c: (-(pair[c]["experience"]["outcome"] == "full") + (pair[c]["base"]["outcome"] == "full") * 0.5, frac(pair[c]["experience"]) - frac(pair[c]["base"])), reverse=False)
-    order = sorted(cases, key=lambda c: ((pair[c]["experience"]["outcome"] == "full") * 2 + (pair[c]["base"]["outcome"] == "full"), frac(pair[c]["experience"]) - frac(pair[c]["base"])), reverse=True)
-    fig, ax = plt.subplots(figsize=(9.5, 7.2))
+    es = {c: full_share(runs[c]["experience"]) for c in cases}; bs = {c: full_share(runs[c]["base"]) for c in cases}
+    order = sorted(cases, key=lambda c: (es[c] - bs[c], es[c], check_share(runs[c]["experience"]) - check_share(runs[c]["base"])), reverse=True)
+    fig, ax = plt.subplots(figsize=(10.5, 8.2))
+    offs = {"experience": [-0.27, -0.11], "base": [0.11, 0.27]}
     for y, c in enumerate(order):
-        e, b = pair[c]["experience"], pair[c]["base"]
-        ax.plot([frac(b) * 100, frac(e) * 100], [y, y], color=GRID, lw=3, zorder=1)
-        for r, cond, dy in [(b, "base", 0.14), (e, "experience", -0.14)]:
-            full = r["outcome"] == "full"
-            ax.scatter([frac(r) * 100], [y + dy], s=120, zorder=3, color=C[cond] if full else SURFACE, edgecolor=C[cond], linewidth=2)
-        tag = "only with experience full" if e["outcome"] == "full" and b["outcome"] != "full" else ("both full" if e["outcome"] == "full" else ("neither full" if b["outcome"] != "full" else "only without full"))
-        ax.text(101.5, y, f"{e['run']} / {b['run']}   {tag}", va="center", fontsize=8.5, color=C["experience"] if tag.startswith("only with") else INK2)
+        allv = [frac(r) * 100 for k in ("experience", "base") for r in runs[c][k]]
+        ax.plot([min(allv), max(allv)], [y, y], color=GRID, lw=3, zorder=1)
+        for k in ("experience", "base"):
+            for p, r in enumerate(runs[c][k]):
+                full = r["outcome"] == "full"
+                ax.scatter([frac(r) * 100], [y + offs[k][p]], s=70, zorder=3, marker="o" if p == 0 else "D",
+                           color=C[k] if full else SURFACE, edgecolor=C[k], linewidth=1.8)
+        d = es[c] - bs[c]
+        tag = f"full: with {sum(r['outcome'] == 'full' for r in runs[c]['experience'])}/{NPASS}, without {sum(r['outcome'] == 'full' for r in runs[c]['base'])}/{NPASS}"
+        ax.text(101.5, y, tag, va="center", fontsize=8.5, color=C["experience"] if d > 0 else (C["base"] if d < 0 else INK2), fontweight="bold" if d else "normal")
     ax.set_yticks(range(len(order)), order)
     ax.invert_yaxis()
     ax.set_xlim(50, 100.8)
     ax.set_xlabel("acceptance checks passed, percent")
     ax.grid(axis="x")
     ax.tick_params(axis="y", length=0)
-    hs = [Line2D([], [], marker="o", ls="", color=C["experience"], markersize=9, label="with experience, full"),
-          Line2D([], [], marker="o", ls="", markerfacecolor=SURFACE, markeredgecolor=C["experience"], markeredgewidth=2, markersize=9, label="with experience, partial"),
-          Line2D([], [], marker="o", ls="", color=C["base"], markersize=9, label="without, full"),
-          Line2D([], [], marker="o", ls="", markerfacecolor=SURFACE, markeredgecolor=C["base"], markeredgewidth=2, markersize=9, label="without, partial")]
-    ax.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.45, -0.08), ncol=4)
-    header(fig, "Experiment 1: the same 15 unseen boards, with and without the experience library",
-           "Filled: every mandatory check passed (full); upper dot with experience, lower without. With experience 8 of 15 full, without 3 of 15; in 5 cases only the run with "
-           "experience was full and in none only the run without (exact sign test, one-sided p = 0.031, two-sided p = 0.0625).", top=0.87)
+    hs = [Line2D([], [], marker="o", ls="", color=C["experience"], markersize=8, label="with experience, full"),
+          Line2D([], [], marker="o", ls="", markerfacecolor=SURFACE, markeredgecolor=C["experience"], markeredgewidth=2, markersize=8, label="with experience, partial"),
+          Line2D([], [], marker="o", ls="", color=C["base"], markersize=8, label="without, full"),
+          Line2D([], [], marker="o", ls="", markerfacecolor=SURFACE, markeredgecolor=C["base"], markeredgewidth=2, markersize=8, label="without, partial"),
+          Line2D([], [], marker="o", ls="", color=INK3, markersize=7, label="circle: pass 1"),
+          Line2D([], [], marker="D", ls="", color=INK3, markersize=6, label="diamond: pass 2")]
+    ax.legend(handles=hs, loc="upper center", bbox_to_anchor=(0.45, -0.07), ncol=3)
+    n, w, p = exact_wilcoxon([es[c] - bs[c] for c in cases])
+    ef = sum(r["outcome"] == "full" for c in cases for r in runs[c]["experience"]); bf = sum(r["outcome"] == "full" for c in cases for r in runs[c]["base"])
+    better = sum(es[c] > bs[c] for c in cases); worse = sum(es[c] < bs[c] for c in cases)
+    header(fig, f"Experiment 1: the same 15 unseen boards, with and without the experience library, {NPASS} passes",
+           f"Filled: every mandatory check passed (full). Upper pair of marks with experience, lower pair without. With experience {ef} of {15 * NPASS} runs full, "
+           f"without {bf} of {15 * NPASS}. The share of full runs was higher with experience in {better} cases and lower in {worse} "
+           f"(exact Wilcoxon signed-rank, W+ = {w:g}, two-sided p = {p:.3f}).", top=0.88)
     save(fig, "e1-1-paired-outcomes")
 
 
@@ -95,13 +126,17 @@ def fig_summary():
     cp = [sum(r["checks_passed"] for r in rows if r["condition"] == c) / sum(r["checks_total"] for r in rows if r["condition"] == c) * 100 for c in conds]
     mins = [[r["run_ms"] / 60000 for r in rows if r["condition"] == c] for c in conds]
     usd = [[r["usd"] for r in rows if r["condition"] == c and r["usd"] is not None] for c in conds]
+    timeouts = [r["run"] for r in rows if r["usd"] is None]
+    nrun = [sum(r["condition"] == c for r in rows) for c in conds]
+    rate = [100 * f / n for f, n in zip(full, nrun)]
     fig, axs = plt.subplots(1, 4, figsize=(13, 3.8))
-    for ax, vals, title, fmt, lim in [(axs[0], full, "full boards of 15", "{:.0f}", 15), (axs[1], cp, "checks passed, %", "{:.1f} %", 100)]:
-        bars = ax.bar(range(3), vals, color=[C[c] for c in conds], width=0.62)
+    for ax, vals, title, labels, lo in [(axs[0], rate, "full boards, % of runs", [f"{f} of {n}" for f, n in zip(full, nrun)], 0),
+                                        (axs[1], cp, "checks passed, %", [f"{v:.1f} %" for v in cp], 70)]:
+        ax.bar(range(3), vals, color=[C[c] for c in conds], width=0.62)
         for i, v in enumerate(vals):
-            ax.text(i, v + lim * 0.015, fmt.format(v), ha="center", va="bottom", fontsize=9.5, fontweight="bold")
+            ax.text(i, v + 1.5, labels[i], ha="center", va="bottom", fontsize=9.5, fontweight="bold")
         ax.set_xticks(range(3), [TICK[c] for c in conds], fontsize=8.5)
-        ax.set_title(title); ax.set_ylim(0 if lim == 15 else 70, 16 if lim == 15 else 100); ax.grid(axis="y")
+        ax.set_title(title); ax.set_ylim(lo, 100 if lo else 70); ax.grid(axis="y")
     for ax, data, title in [(axs[2], mins, "minutes per run"), (axs[3], usd, "dollars per run (reported)")]:
         for i, d in enumerate(data):
             x = np.random.default_rng(i).normal(i, 0.07, len(d))
@@ -110,8 +145,8 @@ def fig_summary():
             ax.text(i + 0.28, np.median(d), f"{np.median(d):.0f}" if "min" in title else f"${np.median(d):.2f}", va="center", fontsize=8.5)
         ax.set_xticks(range(3), [TICK[c] for c in conds], fontsize=8.5); ax.set_title(title); ax.grid(axis="y")
     header(fig, "Experiment 1 by condition: outcome, checks, time and cost",
-           "45 runs on one laptop, Opus 5.5 through the installed IDE. Black bars mark the median. Two runs hit the 90-minute clock "
-           "(T14, B12) and reported no cost; they are left out of the dollar panel.", top=0.78)
+           f"{len(rows)} runs on one laptop, Opus 5.5 through the installed IDE: 15 training runs, and the 30 test runs twice. Black bars mark the median. "
+           f"{len(timeouts)} runs hit the 90-minute clock ({', '.join(timeouts)}) and reported no cost; they are left out of the dollar panel.", top=0.78)
     fig.subplots_adjust(wspace=0.32)
     save(fig, "e1-2-by-condition")
 
@@ -153,19 +188,22 @@ def fig_failures():
     kinds = [("drc_no_unconnected", "unconnected pads"), ("drc_no_violations", "DRC violations"), ("erc_no_errors", "ERC errors"),
              ("export_gerbers", "missing gerbers"), ("export_drill", "missing drill file"), ("export_schematic_pdf", "missing schematic PDF"), ("spec_outline_max_mm", "board outline too large")]
     conds = ["train", "base", "experience"]
-    cnt = {c: [sum(1 for r in rows if r["condition"] == c and k in (r["mandatory_failed"] or [])) for k, _ in kinds] for c in conds}
+    nrun = {c: sum(r["condition"] == c for r in rows) for c in conds}
+    cnt = {c: [100 * sum(1 for r in rows if r["condition"] == c and k in (r["mandatory_failed"] or [])) / nrun[c] for k, _ in kinds] for c in conds}
+    raw = {c: [sum(1 for r in rows if r["condition"] == c and k in (r["mandatory_failed"] or [])) for k, _ in kinds] for c in conds}
+    noexp = [r["run"] for r in rows if {"export_gerbers", "export_drill", "export_schematic_pdf"} & set(r["mandatory_failed"] or [])]
     fig, ax = plt.subplots(figsize=(9.5, 4.4))
     y = np.arange(len(kinds)); h = 0.26
     for i, c in enumerate(conds):
-        ax.barh(y + (i - 1) * h, cnt[c], height=h, color=C[c], label=NAME[c])
+        ax.barh(y + (i - 1) * h, cnt[c], height=h, color=C[c], label=f"{NAME[c]} ({nrun[c]} runs)")
         for j, v in enumerate(cnt[c]):
             if v:
-                ax.text(v + 0.1, y[j] + (i - 1) * h, str(v), va="center", fontsize=8)
-    ax.set_yticks(y, [l for _, l in kinds]); ax.invert_yaxis(); ax.set_xlabel("runs failing this mandatory check (of 15 per condition)"); ax.grid(axis="x"); ax.legend(loc="lower right")
+                ax.text(v + 0.6, y[j] + (i - 1) * h, f"{raw[c][j]}", va="center", fontsize=8)
+    ax.set_yticks(y, [l for _, l in kinds]); ax.invert_yaxis(); ax.set_xlabel("percent of runs failing this mandatory check"); ax.grid(axis="x"); ax.legend(loc="lower right")
     ax.tick_params(axis="y", length=0)
     header(fig, "Experiment 1: why the partial boards were partial",
-           "Each bar counts the runs in which a mandatory check failed; a run can fail several. Unconnected pads and design-rule "
-           "violations dominate. Missing exports come from the two runs that hit the 90-minute clock (T14, B12) and two that stopped before exporting (T10 gerbers, B02 all three).", top=0.8)
+           "Each bar is the share of runs in which a mandatory check failed, with the count at its end; a run can fail several. Unconnected pads and design-rule "
+           f"violations dominate. The IDE's own design-rule check does not report unconnected pads, so the agent checks them by hand. Runs missing an export: {', '.join(noexp)}.", top=0.8)
     save(fig, "e1-4-failure-kinds")
 
 
@@ -173,18 +211,22 @@ def fig_failures():
 def fig_cost():
     fig, axs = plt.subplots(1, 2, figsize=(10.5, 4.6))
     for ax, key, lab, f in [(axs[0], "run_ms", "minutes", lambda v: v / 60000), (axs[1], "usd", "dollars (reported)", lambda v: v)]:
-        pts = [(f(pair[c]["base"][key]), f(pair[c]["experience"][key]), c) for c in cases if pair[c]["base"][key] is not None and pair[c]["experience"][key] is not None]
+        mean_of = lambda rs: None if any(r[key] is None for r in rs) else sum(f(r[key]) for r in rs) / len(rs)
+        pts = [(mean_of(runs[c]["base"]), mean_of(runs[c]["experience"]), c) for c in cases if mean_of(runs[c]["base"]) is not None and mean_of(runs[c]["experience"]) is not None]
         m = max(max(a, b) for a, b, _ in pts) * 1.08
         ax.plot([0, m], [0, m], color=INK3, lw=0.8, ls=(0, (3, 3)))
         for a, b, c in pts:
-            full = pair[c]["experience"]["outcome"] == "full"
-            ax.scatter([a], [b], s=55, color=C["experience"] if full else SURFACE, edgecolor=C["experience"], linewidth=1.6, zorder=3)
+            share = full_share(runs[c]["experience"])
+            ax.scatter([a], [b], s=55, color=C["experience"] if share == 1 else (mpl.colors.to_hex(np.array(mpl.colors.to_rgb(C["experience"])) * 0.45 + 0.55) if share else SURFACE), edgecolor=C["experience"], linewidth=1.6, zorder=3)
         ax.set_xlim(0, m); ax.set_ylim(0, m); ax.set_aspect("equal")
         ax.set_xlabel(f"without experience, {lab}"); ax.set_ylabel(f"with experience, {lab}"); ax.grid()
         ax.text(m * 0.04, m * 0.93, "above the line: experience took more", fontsize=8, color=INK3)
-    header(fig, "Experiment 1: what the experience cost, case by case",
-           "Each dot is one test case. Filled: the run with experience was full. Reading the library adds prompt and a few reads per run; "
-           "median 34 against 30 minutes. B12 timed out without a cost and is left out of the dollar panel.", top=0.8)
+    med = {k: np.median([r["run_ms"] / 60000 for c in cases for r in runs[c][k]]) for k in ("experience", "base")}
+    left = [c for c in cases if any(r["usd"] is None for k in ("experience", "base") for r in runs[c][k])]
+    header(fig, f"Experiment 1: what the experience cost, case by case (mean of {NPASS} passes)",
+           f"Each dot is one test case. Fill: solid when every run with experience was full, light when some were, hollow when none. "
+           f"Median minutes per run: {med['experience']:.0f} with experience, {med['base']:.0f} without. "
+           f"Left out of the dollar panel (a run timed out without a cost): {', '.join(left)}.", top=0.8)
     fig.subplots_adjust(wspace=0.3)
     save(fig, "e1-5-cost-paired")
 

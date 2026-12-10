@@ -1,0 +1,30 @@
+{
+  "slug": "matter-radio-board",
+  "case": "matter-radio-board",
+  "prompt_number": 143,
+  "category": "01-development-boards-and-shields",
+  "difficulty": "medium",
+  "condition": "base",
+  "checks": [
+    {
+      "type": "refs_min",
+      "prefix": "SW",
+      "n": 1,
+      "mandatory": true,
+      "why": "a reset button"
+    },
+    {
+      "type": "refs_min",
+      "prefix": "J",
+      "n": 2,
+      "mandatory": true,
+      "why": "a UART header and an SWD header"
+    },
+    {
+      "type": "footprints_min",
+      "n": 6,
+      "mandatory": false,
+      "why": "module, regulator, headers, button"
+    }
+  ]
+}

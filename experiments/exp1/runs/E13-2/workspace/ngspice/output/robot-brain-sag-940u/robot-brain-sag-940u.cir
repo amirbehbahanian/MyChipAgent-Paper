@@ -1,0 +1,17 @@
+robot-brain logic hold-up during battery sag, 2 x 470uF reservoir (behavioural: bucks as constant-power loads)
+Vbat bat 0 PWL(0 7.4 10m 7.4 10.2m 4.0 30m 4.0 30.2m 7.4 50m 7.4 50.05m 1.0 52m 1.0 52.05m 7.4 60m 7.4 60.2m 6.0 80m 6.0 80.2m 7.4)
+Rfet bat vsw 0.03
+Cin vsw 0 120u
+Bservo vsw 0 I = 25/max(V(vsw),4.5) * 0.5*(1+tanh((V(vsw)-4.5)*10))
+D4 vsw vhold DSS34
+.model DSS34 D(Is=1e-5 N=1.1 Rs=0.03 Cjo=200p)
+C9 vhold n9 470u
+R9 n9 0 0.15
+C19 vhold n19 470u
+R19 n19 0 0.15
+C10 vhold 0 10u
+Blog vhold 0 I = 2.94/max(V(vhold),3.3) * 0.5*(1+tanh((V(vhold)-3.3)*10))
+Bout v5 0 V = min(5, max(V(vhold)-0.2, 0))
+Rv5 v5 0 1meg
+.tran 10u 90m
+.end

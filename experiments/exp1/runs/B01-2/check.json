@@ -1,0 +1,164 @@
+{
+  "checked": "2026-12-09T22:36:58.664Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B01-2\\workspace",
+  "projects": [
+    "usb-avr-development-board"
+  ],
+  "main_project": "usb-avr-development-board",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "drc_no_violations",
+    "drc_no_unconnected"
+  ],
+  "passed": 14,
+  "total": 16,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "usb-avr-development-board",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 20
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 20,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 37,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 138,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": false,
+      "mandatory": true,
+      "measured": {
+        "errors": 2,
+        "warnings": 7,
+        "types": [
+          "starved_thermal"
+        ]
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": false,
+      "mandatory": true,
+      "measured": 1,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 7,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_refs_min_SW",
+      "pass": true,
+      "mandatory": true,
+      "measured": 1,
+      "note": "a reset button"
+    },
+    {
+      "id": "spec_refs_min_J",
+      "pass": true,
+      "mandatory": false,
+      "measured": 3,
+      "note": "USB and the header rows"
+    },
+    {
+      "id": "spec_footprints_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 20,
+      "note": "USB, crystal, button, jumper, headers"
+    }
+  ],
+  "board": {
+    "copper_layers": 2,
+    "footprints": 20,
+    "footprints_bottom": 12,
+    "tracks": 138,
+    "nets": 37,
+    "outline": {
+      "w": 25.4,
+      "h": 50.8
+    },
+    "refs": {
+      "JP": 1,
+      "U": 1,
+      "R": 4,
+      "J": 3,
+      "SW": 1,
+      "C": 9,
+      "Y": 1
+    },
+    "mounting_holes": 0
+  }
+}

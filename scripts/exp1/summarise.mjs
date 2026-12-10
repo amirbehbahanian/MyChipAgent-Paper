@@ -39,12 +39,12 @@ for (const c of conditions) {
   const t = (k) => mean(rs.map((r) => r.tokens?.[k] ?? 0))
   lines.push(`| ${c} | ${rs.length} | ${fmt(mean(rs.map((r) => r.run_ms / 60000)))} | ${fmt(median(rs.map((r) => r.run_ms / 60000)))} | ${fmt(mean(rs.map((r) => r.tool_calls)), 0)} | ${fmt(mean(rs.map((r) => r.tool_errors)), 1)} | ${fmt(t('inputTokens'), 0)} | ${fmt(t('outputTokens'), 0)} | ${fmt(t('cacheRead'), 0)} | ${fmt(t('cacheWrite'), 0)} | ${fmt(mean(rs.map((r) => r.usd ?? 0)), 2)} | ${fmt(rs.reduce((a, r) => a + (r.usd ?? 0), 0), 2)} |`)
 }
-lines.push('', '## Paired outcomes per test case', '', '| Case | Base | Experience | Base full | Experience full | Difference | Experience reads | Base min | Experience min | Base USD | Experience USD |', '|---|---|---|---|---|---|---|---|---|---|---|')
+lines.push('', '## Paired outcomes per test case, first pass', '', 'Both passes, with the pooled test, are in `exp1-repeat-summary.md` (scripts/exp1/summarise-repeat.mjs).', '', '| Case | Base | Experience | Base full | Experience full | Difference | Experience reads | Base min | Experience min | Base USD | Experience USD |', '|---|---|---|---|---|---|---|---|---|---|---|')
 const diffs = []
 const cases = [...new Set(runs.filter((r) => r.condition !== 'train').map((r) => r.case))].sort()
 for (const c of cases) {
-  const b = runs.find((r) => r.case === c && r.condition === 'base')
-  const e = runs.find((r) => r.case === c && r.condition === 'experience')
+  const b = runs.find((r) => r.case === c && r.condition === 'base' && !/-\d+$/.test(r.run))
+  const e = runs.find((r) => r.case === c && r.condition === 'experience' && !/-\d+$/.test(r.run))
   const bf = b ? (b.outcome === 'full' ? 1 : 0) : null, ef = e ? (e.outcome === 'full' ? 1 : 0) : null
   const d = bf != null && ef != null ? ef - bf : null
   if (d != null) diffs.push(d)

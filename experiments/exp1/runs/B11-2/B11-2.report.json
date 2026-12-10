@@ -1,0 +1,1875 @@
+{
+  "ok": true,
+  "name": "B11-2",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "build": "research",
+  "version": "0.1.2",
+  "exe": "%USERPROFILE%\\AppData\\Local\\Programs\\Pallas14\\Pallas14.exe",
+  "conversationId": "2e40f5fc-e203-4a28-85aa-3679e05c9ce7",
+  "sessionId": "ba54c0ac-41ec-4c47-99e9-8a272cf84c29",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B11-2\\workspace",
+  "startedAt": "2026-12-10T01:03:05.751Z",
+  "runMs": 1114353,
+  "setupMs": 7691,
+  "timedOut": false,
+  "end": {
+    "reason": "done"
+  },
+  "cost": {
+    "total": {
+      "inputTokens": 112,
+      "outputTokens": 132476,
+      "cacheRead": 7218444,
+      "cacheWrite": 252948,
+      "reasoningTokens": 0
+    },
+    "totalUsd": 6.118407799999998
+  },
+  "toolCalls": [
+    {
+      "name": "set_plan",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "Plan recorded: 7 stages (schematic, erc, simulate, layout, route, drc, export)."
+    },
+    {
+      "name": "search_footprints",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "Found 0 matching footprints:"
+    },
+    {
+      "name": "search_footprints",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Found 0 matching footprints:"
+    },
+    {
+      "name": "search_symbols",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "No symbols found matching \"Arduino\""
+    },
+    {
+      "name": "search_footprints",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "Found 0 matching footprints:"
+    },
+    {
+      "name": "search_symbols",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "No symbols found matching \"Conn_01x08\""
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Library Module contains 0 footprints:"
+    },
+    {
+      "name": "list_libraries",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "Found 0 footprint libraries:"
+    },
+    {
+      "name": "list_libraries",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Found 0 footprint libraries:"
+    },
+    {
+      "name": "list_symbol_libraries",
+      "ms": 15,
+      "ok": true,
+      "firstLine": "Found 0 symbol libraries:"
+    },
+    {
+      "name": "create_project",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "list_symbol_libraries",
+      "ms": 20,
+      "ok": true,
+      "firstLine": "Found 0 symbol libraries:"
+    },
+    {
+      "name": "list_symbol_pins",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "Connector_Generic:Conn_01x08 — 8 pin(s):"
+    },
+    {
+      "name": "get_footprint_info",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "Failed to get footprint info: Failed to get footprint info"
+    },
+    {
+      "name": "get_footprint_info",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "Failed to get footprint info: Failed to get footprint info"
+    },
+    {
+      "name": "check_freerouting",
+      "ms": 472,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "create_footprint",
+      "ms": 21,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "create_footprint",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "create_footprint",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "create_footprint",
+      "ms": 22,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "create_footprint",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "create_footprint",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "create_footprint",
+      "ms": 18,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "set_stage",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "Stage schematic is running."
+    },
+    {
+      "name": "batch_add_components",
+      "ms": 1418,
+      "ok": true,
+      "firstLine": "Added 15 component(s), 0 error(s)."
+    },
+    {
+      "name": "batch_connect",
+      "ms": 27376,
+      "ok": true,
+      "firstLine": "Placed 168 label(s), 0 failed"
+    },
+    {
+      "name": "set_stage",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "Stage schematic is done."
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage erc is running."
+    },
+    {
+      "name": "run_erc",
+      "ms": 438,
+      "ok": true,
+      "firstLine": "ERC result: 15 violation(s)"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_erc",
+      "ms": 655,
+      "ok": true,
+      "firstLine": "ERC result: 0 violation(s)"
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage erc is done: 0 errors; 15 lib-table warnings fixed by registering Connector_Generic for the project."
+    },
+    {
+      "name": "set_stage",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "Stage simulate is skipped: Passive breakout shield: only connectors and wires, nothing to simulate."
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage layout is running."
+    },
+    {
+      "name": "sync_schematic_to_board",
+      "ms": 924,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_board_outline",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added board outline: rectangle\",\"outline\":{\"shape\":\"rectangle\",\"width\":101.6,\"height\":53.34,\"center\":{\"x\":150.8,\"y\":126.67,\"unit\":\"mm\"},\"radius\":null,\"cornerRadius\":0,\"point"
+    },
+    {
+      "name": "set_design_rules",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated design rules\",\"rules\":{\"clearance\":0.2,\"trackWidth\":0.25,\"viaDiameter\":0.6,\"viaDrill\":0.3,\"microViaDiameter\":0.2,\"microViaDrill\":0.1,\"minTrackWidth\":0.2,\"minViaDiame"
+    },
+    {
+      "name": "move_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J1\",\"component\":{\"reference\":\"J1\",\"position\":{\"x\":127.94,\"y\":150.8,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 55,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J2\",\"component\":{\"reference\":\"J2\",\"position\":{\"x\":150.8,\"y\":150.8,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J3\",\"component\":{\"reference\":\"J3\",\"position\":{\"x\":173.66,\"y\":150.8,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J4\",\"component\":{\"reference\":\"J4\",\"position\":{\"x\":121.336,\"y\":102.54,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J5\",\"component\":{\"reference\":\"J5\",\"position\":{\"x\":148.26,\"y\":102.54,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 22,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J6\",\"component\":{\"reference\":\"J6\",\"position\":{\"x\":168.58,\"y\":102.54,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J7\",\"component\":{\"reference\":\"J7\",\"position\":{\"x\":196.52,\"y\":103.81,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J11\",\"component\":{\"reference\":\"J11\",\"position\":{\"x\":127.94,\"y\":145.72,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J12\",\"component\":{\"reference\":\"J12\",\"position\":{\"x\":148.26,\"y\":145.72,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 23,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J13\",\"component\":{\"reference\":\"J13\",\"position\":{\"x\":168.58,\"y\":145.72,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J14\",\"component\":{\"reference\":\"J14\",\"position\":{\"x\":121.336,\"y\":107.62,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J15\",\"component\":{\"reference\":\"J15\",\"position\":{\"x\":148.26,\"y\":107.62,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J16\",\"component\":{\"reference\":\"J16\",\"position\":{\"x\":168.58,\"y\":107.62,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J17\",\"component\":{\"reference\":\"J17\",\"position\":{\"x\":191.44,\"y\":106.35,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J18\",\"component\":{\"reference\":\"J18\",\"position\":{\"x\":188.9,\"y\":106.35,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J4\",\"componentPosition\":{\"x\":121.336,\"y\":102.54,\"unit\":\"mm\"},\"padCount\":10,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":121.336,\"y\":102.54,\"unit\":\"mm\"},\"net\":\"SCL\",\"ne"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J5\",\"componentPosition\":{\"x\":148.26,\"y\":102.54,\"unit\":\"mm\"},\"padCount\":8,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":148.26,\"y\":102.54,\"unit\":\"mm\"},\"net\":\"D7\",\"netCod"
+    },
+    {
+      "name": "place_component",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":false,\"message\":\"Footprint not found\",\"errorDetails\":\"Could not find footprint: MegaShield:MS_ProtoGrid_26x10\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "add_mounting_hole",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added mounting hole\",\"mountingHole\":{\"position\":{\"x\":113.97,\"y\":150.8,\"unit\":\"mm\"},\"diameter\":3.2,\"padDiameter\":4.2,\"plated\":false,\"footprintLibId\":\"MountingHole:MountingHol"
+    },
+    {
+      "name": "add_mounting_hole",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added mounting hole\",\"mountingHole\":{\"position\":{\"x\":115.24,\"y\":102.54,\"unit\":\"mm\"},\"diameter\":3.2,\"padDiameter\":4.2,\"plated\":false,\"footprintLibId\":\"MountingHole:MountingHo"
+    },
+    {
+      "name": "add_mounting_hole",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added mounting hole\",\"mountingHole\":{\"position\":{\"x\":166.04,\"y\":117.78,\"unit\":\"mm\"},\"diameter\":3.2,\"padDiameter\":4.2,\"plated\":false,\"footprintLibId\":\"MountingHole:MountingHo"
+    },
+    {
+      "name": "add_mounting_hole",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added mounting hole\",\"mountingHole\":{\"position\":{\"x\":190.17,\"y\":102.54,\"unit\":\"mm\"},\"diameter\":3.2,\"padDiameter\":4.2,\"plated\":false,\"footprintLibId\":\"MountingHole:MountingHo"
+    },
+    {
+      "name": "add_mounting_hole",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added mounting hole\",\"mountingHole\":{\"position\":{\"x\":196.52,\"y\":150.8,\"unit\":\"mm\"},\"diameter\":3.2,\"padDiameter\":4.2,\"plated\":false,\"footprintLibId\":\"MountingHole:MountingHol"
+    },
+    {
+      "name": "place_component",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":false,\"message\":\"Footprint not found\",\"errorDetails\":\"Could not find footprint: MS_ProtoGrid_26x10\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "batch_add_components",
+      "ms": 212,
+      "ok": true,
+      "firstLine": "Added 1 component(s), 0 error(s)."
+    },
+    {
+      "name": "sync_schematic_to_board",
+      "ms": 948,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_component_list",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"components\":[{\"reference\":\"PROTO1\",\"value\":\"Prototyping grid 26x10 (unconnected)\",\"footprint\":\"MegaShield:MS_ProtoGrid_26x10\",\"position\":{\"x\":0,\"y\":0,\"unit\":\"mm\"},\"rotation\":0,\"layer\""
+    },
+    {
+      "name": "move_component",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: PROTO1\",\"component\":{\"reference\":\"PROTO1\",\"position\":{\"x\":117.78,\"y\":115.24,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J7\",\"componentPosition\":{\"x\":196.52,\"y\":103.81,\"unit\":\"mm\"},\"padCount\":36,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":196.52,\"y\":103.81,\"unit\":\"mm\"},\"net\":\"+5V\",\"netC"
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage layout is done: Headers at Mega R3 positions, 5 holes, 26x10 grid (255 pads)."
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage route is running."
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 30,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 31,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 30,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 31,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_pad_to_pad",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 63,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 32,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 30,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 31,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_copper_pour",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "refill_zones",
+      "ms": 918,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage route is done: Hand-routed: 66 F.Cu traces, 16 odd XIO jogs + 5V on B.Cu, GND pour on B.Cu."
+    },
+    {
+      "name": "set_stage",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "Stage drc is running."
+    },
+    {
+      "name": "run_drc",
+      "ms": 1836,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 20 DRC violations\",\"summary\":{\"total\":20,\"by_severity\":{\"error\":0,\"warning\":20,\"info\":0},\"by_type\":{\"lib_footprint_issues\":5,\"silk_overlap\":2,\"silk_over_copper\":13}},\""
+    },
+    {
+      "name": "get_drc_violations",
+      "ms": 934,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"violations\":[{\"type\":\"lib_footprint_issues\",\"severity\":\"warning\",\"message\":\"The current configuration does not include the footprint library 'MountingHole'\",\"location\":{\"x\":115.24,\"y\""
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 64,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"NC\",\"position\":{\"x\":127.94,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"IOREF\",\"position\":{\"x\":130.48,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_bac"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"RST\",\"position\":{\"x\":133.02,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"3V3\",\"position\":{\"x\":135.56,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"5V\",\"position\":{\"x\":138.1,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 63,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"GND\",\"position\":{\"x\":140.64,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"GND\",\"position\":{\"x\":143.18,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"VIN\",\"position\":{\"x\":145.72,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A0\",\"position\":{\"x\":148.26,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A1\",\"position\":{\"x\":150.8,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A2\",\"position\":{\"x\":153.34,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A3\",\"position\":{\"x\":155.88,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A4\",\"position\":{\"x\":158.42,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 56,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A5\",\"position\":{\"x\":160.96,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A6\",\"position\":{\"x\":163.5,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A7\",\"position\":{\"x\":166.04,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A8\",\"position\":{\"x\":168.58,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A9\",\"position\":{\"x\":171.12,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 65,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A10\",\"position\":{\"x\":173.66,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A11\",\"position\":{\"x\":176.2,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A12\",\"position\":{\"x\":178.74,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A13\",\"position\":{\"x\":181.28,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 75,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A14\",\"position\":{\"x\":183.82,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 66,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"A15\",\"position\":{\"x\":186.36,\"y\":148.26,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"SCL\",\"position\":{\"x\":121.336,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_back"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"SDA\",\"position\":{\"x\":123.876,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_back"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"AREF\",\"position\":{\"x\":126.416,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_bac"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"GND\",\"position\":{\"x\":128.956,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_back"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D13\",\"position\":{\"x\":131.496,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_back"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 56,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D12\",\"position\":{\"x\":134.036,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_back"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D11\",\"position\":{\"x\":136.576,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_back"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D10\",\"position\":{\"x\":139.116,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_back"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D9\",\"position\":{\"x\":141.656,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 71,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D8\",\"position\":{\"x\":144.196,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D7\",\"position\":{\"x\":148.26,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D6\",\"position\":{\"x\":150.8,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D5\",\"position\":{\"x\":153.34,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 77,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D4\",\"position\":{\"x\":155.88,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D3\",\"position\":{\"x\":158.42,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D2\",\"position\":{\"x\":160.96,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 56,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D1\",\"position\":{\"x\":163.5,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D0\",\"position\":{\"x\":166.04,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D14\",\"position\":{\"x\":168.58,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D15\",\"position\":{\"x\":171.12,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D16\",\"position\":{\"x\":173.66,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D17\",\"position\":{\"x\":176.2,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backen"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D18\",\"position\":{\"x\":178.74,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 65,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D19\",\"position\":{\"x\":181.28,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D20\",\"position\":{\"x\":183.82,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 68,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D21\",\"position\":{\"x\":186.36,\"y\":105.08,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":90,\"mirror\":false},\"_backe"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"5V\",\"position\":{\"x\":194,\"y\":103.81,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":\""
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D22\",\"position\":{\"x\":194,\"y\":106.35,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 65,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D24\",\"position\":{\"x\":194,\"y\":108.89,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D26\",\"position\":{\"x\":194,\"y\":111.43,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 66,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D28\",\"position\":{\"x\":194,\"y\":113.97,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D30\",\"position\":{\"x\":194,\"y\":116.51,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 51,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D32\",\"position\":{\"x\":194,\"y\":119.05,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D34\",\"position\":{\"x\":194,\"y\":121.59,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D36\",\"position\":{\"x\":194,\"y\":124.13,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D38\",\"position\":{\"x\":194,\"y\":126.67,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 63,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D40\",\"position\":{\"x\":194,\"y\":129.21,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D42\",\"position\":{\"x\":194,\"y\":131.75,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D44\",\"position\":{\"x\":194,\"y\":134.29,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D46\",\"position\":{\"x\":194,\"y\":136.83,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D48\",\"position\":{\"x\":194,\"y\":139.37,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D50\",\"position\":{\"x\":194,\"y\":141.91,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D52\",\"position\":{\"x\":194,\"y\":144.45,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"GND\",\"position\":{\"x\":194,\"y\":146.99,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend\":"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D23\",\"position\":{\"x\":186.9,\"y\":106.35,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D25\",\"position\":{\"x\":186.9,\"y\":108.89,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D27\",\"position\":{\"x\":186.9,\"y\":111.43,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D29\",\"position\":{\"x\":186.9,\"y\":113.97,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D31\",\"position\":{\"x\":186.9,\"y\":116.51,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D33\",\"position\":{\"x\":186.9,\"y\":119.05,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D35\",\"position\":{\"x\":186.9,\"y\":121.59,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 67,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D37\",\"position\":{\"x\":186.9,\"y\":124.13,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D39\",\"position\":{\"x\":186.9,\"y\":126.67,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 58,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D41\",\"position\":{\"x\":186.9,\"y\":129.21,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D43\",\"position\":{\"x\":186.9,\"y\":131.75,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 59,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D45\",\"position\":{\"x\":186.9,\"y\":134.29,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D47\",\"position\":{\"x\":186.9,\"y\":136.83,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 61,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D49\",\"position\":{\"x\":186.9,\"y\":139.37,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D51\",\"position\":{\"x\":186.9,\"y\":141.91,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"D53\",\"position\":{\"x\":186.9,\"y\":144.45,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":0.6,\"thickness\":0.1,\"rotation\":0,\"mirror\":false},\"_backend"
+    },
+    {
+      "name": "add_board_text",
+      "ms": 82,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added text annotation\",\"text\":{\"text\":\"ARDUINO MEGA 2560 SHIELD\",\"position\":{\"x\":106.5,\"y\":126.67,\"unit\":\"mm\"},\"layer\":\"F.SilkS\",\"size\":1.5,\"thickness\":0.2,\"rotation\":90,\"mi"
+    },
+    {
+      "name": "save_project",
+      "ms": 60,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_drc",
+      "ms": 2081,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 105 DRC violations\",\"summary\":{\"total\":105,\"by_severity\":{\"error\":0,\"warning\":105,\"info\":0},\"by_type\":{\"lib_footprint_issues\":5,\"text_height\":84,\"silk_overlap\":3,\"silk"
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage drc is done: 0 errors, 0 unconnected; 105 warnings (84 label text <0.8mm, 16 ref-designator silk, 5 lib-table)."
+    },
+    {
+      "name": "set_stage",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "Stage export is running."
+    },
+    {
+      "name": "export_gerbers",
+      "ms": 563,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputDir\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B11-2\\\\workspace\\\\kicad\\\\output\\\\mega-shield\\\\gerbers\",\"files\":[\"mega-shield-B"
+    },
+    {
+      "name": "export_drill",
+      "ms": 484,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputDir\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B11-2\\\\workspace\\\\kicad\\\\output\\\\mega-shield\\\\gerbers\",\"files\":[\"mega-shield-B"
+    },
+    {
+      "name": "export_sch_bom",
+      "ms": 335,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputPath\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B11-2\\\\workspace\\\\kicad\\\\output\\\\mega-shield\\\\mega-shield-bom.csv\",\"_backend\""
+    },
+    {
+      "name": "export_pos",
+      "ms": 373,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputPath\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B11-2\\\\workspace\\\\kicad\\\\output\\\\mega-shield\\\\mega-shield-pos.csv\",\"_backend\""
+    },
+    {
+      "name": "export_sch_pdf",
+      "ms": 404,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputPath\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B11-2\\\\workspace\\\\kicad\\\\output\\\\mega-shield\\\\mega-shield-schematic.pdf\",\"_ba"
+    },
+    {
+      "name": "set_stage",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Stage export is done: Gerbers, PTH/NPTH drill + maps, BOM, position CSV, schematic PDF."
+    }
+  ],
+  "toolErrors": [],
+  "files": [
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172034-062",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172035-163",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172036-318",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172037-414",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172038-564",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172039-662",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172040-818",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172041-913",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172043-060",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172044-161",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172045-335",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172046-440",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172047-597",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172048-686",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172049-814",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172050-916",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172052-062",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172053-164",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172054-311",
+    "kicad/output/mega-shield/.mcp-backups/mega-shield.kicad_pcb.20261209-172055-564",
+    "kicad/output/mega-shield/MegaShield.pretty/MS_Hdr_1x08.kicad_mod",
+    "kicad/output/mega-shield/MegaShield.pretty/MS_Hdr_1x10.kicad_mod",
+    "kicad/output/mega-shield/MegaShield.pretty/MS_Hdr_2x18.kicad_mod",
+    "kicad/output/mega-shield/MegaShield.pretty/MS_Pads_1x08.kicad_mod",
+    "kicad/output/mega-shield/MegaShield.pretty/MS_Pads_1x10.kicad_mod",
+    "kicad/output/mega-shield/MegaShield.pretty/MS_Pads_1x16_V.kicad_mod",
+    "kicad/output/mega-shield/MegaShield.pretty/MS_ProtoGrid_26x10.kicad_mod",
+    "kicad/output/mega-shield/fp-lib-table",
+    "kicad/output/mega-shield/gerbers/mega-shield-B_Cu.gbl",
+    "kicad/output/mega-shield/gerbers/mega-shield-B_Mask.gbs",
+    "kicad/output/mega-shield/gerbers/mega-shield-B_Silkscreen.gbo",
+    "kicad/output/mega-shield/gerbers/mega-shield-Edge_Cuts.gm1",
+    "kicad/output/mega-shield/gerbers/mega-shield-F_Cu.gtl",
+    "kicad/output/mega-shield/gerbers/mega-shield-F_Mask.gts",
+    "kicad/output/mega-shield/gerbers/mega-shield-F_Silkscreen.gto",
+    "kicad/output/mega-shield/gerbers/mega-shield-NPTH-drl_map.pdf",
+    "kicad/output/mega-shield/gerbers/mega-shield-NPTH.drl",
+    "kicad/output/mega-shield/gerbers/mega-shield-PTH-drl_map.pdf",
+    "kicad/output/mega-shield/gerbers/mega-shield-PTH.drl",
+    "kicad/output/mega-shield/gerbers/mega-shield-job.gbrjob",
+    "kicad/output/mega-shield/mega-shield-bom.csv",
+    "kicad/output/mega-shield/mega-shield-drc.rpt",
+    "kicad/output/mega-shield/mega-shield-pos.csv",
+    "kicad/output/mega-shield/mega-shield-schematic.pdf",
+    "kicad/output/mega-shield/mega-shield.kicad_pcb",
+    "kicad/output/mega-shield/mega-shield.kicad_prl",
+    "kicad/output/mega-shield/mega-shield.kicad_pro",
+    "kicad/output/mega-shield/mega-shield.kicad_sch",
+    "kicad/output/mega-shield/mega-shield_drc_violations.json",
+    "kicad/output/mega-shield/sym-lib-table"
+  ],
+  "events": 1277,
+  "prompt": "You are running headless for an experiment. Nobody can answer a question in this run, so do not ask one: make reasonable engineering assumptions, list them in your reply, and carry on. Build the board end to end with the KiCAD tools: create the KiCAD project named `mega-shield` in the workspace, draw the schematic, run ERC and fix the errors, place the parts, route the board, run DRC and fix the violations, then export the gerbers, the drill files, a bill of materials, a component position file and a schematic PDF into the project folder. Finish with a short summary of what you built, what you assumed, and what you could not do.\n\nThe request:\n\na blank shield that plugs onto an arduino mega 2560. every pin brought out to a labelled pad, a prototyping grid in the middle, and the header positions exactly matching the mega, including the offset that trips people up.",
+  "reply": "I'll load the plan tools and the KiCAD tools I need first.Checking which footprint libraries this KiCAD install has; the Arduino search came back empty.No libraries registered globally. Creating the project; I'll make my own symbols and footprints if still needed.Standard symbols resolve. Checking the footprint libraries the same way.Footprint libraries aren't listed by the tool, but symbols resolve. Checking whether the autorouter is available before I pick the layout, since that decides how I route about 90 nets.Now the 2×18 header for the XIO block and the prototyping-grid footprint.Footprints are in place. Registering the project library, then drawing the schematic: 7 Mega headers, each paired with a labelled breakout-pad row.168 labels placed. Running ERC.ERC is now clean (0 errors, 0 warnings). Skipping simulation (there's no circuit to simulate) and moving on to the board.Saved. Now the outline (101.6 × 53.34 mm, the Mega's 4.0 × 2.1 in), the design rules, and the header placement at the Mega positions.Reading pads back to confirm the placement: J4/J5 (the 0.16 in gap between D8 and D7) and J7.D8→D7 measures 4.064 mm (160 mil), which is the Mega's off-grid gap. Placing the prototyping grid and the five mounting holes next.The holes are placed. The grid placement didn't find the footprint by `Library:Name`, so I'm trying the bare name.The same auto-save refusal after sync; I'm saving again and reading the board back to make sure the placements and holes survived.Everything held. PROTO1 landed at the origin, so I'm moving it to its spot (0.7 in, 1.5 in from the lower-left corner).All 24 bottom-row traces are in (0.2 mm, the board default). Next: the top row (J4/J5/J6 to their pads), the even XIO pins to J17, and the 5V tie on J7.Now the 16 odd XIO pins (D23–D53). Each runs on B.Cu: a 45° step down from J7, then between the even-pin pads on the half-row gap, then back up into the J18 column.Rows D23–D37 are done; continuing with D39–D53.All 16 odd XIO traces are in. Last copper route: 5V from the power-header pad up to the XIO 5V pins, on B.Cu, running under the grid's bottom edge and up the gap beside its right column.Saving, filling the GND pour, then running DRC.DRC: 0 errors, no unconnected items, 20 warnings. Reading them.Bottom row labelled. Now the top row: SCL…D8, D7…D0, D14…D21.Top row done. Now the XIO block: even labels (D22–D52) in the gap between J17 and J7, odd labels (D23–D53) to the left of J18, plus 5V/GND on J7's end rows.All 86 pad labels plus a board title are on. Saving and re-running DRC.I built `mega-shield` end to end in KiCAD: the schematic, ERC, layout, routing, DRC and all five exports. The one thing I couldn't verify is the Mega-only part of the header layout. I placed those headers from memory with no drawing to check against, so measure them against a real Mega or the official drawing before ordering boards.\n\n**What's on the board**\n- **Size:** 101.6 × 53.34 mm, the same as the Mega (4.0 × 2.1 in), 2 layers.\n- **Headers, in inches from the lower-left corner:**\n  - Bottom edge, y = 0.1: power (NC, IOREF, RESET, 3V3, 5V, GND, GND, VIN) at x 1.1–1.8, A0–A7 at 2.0–2.7, A8–A15 at 2.9–3.6.\n  - Top edge, y = 2.0: SCL, SDA, AREF, GND, D13…D8 at 0.84–1.74, then D7…D0 at 1.9–2.6, then D14–D21 at 2.7–3.4.\n  - Right end: the 2×18 header (5V, D22–D53, GND) at x 3.8/3.9, y 1.95 down to 0.25.\n- **The offset:** the gap between D8 and D7 reads back from the board as 4.064 mm, which is the 0.16 in gap rather than the usual 0.1 in.\n- **Labelled pads:** each of the 86 header pins is wired to its own pad, and each pad has its signal name printed next to it.\n- **Prototyping grid:** 26 × 10 unconnected pads in the middle (255 pads, with 5 left out around a mounting hole).\n- **Power:** a ground fill on the bottom layer, and a 5V trace joining the power-header 5V to the 2×18 header's 5V pins.\n- **Mounting holes:** five, 3.2 mm.\n\n**Checks**\n- **ERC:** 0 errors and 0 warnings. The 15 library warnings went away once I registered the connector library for the project.\n- **DRC:** 0 errors and nothing unconnected, but 105 warnings:\n  - 84 say my 0.6 mm pin labels are below KiCAD's 0.8 mm minimum text height. Some board makers print text that small blurry.\n  - 16 are part reference names overlapping pads or other printing.\n  - 5 say the mounting-hole library isn't set up in the project.\n- **Simulation:** skipped, because the board is only connectors and wires.\n\n**Assumptions**\n- **Header positions:** the standard Uno layout I'm confident of. The Mega-only parts (D14–D21 directly after D0 with no gap, and the 2×18 header's exact position) are the least certain.\n- **Mounting holes:** at (0.55, 0.1), (0.6, 2.0), (2.6, 1.4), (3.55, 2.0) and (3.8, 0.1) in. I left out the Uno's hole at (2.6, 0.3) because it hits the A6 pad. These are also from memory.\n- **Outline:** a plain rectangle, not the Mega's exact shape.\n- **Pad positions:** the A0–A15 pads sit 0.1 in and 0.2 in left of their header pins, joined by angled traces, to make room for the D22–D53 pad columns. Because of this, the A0–A15 label sits under its pad, not over its header pin. All other pads are straight in from their pins.\n- **SDA/SCL:** the SDA/SCL pins and D20/D21 are kept separate on the shield, because the Mega already connects them.\n- **Wiring:** 0.2 mm wires. The ground fill on the back means the underside of the grid is mostly ground.\n\n**What didn't work as intended**\n- **No autorouter:** it needs Java 21 and only Java 8 is installed, so I placed every wire by hand.\n- **Footprints:** KiCAD's standard footprint libraries weren't set up, so I made my own in `MegaShield.pretty`.\n- **Grid in the schematic:** the grid could only be placed through the schematic, so it appears there as one symbol with no connections.\n- **Warnings left in:** I couldn't move part reference names or resize text with the available tools, so the silkscreen warnings above stay. KiCAD trims printing off the pads in the Gerbers.\n- **Mounting-hole warning:** I registered that library after the board was loaded, and those 5 warnings were still there on the final DRC.\n- **USB jack:** I kept the grid at x ≥ 0.7 in, but the Mega's USB-B jack sits close under the left end, so the shield may need tape or taller headers there.\n\nFiles are in `kicad/output/mega-shield/`:\n- `gerbers/` (Gerbers, PTH and NPTH drill files with maps)\n- `mega-shield-bom.csv`\n- `mega-shield-pos.csv`\n- `mega-shield-schematic.pdf`\n- `mega-shield-drc.rpt`\n\nLessons for next time\n- Do give pads an explicit shape in `create_footprint`; if you leave it out you get square pads.\n- Do run `save_project` with `force: true` right after `sync_schematic_to_board` or `refill_zones`, because their own auto-save is refused when the file changes on disk.\n- Do place board-only footprints through a pinless schematic symbol and sync; `place_component` can't find footprints from a library registered to the project.\n- Do register the KiCAD install's symbol and footprint libraries to the project before ERC and DRC when the machine has no global library tables.\n- Don't plan silkscreen labels below 0.8 mm high without checking the board's minimum text height first, because board text can't be edited or deleted afterwards.\n- Do check `check_freerouting` before layout, and plan for hand-routing with straight paths when it reports not ready."
+}

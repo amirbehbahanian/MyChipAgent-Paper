@@ -1,0 +1,110 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E13-2\\workspace\\ngspice\\output\\robot-brain-sag-940u",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E13-2\\workspace\\ngspice\\output\\robot-brain-sag-940u\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E13-2\\workspace\\ngspice\\output\\robot-brain-sag-940u\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 174,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "tran",
+      "command": "tran 10u 90m",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E13-2\\workspace\\ngspice\\output\\robot-brain-sag-940u\\tran.raw",
+      "raw_rel": "ngspice/output/robot-brain-sag-940u/tran.raw",
+      "points": 9052,
+      "scale": {
+        "name": "time",
+        "type": "time",
+        "from": 0,
+        "to": 0.09
+      },
+      "vectors": [
+        "v(bat)",
+        "i(bout)",
+        "v(n9)",
+        "v(n19)",
+        "v(v5)",
+        "i(vbat)",
+        "v(vhold)",
+        "v(vsw)"
+      ],
+      "plotname": "Transient Analysis"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "vhold_min_4V_sag",
+      "kind": "min",
+      "value": 3.629942817942529,
+      "unit": "V",
+      "how": "minimum of v(vhold), at 0.02044 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "v5_min_4V_sag",
+      "kind": "min",
+      "value": 3.429942817942528,
+      "unit": "V",
+      "how": "minimum of v(v5), at 0.02044 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "vhold_min_2ms_dropout",
+      "kind": "min",
+      "value": 5.951950197947463,
+      "unit": "V",
+      "how": "minimum of v(vhold), at 0.05204 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "v5_min_2ms_dropout",
+      "kind": "min",
+      "value": 5,
+      "unit": "V",
+      "how": "minimum of v(v5), at 0.05 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "vhold_min_6V_sag",
+      "kind": "min",
+      "value": 5.530447386693749,
+      "unit": "V",
+      "how": "minimum of v(vhold), at 0.06818 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "v5_min_6V_sag",
+      "kind": "min",
+      "value": 5,
+      "unit": "V",
+      "how": "minimum of v(v5), at 0.06 s",
+      "analysis": "tran"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "Node                                   Voltage",
+    "----                                   -------",
+    "bat                                        7.4",
+    "vsw                                    7.28438",
+    "vhold                                  6.96849",
+    "n9                                           0",
+    "n19                                          0",
+    "v5                                           5",
+    "bout#branch                             -5e-06",
+    "vbat#branch                            -3.8539",
+    "No. of Data Rows : 9052",
+    "ASCII raw file \"tran.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

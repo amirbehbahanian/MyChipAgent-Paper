@@ -1,0 +1,54 @@
+** Drc report for cubesat-mainboard.kicad_pcb **
+** Created on 2026-12-10T02:03:58 **
+** Report includes: Errors, Warnings **
+
+** Found 10 DRC violations **
+[starved_thermal]: Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)
+    Local override; error
+    @(-0.0500 mm, -0.0500 mm): Zone [GND] on F.Cu, priority 0
+    @(43.2750 mm, 49.8000 mm): Pad 2 [GND] of C7 on F.Cu
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'
+    Local override; warning
+    @(86.0000 mm, 4.0000 mm): Footprint MH2
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'
+    Local override; warning
+    @(86.0000 mm, 92.0000 mm): Footprint MH4
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'
+    Local override; warning
+    @(4.0000 mm, 4.0000 mm): Footprint MH1
+[lib_footprint_issues]: Footprint 'MountingHole_3.2mm' not found in library 'MountingHole'
+    Local override; warning
+    @(4.0000 mm, 92.0000 mm): Footprint MH3
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(26.5000 mm, 14.2900 mm): Reference field of R1
+    @(27.6000 mm, 14.0000 mm): Reference field of U1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(4.0000 mm, 4.0000 mm): Reference field of MH1
+    @(4.0000 mm, 4.0000 mm): NPTH pad of MH1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(86.0000 mm, 4.0000 mm): Reference field of MH2
+    @(86.0000 mm, 4.0000 mm): NPTH pad of MH2
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(4.0000 mm, 92.0000 mm): Reference field of MH3
+    @(4.0000 mm, 92.0000 mm): NPTH pad of MH3
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(86.0000 mm, 92.0000 mm): Reference field of MH4
+    @(86.0000 mm, 92.0000 mm): NPTH pad of MH4
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

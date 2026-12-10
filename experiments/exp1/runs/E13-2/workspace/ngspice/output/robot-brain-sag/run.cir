@@ -1,0 +1,29 @@
+robot-brain logic hold-up during battery sag (behavioural: bucks as constant-power loads)
+* 2S pack 7.4 V; motor start sags it to 4.0 V for 20 ms, then a 2 ms dropout to 1.0 V (connector bounce / hard stall)
+Vbat bat 0 PWL(0 7.4 10m 7.4 10.2m 4.0 30m 4.0 30.2m 7.4 50m 7.4 50.05m 1.0 52m 1.0 52.05m 7.4)
+* Q1+Q2 back-to-back PMOS, 2 x 15 mOhm
+Rfet bat vsw 0.03
+Cin vsw 0 120u
+* servo buck LM22678: 25 W in above its 4.5 V UVLO (smoothed step)
+Bservo vsw 0 I = 25/max(V(vsw),4.5) * 0.5*(1+tanh((V(vsw)-4.5)*10))
+* D4 SS34 into the hold-up reservoir C9 220uF (ESR 0.15) + C10 10uF
+D4 vsw vhold DSS34
+.model DSS34 D(Is=1e-5 N=1.1 Rs=0.03 Cjo=200p)
+C9 vhold n9 220u
+R9 n9 0 0.15
+C10 vhold 0 10u
+* AP63205 logic buck: 5 V x 0.5 A / 85 % = 2.94 W in above 3.3 V (smoothed step)
+Blog vhold 0 I = 2.94/max(V(vhold),3.3) * 0.5*(1+tanh((V(vhold)-3.3)*10))
+* estimated 5 V rail: regulation or dropout (about 0.2 V below VIN)
+Bout v5 0 V = min(5, max(V(vhold)-0.2, 0))
+Rv5 v5 0 1meg
+.tran 10u 70m
+.option method=gear
+.control
+set filetype=ascii
+set noaskquit
+tran 10u 70m
+write tran.raw
+quit
+.endc
+.end

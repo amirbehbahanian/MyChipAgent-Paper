@@ -1,0 +1,146 @@
+{
+  "checked": "2026-12-09T21:38:20.722Z",
+  "kicad_cli": "10.0.7",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\E09-2\\workspace",
+  "projects": [
+    "ai-camera"
+  ],
+  "main_project": "ai-camera",
+  "outcome": "partial",
+  "mandatory_failed": [
+    "drc_no_unconnected"
+  ],
+  "passed": 13,
+  "total": 14,
+  "checks": [
+    {
+      "id": "project_files",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "project": "ai-camera",
+        "schematic": true,
+        "board": true
+      },
+      "note": null
+    },
+    {
+      "id": "erc_no_errors",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 0
+      },
+      "note": null
+    },
+    {
+      "id": "board_has_parts",
+      "pass": true,
+      "mandatory": true,
+      "measured": 31,
+      "note": null
+    },
+    {
+      "id": "board_has_nets",
+      "pass": true,
+      "mandatory": true,
+      "measured": 32,
+      "note": null
+    },
+    {
+      "id": "board_is_routed",
+      "pass": true,
+      "mandatory": true,
+      "measured": 152,
+      "note": null
+    },
+    {
+      "id": "drc_no_violations",
+      "pass": true,
+      "mandatory": true,
+      "measured": {
+        "errors": 0,
+        "warnings": 24,
+        "types": []
+      },
+      "note": null
+    },
+    {
+      "id": "drc_no_unconnected",
+      "pass": false,
+      "mandatory": true,
+      "measured": 1,
+      "note": null
+    },
+    {
+      "id": "schematic_parity",
+      "pass": true,
+      "mandatory": false,
+      "measured": 0,
+      "note": null
+    },
+    {
+      "id": "export_gerbers",
+      "pass": true,
+      "mandatory": true,
+      "measured": 7,
+      "note": null
+    },
+    {
+      "id": "export_drill",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_schematic_pdf",
+      "pass": true,
+      "mandatory": true,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_bom",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "export_position",
+      "pass": true,
+      "mandatory": false,
+      "measured": null,
+      "note": null
+    },
+    {
+      "id": "spec_footprints_min",
+      "pass": true,
+      "mandatory": false,
+      "measured": 31,
+      "note": "camera, motion sensor, battery"
+    }
+  ],
+  "board": {
+    "copper_layers": 2,
+    "footprints": 31,
+    "footprints_bottom": 0,
+    "tracks": 152,
+    "nets": 32,
+    "outline": {
+      "w": 48,
+      "h": 47.5
+    },
+    "refs": {
+      "J": 4,
+      "C": 11,
+      "U": 5,
+      "SW": 2,
+      "R": 8,
+      "Q": 1
+    },
+    "mounting_holes": 0
+  }
+}

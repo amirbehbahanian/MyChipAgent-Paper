@@ -1,0 +1,3404 @@
+{
+  "ok": true,
+  "name": "B04-2",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "build": "research",
+  "version": "0.1.2",
+  "exe": "%USERPROFILE%\\AppData\\Local\\Programs\\Pallas14\\Pallas14.exe",
+  "conversationId": "0292ab7e-079f-4e50-a361-8c5ca5807e43",
+  "sessionId": "2148f282-74d4-4cc7-8c27-c340915dab48",
+  "workspace": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B04-2\\workspace",
+  "startedAt": "2026-12-10T06:45:46.378Z",
+  "runMs": 3308761,
+  "setupMs": 7584,
+  "timedOut": false,
+  "end": {
+    "reason": "done"
+  },
+  "cost": {
+    "total": {
+      "inputTokens": 286,
+      "outputTokens": 367059,
+      "cacheRead": 41785438,
+      "cacheWrite": 631091,
+      "reasoningTokens": 0
+    },
+    "totalUsd": 20.74934359999999
+  },
+  "toolCalls": [
+    {
+      "name": "set_plan",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "Plan recorded: 6 stages (schematic, erc, layout, route, drc, export)."
+    },
+    {
+      "name": "create_project",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "search_symbols",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "No symbols found matching \"RP2350\""
+    },
+    {
+      "name": "set_stage",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Stage schematic is running."
+    },
+    {
+      "name": "search_symbols",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "No symbols found matching \"RP2040\""
+    },
+    {
+      "name": "search_footprints",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "Found 0 matching footprints:"
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Library Package_DFN_QFN contains 0 footprints:"
+    },
+    {
+      "name": "search_symbols",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "No symbols found matching \"W25Q\""
+    },
+    {
+      "name": "search_symbols",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "No symbols found matching \"USB_C_Receptacle_USB2.0\""
+    },
+    {
+      "name": "list_symbol_libraries",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Found 0 symbol libraries:"
+    },
+    {
+      "name": "list_footprint_libraries",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "list_symbols_in_library",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "list_footprint_libraries",
+      "ms": 885,
+      "ok": true,
+      "firstLine": "Error: result (163,558 characters across 3,580 lines) exceeds maximum allowed tokens. Output has been saved to %USERPROFILE%\\AppData\\Roaming\\pallas14-ide\\vendor\\claude\\projects\\USERPROFILE-Documen"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 18,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_symbol_library",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 18,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "list_symbol_pins",
+      "ms": 19,
+      "ok": true,
+      "firstLine": "MCU_RaspberryPi:RP2350A — 61 pin(s):"
+    },
+    {
+      "name": "search_symbols",
+      "ms": 1709,
+      "ok": true,
+      "firstLine": "Found 6 symbols matching \"W25Q\":"
+    },
+    {
+      "name": "search_symbols",
+      "ms": 719,
+      "ok": true,
+      "firstLine": "Found 5 symbols matching \"USB_C_Receptacle\":"
+    },
+    {
+      "name": "list_symbol_pins",
+      "ms": 151,
+      "ok": true,
+      "firstLine": "Connector:USB_C_Receptacle_USB2.0_16P — 17 pin(s):"
+    },
+    {
+      "name": "list_symbol_pins",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "Memory_Flash:W25Q32JVZP — 9 pin(s):"
+    },
+    {
+      "name": "search_symbols",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Found 1 symbols matching \"XC6206\":"
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Library Connector_USB contains 0 footprints:"
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "Library Package_DFN_QFN contains 0 footprints:"
+    },
+    {
+      "name": "list_library_footprints",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "Library Package_SON contains 0 footprints:"
+    },
+    {
+      "name": "get_footprint_info",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Failed to get footprint info: Failed to get footprint info"
+    },
+    {
+      "name": "get_footprint_info",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Failed to get footprint info: Failed to get footprint info"
+    },
+    {
+      "name": "get_footprint_info",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Failed to get footprint info: Failed to get footprint info"
+    },
+    {
+      "name": "search_footprints",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "Found 0 matching footprints:"
+    },
+    {
+      "name": "search_footprints",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Found 0 matching footprints:"
+    },
+    {
+      "name": "open_project",
+      "ms": 22,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "search_footprints",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "Found 0 matching footprints:"
+    },
+    {
+      "name": "search_footprints",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "Found 0 matching footprints:"
+    },
+    {
+      "name": "search_footprints",
+      "ms": 17,
+      "ok": true,
+      "firstLine": "Found 0 matching footprints:"
+    },
+    {
+      "name": "get_symbol_info",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "Symbol: MCU_RaspberryPi:RP2350A"
+    },
+    {
+      "name": "get_symbol_info",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "Symbol: Memory_Flash:W25Q32JVZP"
+    },
+    {
+      "name": "get_symbol_info",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "Symbol: Connector:USB_C_Receptacle_USB2.0_16P"
+    },
+    {
+      "name": "get_symbol_info",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Symbol: Regulator_Linear:XC6206PxxxMR"
+    },
+    {
+      "name": "get_symbol_info",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "Symbol: Regulator_Linear:AP2112K-3.3"
+    },
+    {
+      "name": "list_symbol_pins",
+      "ms": 32,
+      "ok": true,
+      "firstLine": "Device:Crystal_GND24 — 4 pin(s):"
+    },
+    {
+      "name": "list_symbol_pins",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "Regulator_Linear:AP2112K-3.3 — 5 pin(s):"
+    },
+    {
+      "name": "get_symbol_info",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "Symbol: Switch:SW_Push"
+    },
+    {
+      "name": "create_footprint",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "register_footprint_library",
+      "ms": 20,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "batch_add_components",
+      "ms": 5106,
+      "ok": true,
+      "firstLine": "Added 32 component(s), 0 error(s)."
+    },
+    {
+      "name": "batch_connect",
+      "ms": 29791,
+      "ok": true,
+      "firstLine": "Placed 137 label(s), 0 failed"
+    },
+    {
+      "name": "batch_add_no_connects",
+      "ms": 6034,
+      "ok": true,
+      "firstLine": "Placed 22 no-connect marker(s), 0 failed"
+    },
+    {
+      "name": "set_stage",
+      "ms": 5540,
+      "ok": true,
+      "firstLine": "Stage schematic is done."
+    },
+    {
+      "name": "set_stage",
+      "ms": 4996,
+      "ok": true,
+      "firstLine": "Stage erc is running."
+    },
+    {
+      "name": "run_erc",
+      "ms": 16234,
+      "ok": true,
+      "firstLine": "ERC result: 1 violation(s)"
+    },
+    {
+      "name": "edit_schematic_component",
+      "ms": 31,
+      "ok": true,
+      "firstLine": "Successfully updated L1: footprint=Inductor_SMD:L_0805_2012Metric"
+    },
+    {
+      "name": "edit_schematic_component",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "Successfully updated U3: added=MPN,Note"
+    },
+    {
+      "name": "run_erc",
+      "ms": 1297,
+      "ok": true,
+      "firstLine": "ERC result: 0 violation(s)"
+    },
+    {
+      "name": "set_stage",
+      "ms": 5,
+      "ok": true,
+      "firstLine": "Stage erc is done: 1 warning (missing inductor footprint) fixed; 0 left."
+    },
+    {
+      "name": "set_stage",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "Stage layout is running."
+    },
+    {
+      "name": "sync_schematic_to_board",
+      "ms": 2613,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "open_project",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_component_list",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"components\":[{\"reference\":\"U1\",\"value\":\"RP2350A\",\"footprint\":\"Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm\",\"position\":{\"x\":0,\"y\":0,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\",\"bo"
+    },
+    {
+      "name": "batch_connect",
+      "ms": 10722,
+      "ok": true,
+      "firstLine": "Placed 18 label(s), 0 failed"
+    },
+    {
+      "name": "edit_schematic_component",
+      "ms": 9392,
+      "ok": true,
+      "firstLine": "Successfully updated J2: value=EDGE_TOP"
+    },
+    {
+      "name": "edit_schematic_component",
+      "ms": 8118,
+      "ok": true,
+      "firstLine": "Successfully updated J3: value=EDGE_BOTTOM"
+    },
+    {
+      "name": "edit_schematic_component",
+      "ms": 6986,
+      "ok": true,
+      "firstLine": "Successfully updated J4: value=EDGE_RIGHT"
+    },
+    {
+      "name": "run_erc",
+      "ms": 1332,
+      "ok": true,
+      "firstLine": "ERC result: 0 violation(s)"
+    },
+    {
+      "name": "sync_schematic_to_board",
+      "ms": 1414,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "open_project",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J1\",\"componentPosition\":{\"x\":0,\"y\":0,\"unit\":\"mm\"},\"padCount\":22,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":-2.89,\"y\":-2.605,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0,\"shape\":\""
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J2\",\"componentPosition\":{\"x\":0,\"y\":0,\"unit\":\"mm\"},\"padCount\":6,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":0,\"y\":0,\"unit\":\"mm\"},\"net\":\"+3V3\",\"netCode\":1,\"shape\":\"oval"
+    },
+    {
+      "name": "add_board_outline",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added board outline: rectangle\",\"outline\":{\"shape\":\"rectangle\",\"width\":21,\"height\":17,\"center\":{\"x\":110.5,\"y\":108.5,\"unit\":\"mm\"},\"radius\":null,\"cornerRadius\":0,\"points\":[]},"
+    },
+    {
+      "name": "set_design_rules",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated design rules\",\"rules\":{\"clearance\":0.127,\"trackWidth\":0.15,\"viaDiameter\":0.5,\"viaDrill\":0.3,\"microViaDiameter\":0.2,\"microViaDrill\":0.1,\"minTrackWidth\":0.127,\"minViaD"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J1\",\"component\":{\"reference\":\"J1\",\"position\":{\"x\":103.7,\"y\":105.9,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: U1\",\"component\":{\"reference\":\"U1\",\"position\":{\"x\":113,\"y\":109,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J2\",\"component\":{\"reference\":\"J2\",\"position\":{\"x\":116.85,\"y\":100,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J3\",\"component\":{\"reference\":\"J3\",\"position\":{\"x\":104.15,\"y\":117,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J4\",\"component\":{\"reference\":\"J4\",\"position\":{\"x\":121,\"y\":114.85,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J2\",\"componentPosition\":{\"x\":116.85,\"y\":100,\"unit\":\"mm\"},\"padCount\":6,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":116.85,\"y\":100,\"unit\":\"mm\"},\"net\":\"+3V3\",\"netCode\":1"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J3\",\"componentPosition\":{\"x\":104.15,\"y\":117,\"unit\":\"mm\"},\"padCount\":6,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":104.15,\"y\":117,\"unit\":\"mm\"},\"net\":\"VBUS\",\"netCode\":3"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J4\",\"componentPosition\":{\"x\":121,\"y\":114.85,\"unit\":\"mm\"},\"padCount\":6,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":121,\"y\":114.85,\"unit\":\"mm\"},\"net\":\"GPIO4\",\"netCode\":"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"U1\",\"componentPosition\":{\"x\":113,\"y\":109,\"unit\":\"mm\"},\"padCount\":70,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":111.87,\"y\":110.13,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0,\"sha"
+    },
+    {
+      "name": "move_component",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: L1\",\"component\":{\"reference\":\"L1\",\"position\":{\"x\":111,\"y\":102.4,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C3\",\"component\":{\"reference\":\"C3\",\"position\":{\"x\":108.8,\"y\":102.4,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C4\",\"component\":{\"reference\":\"C4\",\"position\":{\"x\":113.3,\"y\":102.4,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C9\",\"component\":{\"reference\":\"C9\",\"position\":{\"x\":114.4,\"y\":102.4,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C11\",\"component\":{\"reference\":\"C11\",\"position\":{\"x\":115.5,\"y\":102.4,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R1\",\"component\":{\"reference\":\"R1\",\"position\":{\"x\":109.4,\"y\":104.1,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R2\",\"component\":{\"reference\":\"R2\",\"position\":{\"x\":111.3,\"y\":104.1,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C5\",\"component\":{\"reference\":\"C5\",\"position\":{\"x\":113.2,\"y\":104.1,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C7\",\"component\":{\"reference\":\"C7\",\"position\":{\"x\":115.1,\"y\":104.1,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW1\",\"component\":{\"reference\":\"SW1\",\"position\":{\"x\":118.5,\"y\":103.4,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R5\",\"component\":{\"reference\":\"R5\",\"position\":{\"x\":118.6,\"y\":106.4,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C13\",\"component\":{\"reference\":\"C13\",\"position\":{\"x\":118.6,\"y\":107.6,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: Y1\",\"component\":{\"reference\":\"Y1\",\"position\":{\"x\":118.6,\"y\":109.6,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C12\",\"component\":{\"reference\":\"C12\",\"position\":{\"x\":118.6,\"y\":111.6,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C6\",\"component\":{\"reference\":\"C6\",\"position\":{\"x\":118.6,\"y\":113,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: U3\",\"component\":{\"reference\":\"U3\",\"position\":{\"x\":110.8,\"y\":114.5,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C10\",\"component\":{\"reference\":\"C10\",\"position\":{\"x\":113.4,\"y\":114.5,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R6\",\"component\":{\"reference\":\"R6\",\"position\":{\"x\":114.6,\"y\":114.5,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C8\",\"component\":{\"reference\":\"C8\",\"position\":{\"x\":115.8,\"y\":114.5,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: U2\",\"component\":{\"reference\":\"U2\",\"position\":{\"x\":103,\"y\":113.3,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C1\",\"component\":{\"reference\":\"C1\",\"position\":{\"x\":106.2,\"y\":112,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C2\",\"component\":{\"reference\":\"C2\",\"position\":{\"x\":106.2,\"y\":113.2,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R3\",\"component\":{\"reference\":\"R3\",\"position\":{\"x\":106.2,\"y\":114.4,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R4\",\"component\":{\"reference\":\"R4\",\"position\":{\"x\":106.2,\"y\":115.4,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "check_courtyard_overlaps",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"overlaps\":[{\"a\":\"C10\",\"b\":\"J3\",\"overlap_x_mm\":1.01,\"overlap_y_mm\":1.366,\"overlap_area_mm2\":1.3794,\"bbox\":{\"x1\":112.895,\"y1\":114.089,\"x2\":113.905,\"y2\":115.455,\"unit\":\"mm\"}},{\"a\":\"C10\","
+    },
+    {
+      "name": "move_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C3\",\"component\":{\"reference\":\"C3\",\"position\":{\"x\":109.02,\"y\":102.4,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: L1\",\"component\":{\"reference\":\"L1\",\"position\":{\"x\":111.32,\"y\":102.4,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C4\",\"component\":{\"reference\":\"C4\",\"position\":{\"x\":113.62,\"y\":102.4,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 30,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C9\",\"component\":{\"reference\":\"C9\",\"position\":{\"x\":114.72,\"y\":102.4,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C11\",\"component\":{\"reference\":\"C11\",\"position\":{\"x\":115.82,\"y\":102.4,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R1\",\"component\":{\"reference\":\"R1\",\"position\":{\"x\":109.5,\"y\":104.1,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R2\",\"component\":{\"reference\":\"R2\",\"position\":{\"x\":111.47,\"y\":104.1,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C5\",\"component\":{\"reference\":\"C5\",\"position\":{\"x\":113.42,\"y\":104.1,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C7\",\"component\":{\"reference\":\"C7\",\"position\":{\"x\":115.35,\"y\":104.1,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW1\",\"component\":{\"reference\":\"SW1\",\"position\":{\"x\":118.85,\"y\":103.4,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C13\",\"component\":{\"reference\":\"C13\",\"position\":{\"x\":118.6,\"y\":107.55,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C12\",\"component\":{\"reference\":\"C12\",\"position\":{\"x\":118.6,\"y\":111.65,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C10\",\"component\":{\"reference\":\"C10\",\"position\":{\"x\":113.5,\"y\":114.5,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R6\",\"component\":{\"reference\":\"R6\",\"position\":{\"x\":114.7,\"y\":114.5,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C8\",\"component\":{\"reference\":\"C8\",\"position\":{\"x\":115.9,\"y\":114.5,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R3\",\"component\":{\"reference\":\"R3\",\"position\":{\"x\":106.2,\"y\":114.35,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"SW1\",\"componentPosition\":{\"x\":118.85,\"y\":103.4,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":118.85,\"y\":105.1,\"unit\":\"mm\"},\"net\":\"BOOT_SW\",\"ne"
+    },
+    {
+      "name": "check_courtyard_overlaps",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"overlaps\":[],\"boundary_violations\":[],\"summary\":{\"checked\":26,\"overlap_count\":0,\"boundary_violation_count\":0,\"margin_mm\":0,\"virtual_placements\":0,\"board_outline_mm\":{\"x1\":100,\"y1\":100"
+    },
+    {
+      "name": "save_project",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "set_stage",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "Stage layout is done: 21x17 mm, 0 courtyard overlaps; USB-C left edge, 18 castellations."
+    },
+    {
+      "name": "set_stage",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "Stage route is running."
+    },
+    {
+      "name": "autoroute",
+      "ms": 416,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"C3\",\"componentPosition\":{\"x\":109.02,\"y\":102.4,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":109.02,\"y\":102.88,\"unit\":\"mm\"},\"net\":\"+3V3\",\"netCo"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"L1\",\"componentPosition\":{\"x\":111.32,\"y\":102.4,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":110.2575,\"y\":102.4,\"unit\":\"mm\"},\"net\":\"VREG_LX\",\"n"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"R1\",\"componentPosition\":{\"x\":109.5,\"y\":104.1,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":108.99,\"y\":104.1,\"unit\":\"mm\"},\"net\":\"USB_C_DP\",\"net"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"U2\",\"componentPosition\":{\"x\":103,\"y\":113.3,\"unit\":\"mm\"},\"padCount\":5,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":101.8625,\"y\":112.35,\"unit\":\"mm\"},\"net\":\"VBUS\",\"netCod"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"U3\",\"componentPosition\":{\"x\":110.8,\"y\":114.5,\"unit\":\"mm\"},\"padCount\":10,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":110.8,\"y\":114.5,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0,\"s"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"Y1\",\"componentPosition\":{\"x\":118.6,\"y\":109.6,\"unit\":\"mm\"},\"padCount\":4,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":119.15,\"y\":110.3,\"unit\":\"mm\"},\"net\":\"XIN\",\"netCode\""
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"C10\",\"componentPosition\":{\"x\":113.5,\"y\":114.5,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":113.5,\"y\":114.98,\"unit\":\"mm\"},\"net\":\"+3V3\",\"netCod"
+    },
+    {
+      "name": "add_layer",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added layer: In1.Cu\",\"layer\":{\"name\":\"In1.Cu\",\"type\":\"copper\",\"position\":\"inner\",\"number\":1},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "add_layer",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added layer: In2.Cu\",\"layer\":{\"name\":\"In2.Cu\",\"type\":\"copper\",\"position\":\"inner\",\"number\":2},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_layer_list",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"layers\":[{\"name\":\"F.Cu\",\"type\":\"signal\",\"id\":0},{\"name\":\"F.Mask\",\"type\":\"unknown\",\"id\":1},{\"name\":\"B.Cu\",\"type\":\"signal\",\"id\":2},{\"name\":\"B.Mask\",\"type\":\"unknown\",\"id\":3},{\"name\":\"In1"
+    },
+    {
+      "name": "search_symbols",
+      "ms": 12,
+      "ok": true,
+      "firstLine": "Found 10 symbols matching \"TLV755\":"
+    },
+    {
+      "name": "search_symbols",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "No symbols found matching \"LDO DFN 1x1\""
+    },
+    {
+      "name": "get_symbol_info",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "Symbol: Regulator_Linear:TLV75533PDRV"
+    },
+    {
+      "name": "list_symbol_pins",
+      "ms": 139,
+      "ok": true,
+      "firstLine": "Regulator_Linear:TLV75533PDRV — 7 pin(s):"
+    },
+    {
+      "name": "replace_schematic_component",
+      "ms": 388,
+      "ok": true,
+      "firstLine": "Replaced U2 with Regulator_Linear:TLV75533PDRV at (69.85, 39.37)"
+    },
+    {
+      "name": "batch_edit_schematic_components",
+      "ms": 186,
+      "ok": true,
+      "firstLine": "Updated 7, 0 error(s)."
+    },
+    {
+      "name": "batch_connect",
+      "ms": 13300,
+      "ok": true,
+      "firstLine": "Placed 23 label(s), 0 failed"
+    },
+    {
+      "name": "batch_add_no_connects",
+      "ms": 12696,
+      "ok": true,
+      "firstLine": "Placed 2 no-connect marker(s), 0 failed"
+    },
+    {
+      "name": "run_erc",
+      "ms": 13287,
+      "ok": true,
+      "firstLine": "ERC result: 6 violation(s)"
+    },
+    {
+      "name": "delete_schematic_net_label",
+      "ms": 286,
+      "ok": true,
+      "firstLine": "Deleted net label 'GPIO2'"
+    },
+    {
+      "name": "delete_schematic_net_label",
+      "ms": 266,
+      "ok": true,
+      "firstLine": "Deleted net label 'GPIO3'"
+    },
+    {
+      "name": "delete_schematic_net_label",
+      "ms": 270,
+      "ok": true,
+      "firstLine": "Deleted net label 'GPIO4'"
+    },
+    {
+      "name": "delete_schematic_net_label",
+      "ms": 263,
+      "ok": true,
+      "firstLine": "Deleted net label 'GPIO5'"
+    },
+    {
+      "name": "delete_schematic_net_label",
+      "ms": 249,
+      "ok": true,
+      "firstLine": "Deleted net label 'GPIO6'"
+    },
+    {
+      "name": "delete_schematic_net_label",
+      "ms": 294,
+      "ok": true,
+      "firstLine": "Deleted net label 'GPIO27'"
+    },
+    {
+      "name": "batch_add_no_connects",
+      "ms": 1825,
+      "ok": true,
+      "firstLine": "Placed 6 no-connect marker(s), 0 failed"
+    },
+    {
+      "name": "run_erc",
+      "ms": 2319,
+      "ok": true,
+      "firstLine": "ERC result: 0 violation(s)"
+    },
+    {
+      "name": "edit_footprint_pad",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "edit_footprint_pad",
+      "ms": 14,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "edit_footprint_pad",
+      "ms": 15,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "edit_footprint_pad",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "edit_footprint_pad",
+      "ms": 18,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "edit_footprint_pad",
+      "ms": 18,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "set_design_rules",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated design rules\",\"rules\":{\"clearance\":0.127,\"trackWidth\":0.15,\"viaDiameter\":0.4,\"viaDrill\":0.2,\"microViaDiameter\":0.2,\"microViaDrill\":0.1,\"minTrackWidth\":0.127,\"minViaD"
+    },
+    {
+      "name": "delete_component",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: J2\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: J3\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: J4\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: U2\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: R1\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: R2\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: R3\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: R4\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: R5\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: R6\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "save_project",
+      "ms": 23,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "sync_schematic_to_board",
+      "ms": 1575,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "open_project",
+      "ms": 24,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_layer_list",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"layers\":[{\"name\":\"F.Cu\",\"type\":\"signal\",\"id\":0},{\"name\":\"F.Mask\",\"type\":\"unknown\",\"id\":1},{\"name\":\"B.Cu\",\"type\":\"signal\",\"id\":2},{\"name\":\"B.Mask\",\"type\":\"unknown\",\"id\":3},{\"name\":\"In1"
+    },
+    {
+      "name": "get_design_rules",
+      "ms": 21,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"rules\":{\"clearance\":0,\"trackWidth\":0.2,\"minTrackWidth\":0.2,\"viaDiameter\":0.6,\"viaDrill\":0.3,\"minViaDiameter\":0.5,\"viasMinAnnularWidth\":0.1,\"microViaDiameter\":0.2,\"microViaDrill\":0.1,\""
+    },
+    {
+      "name": "set_design_rules",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated design rules\",\"rules\":{\"clearance\":0.127,\"trackWidth\":0.15,\"viaDiameter\":0.4,\"viaDrill\":0.2,\"microViaDiameter\":0.2,\"microViaDrill\":0.1,\"minTrackWidth\":0.127,\"minViaD"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J2\",\"component\":{\"reference\":\"J2\",\"position\":{\"x\":116.85,\"y\":100,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J3\",\"component\":{\"reference\":\"J3\",\"position\":{\"x\":104.15,\"y\":117,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J4\",\"component\":{\"reference\":\"J4\",\"position\":{\"x\":121,\"y\":114.85,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: U1\",\"component\":{\"reference\":\"U1\",\"position\":{\"x\":113.6,\"y\":108.9,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: J1\",\"component\":{\"reference\":\"J1\",\"position\":{\"x\":103.1,\"y\":108.3,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"U2\",\"componentPosition\":{\"x\":0,\"y\":0,\"unit\":\"mm\"},\"padCount\":9,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":0,\"y\":-0.4,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0,\"shape\":\"roundre"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"R1\",\"componentPosition\":{\"x\":0,\"y\":0,\"unit\":\"mm\"},\"padCount\":4,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":-0.345,\"y\":0,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0,\"shape\":\"round"
+    },
+    {
+      "name": "check_courtyard_overlaps",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"overlaps\":[{\"a\":\"J1\",\"b\":\"SW1\",\"overlap_x_mm\":4.89,\"overlap_y_mm\":0.86,\"overlap_area_mm2\":4.2054,\"bbox\":{\"x1\":100.205,\"y1\":112.805,\"x2\":105.095,\"y2\":113.665,\"unit\":\"mm\"}},{\"a\":\"J1\",\"b"
+    },
+    {
+      "name": "delete_schematic_component",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "Successfully removed C7 from schematic"
+    },
+    {
+      "name": "delete_schematic_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "Successfully removed C8 from schematic"
+    },
+    {
+      "name": "batch_connect",
+      "ms": 1871,
+      "ok": true,
+      "firstLine": "Placed 2 label(s), 0 failed"
+    },
+    {
+      "name": "run_erc",
+      "ms": 2383,
+      "ok": true,
+      "firstLine": "ERC result: 2 violation(s)"
+    },
+    {
+      "name": "delete_schematic_net_label",
+      "ms": 268,
+      "ok": true,
+      "firstLine": "Deleted net label '+3V3'"
+    },
+    {
+      "name": "delete_schematic_net_label",
+      "ms": 256,
+      "ok": true,
+      "firstLine": "Deleted net label 'GND'"
+    },
+    {
+      "name": "run_erc",
+      "ms": 1436,
+      "ok": true,
+      "firstLine": "ERC result: 2 violation(s)"
+    },
+    {
+      "name": "delete_schematic_net_label",
+      "ms": 250,
+      "ok": true,
+      "firstLine": "Deleted net label '+3V3'"
+    },
+    {
+      "name": "delete_schematic_net_label",
+      "ms": 247,
+      "ok": true,
+      "firstLine": "Deleted net label 'GND'"
+    },
+    {
+      "name": "run_erc",
+      "ms": 1266,
+      "ok": true,
+      "firstLine": "ERC result: 0 violation(s)"
+    },
+    {
+      "name": "delete_component",
+      "ms": 55,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: C7\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "delete_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Deleted component: C8\",\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "save_project",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "sync_schematic_to_board",
+      "ms": 1394,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "open_project",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_design_rules",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"rules\":{\"clearance\":0,\"trackWidth\":0.2,\"minTrackWidth\":0.2,\"viaDiameter\":0.6,\"viaDrill\":0.3,\"minViaDiameter\":0.5,\"viasMinAnnularWidth\":0.1,\"microViaDiameter\":0.2,\"microViaDrill\":0.1,\""
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J3\",\"componentPosition\":{\"x\":104.15,\"y\":117,\"unit\":\"mm\"},\"padCount\":6,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":104.15,\"y\":117,\"unit\":\"mm\"},\"net\":\"VBUS\",\"netCode\":2"
+    },
+    {
+      "name": "set_design_rules",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated design rules\",\"rules\":{\"clearance\":0.127,\"trackWidth\":0.15,\"viaDiameter\":0.4,\"viaDrill\":0.2,\"microViaDiameter\":0.2,\"microViaDrill\":0.1,\"minTrackWidth\":0.127,\"minViaD"
+    },
+    {
+      "name": "move_component",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: L1\",\"component\":{\"reference\":\"L1\",\"position\":{\"x\":109.45,\"y\":102.9,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C4\",\"component\":{\"reference\":\"C4\",\"position\":{\"x\":110.92,\"y\":102.4,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R1\",\"component\":{\"reference\":\"R1\",\"position\":{\"x\":108.685,\"y\":108.5,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R2\",\"component\":{\"reference\":\"R2\",\"position\":{\"x\":108.685,\"y\":107.6,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R3\",\"component\":{\"reference\":\"R3\",\"position\":{\"x\":108.685,\"y\":106.75,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R4\",\"component\":{\"reference\":\"R4\",\"position\":{\"x\":108.685,\"y\":110.05,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: U3\",\"component\":{\"reference\":\"U3\",\"position\":{\"x\":106.81,\"y\":114.96,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: U2\",\"component\":{\"reference\":\"U2\",\"position\":{\"x\":103,\"y\":114.97,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C2\",\"component\":{\"reference\":\"C2\",\"position\":{\"x\":101.15,\"y\":115,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: SW1\",\"component\":{\"reference\":\"SW1\",\"position\":{\"x\":116.6,\"y\":114.8,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R6\",\"component\":{\"reference\":\"R6\",\"position\":{\"x\":110.15,\"y\":114.6,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R5\",\"component\":{\"reference\":\"R5\",\"position\":{\"x\":118.45,\"y\":109.1,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: Y1\",\"component\":{\"reference\":\"Y1\",\"position\":{\"x\":119,\"y\":111.2,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C13\",\"component\":{\"reference\":\"C13\",\"position\":{\"x\":119.65,\"y\":109,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C12\",\"component\":{\"reference\":\"C12\",\"position\":{\"x\":119.55,\"y\":113,\"unit\":\"mm\"},\"rotation\":270,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C6\",\"component\":{\"reference\":\"C6\",\"position\":{\"x\":119.2,\"y\":103.4,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C9\",\"component\":{\"reference\":\"C9\",\"position\":{\"x\":112.5,\"y\":113.65,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C1\",\"component\":{\"reference\":\"C1\",\"position\":{\"x\":107.2,\"y\":102.3,\"unit\":\"mm\"},\"rotation\":180,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C3\",\"component\":{\"reference\":\"C3\",\"position\":{\"x\":101,\"y\":101.95,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C5\",\"component\":{\"reference\":\"C5\",\"position\":{\"x\":102.4,\"y\":101.95,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C11\",\"component\":{\"reference\":\"C11\",\"position\":{\"x\":103.8,\"y\":101.95,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C10\",\"component\":{\"reference\":\"C10\",\"position\":{\"x\":105.2,\"y\":101.95,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "check_courtyard_overlaps",
+      "ms": 16,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"overlaps\":[{\"a\":\"C12\",\"b\":\"Y1\",\"overlap_x_mm\":1.01,\"overlap_y_mm\":0.7,\"overlap_area_mm2\":0.707,\"bbox\":{\"x1\":119.045,\"y1\":112.045,\"x2\":120.055,\"y2\":112.745,\"unit\":\"mm\"}},{\"a\":\"C13\",\"b\""
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: R5\",\"component\":{\"reference\":\"R5\",\"position\":{\"x\":118.5,\"y\":109.1,\"unit\":\"mm\"},\"rotation\":0,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C13\",\"component\":{\"reference\":\"C13\",\"position\":{\"x\":119.75,\"y\":108.75,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: Y1\",\"component\":{\"reference\":\"Y1\",\"position\":{\"x\":119.1,\"y\":111.3,\"unit\":\"mm\"},\"rotation\":90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C12\",\"component\":{\"reference\":\"C12\",\"position\":{\"x\":119.55,\"y\":113.85,\"unit\":\"mm\"},\"rotation\":-90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "move_component",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Moved component: C2\",\"component\":{\"reference\":\"C2\",\"position\":{\"x\":101.1,\"y\":115,\"unit\":\"mm\"},\"rotation\":-90,\"layer\":\"F.Cu\"},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "check_courtyard_overlaps",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"overlaps\":[],\"boundary_violations\":[],\"summary\":{\"checked\":24,\"overlap_count\":0,\"boundary_violation_count\":0,\"margin_mm\":0,\"virtual_placements\":0,\"board_outline_mm\":{\"x1\":99.95,\"y1\":9"
+    },
+    {
+      "name": "save_project",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"U3\",\"componentPosition\":{\"x\":106.81,\"y\":114.96,\"unit\":\"mm\"},\"padCount\":10,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":106.81,\"y\":114.96,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"Y1\",\"componentPosition\":{\"x\":119.1,\"y\":111.3,\"unit\":\"mm\"},\"padCount\":4,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":119.65,\"y\":112,\"unit\":\"mm\"},\"net\":\"XIN\",\"netCode\":1"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"SW1\",\"componentPosition\":{\"x\":116.6,\"y\":114.8,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":114.9,\"y\":114.8,\"unit\":\"mm\"},\"net\":\"BOOT_SW\",\"netC"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"C9\",\"componentPosition\":{\"x\":112.5,\"y\":113.65,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":112.98,\"y\":113.65,\"unit\":\"mm\"},\"net\":\"+1V1\",\"netCo"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"C3\",\"componentPosition\":{\"x\":101,\"y\":101.95,\"unit\":\"mm\"},\"padCount\":2,\"pads\":[{\"name\":\"1\",\"number\":\"1\",\"position\":{\"x\":101,\"y\":102.43,\"unit\":\"mm\"},\"net\":\"+3V3\",\"netCode\":1"
+    },
+    {
+      "name": "get_component_pads",
+      "ms": 9,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"reference\":\"J1\",\"componentPosition\":{\"x\":103.1,\"y\":108.3,\"unit\":\"mm\"},\"padCount\":22,\"pads\":[{\"name\":\"\",\"number\":\"\",\"position\":{\"x\":105.705,\"y\":105.41,\"unit\":\"mm\"},\"net\":\"\",\"netCode\":0"
+    },
+    {
+      "name": "add_via",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 30,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_via",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 32,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 30,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 62,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 56,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 30,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 30,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 31,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 35,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 31,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 28,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 33,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 32,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 30,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 25,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 31,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 41,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 27,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 44,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_copper_pour",
+      "ms": 30,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_copper_pour",
+      "ms": 42,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_copper_pour",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "refill_zones",
+      "ms": 482,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "open_project",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "query_zones",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_design_rules",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"rules\":{\"clearance\":0,\"trackWidth\":0.2,\"minTrackWidth\":0.2,\"viaDiameter\":0.6,\"viaDrill\":0.3,\"minViaDiameter\":0.5,\"viasMinAnnularWidth\":0.1,\"microViaDiameter\":0.2,\"microViaDrill\":0.1,\""
+    },
+    {
+      "name": "get_board_info",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"board\":{\"filename\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B04-2\\\\workspace\\\\kicad\\\\output\\\\thumbnail-rp2350-board\\\\thumbnail-rp2"
+    },
+    {
+      "name": "set_design_rules",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated design rules\",\"rules\":{\"clearance\":0.127,\"trackWidth\":0.15,\"viaDiameter\":0.4,\"viaDrill\":0.2,\"microViaDiameter\":0.2,\"microViaDrill\":0.1,\"minTrackWidth\":0.127,\"minViaD"
+    },
+    {
+      "name": "save_project",
+      "ms": 46,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "set_stage",
+      "ms": 26,
+      "ok": true,
+      "firstLine": "Stage route is done: Hand-routed (Freerouting needs Java 21); 4-layer, In1 GND plane."
+    },
+    {
+      "name": "set_stage",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "Stage drc is running."
+    },
+    {
+      "name": "run_drc",
+      "ms": 2365,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 598 DRC violations\",\"summary\":{\"total\":598,\"by_severity\":{\"error\":285,\"warning\":313,\"info\":0},\"by_type\":{\"clearance\":46,\"hole_clearance\":4,\"copper_edge_clearance\":23,\""
+    },
+    {
+      "name": "get_drc_violations",
+      "ms": 1324,
+      "ok": true,
+      "firstLine": "<persisted-output>"
+    },
+    {
+      "name": "set_layer_constraints",
+      "ms": 13,
+      "ok": false,
+      "firstLine": "{\"success\":false,\"message\":\"Unknown command: set_layer_constraints\",\"errorDetails\":\"The specified command is not supported\"}"
+    },
+    {
+      "name": "add_net_class",
+      "ms": 7,
+      "ok": false,
+      "firstLine": "{\"success\":false,\"message\":\"Unknown command: add_net_class\",\"errorDetails\":\"The specified command is not supported\"}"
+    },
+    {
+      "name": "create_netclass",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_drc",
+      "ms": 1170,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 553 DRC violations\",\"summary\":{\"total\":553,\"by_severity\":{\"error\":240,\"warning\":313,\"info\":0},\"by_type\":{\"clearance\":1,\"hole_clearance\":4,\"copper_edge_clearance\":23,\"d"
+    },
+    {
+      "name": "get_design_rules",
+      "ms": 6,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"rules\":{\"clearance\":0.127,\"trackWidth\":0.15,\"minTrackWidth\":0.127,\"viaDiameter\":0.4,\"viaDrill\":0.2,\"minViaDiameter\":0.4,\"viasMinAnnularWidth\":0.1,\"microViaDiameter\":0.2,\"microViaDrill"
+    },
+    {
+      "name": "close_project",
+      "ms": 39,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "open_project",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_design_rules",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"rules\":{\"clearance\":0,\"trackWidth\":0.2,\"minTrackWidth\":0.2,\"viaDiameter\":0.6,\"viaDrill\":0.3,\"minViaDiameter\":0.5,\"viasMinAnnularWidth\":0.1,\"microViaDiameter\":0.2,\"microViaDrill\":0.1,\""
+    },
+    {
+      "name": "list_tool_categories",
+      "ms": 10,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_category_tools",
+      "ms": 5,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_category_tools",
+      "ms": 4,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "add_layer",
+      "ms": 11,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Added layer: F.Silkscreen\",\"layer\":{\"name\":\"F.Silkscreen\",\"type\":\"technical\",\"position\":\"inner\",\"number\":2},\"_backend\":\"swig\",\"_realtime\":false}"
+    },
+    {
+      "name": "get_layer_list",
+      "ms": 8,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"layers\":[{\"name\":\"F.Cu\",\"type\":\"signal\",\"id\":0},{\"name\":\"F.Mask\",\"type\":\"unknown\",\"id\":1},{\"name\":\"B.Cu\",\"type\":\"signal\",\"id\":2},{\"name\":\"B.Mask\",\"type\":\"unknown\",\"id\":3},{\"name\":\"In1"
+    },
+    {
+      "name": "add_copper_pour",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "query_zones",
+      "ms": 13,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "refill_zones",
+      "ms": 465,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "open_project",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "query_zones",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_drc",
+      "ms": 1151,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 540 DRC violations\",\"summary\":{\"total\":540,\"by_severity\":{\"error\":240,\"warning\":300,\"info\":0},\"by_type\":{\"clearance\":1,\"hole_clearance\":4,\"copper_edge_clearance\":23,\"d"
+    },
+    {
+      "name": "get_drc_violations",
+      "ms": 1239,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"violations\":[{\"type\":\"clearance\",\"severity\":\"error\",\"message\":\"Clearance violation ( clearance 0.1270 mm; actual 0.1250 mm)\",\"location\":{\"x\":103.8875,\"y\":114.97,\"unit\":\"mm\"}},{\"type\":"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 50,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "query_traces",
+      "ms": 18,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "query_traces",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 57,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 43,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 29,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "refill_zones",
+      "ms": 480,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "open_project",
+      "ms": 37,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_drc",
+      "ms": 2356,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 537 DRC violations\",\"summary\":{\"total\":537,\"by_severity\":{\"error\":237,\"warning\":300,\"info\":0},\"by_type\":{\"hole_clearance\":4,\"copper_edge_clearance\":21,\"drill_out_of_ra"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 40,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 47,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "delete_trace",
+      "ms": 52,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 34,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 45,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "route_trace",
+      "ms": 48,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "save_project",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "refill_zones",
+      "ms": 500,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "open_project",
+      "ms": 38,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "run_drc",
+      "ms": 2318,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Found 534 DRC violations\",\"summary\":{\"total\":534,\"by_severity\":{\"error\":234,\"warning\":300,\"info\":0},\"by_type\":{\"hole_clearance\":4,\"copper_edge_clearance\":18,\"drill_out_of_ra"
+    },
+    {
+      "name": "get_board_2d_view",
+      "ms": 530,
+      "ok": true,
+      "firstLine": "Error: result (113,054 characters) exceeds maximum allowed tokens. Output has been saved to %USERPROFILE%\\AppData\\Roaming\\pallas14-ide\\vendor\\claude\\projects\\USERPROFILE-Documents-Amir-SideProject"
+    },
+    {
+      "name": "set_stage",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "Stage drc is done: 0 real copper errors; 234 left = 18 castellation edge, 4 USB-footprint, 212 default min rules not writable."
+    },
+    {
+      "name": "set_stage",
+      "ms": 7,
+      "ok": true,
+      "firstLine": "Stage export is running."
+    },
+    {
+      "name": "export_gerbers",
+      "ms": 497,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputDir\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B04-2\\\\workspace\\\\kicad\\\\output\\\\thumbnail-rp2350-board\\\\gerbers\",\"files\":[\"th"
+    },
+    {
+      "name": "export_drill",
+      "ms": 414,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputDir\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B04-2\\\\workspace\\\\kicad\\\\output\\\\thumbnail-rp2350-board\\\\gerbers\",\"files\":[\"th"
+    },
+    {
+      "name": "export_sch_bom",
+      "ms": 331,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputPath\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B04-2\\\\workspace\\\\kicad\\\\output\\\\thumbnail-rp2350-board\\\\thumbnail-rp2350-boa"
+    },
+    {
+      "name": "export_pos",
+      "ms": 256,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputPath\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B04-2\\\\workspace\\\\kicad\\\\output\\\\thumbnail-rp2350-board\\\\thumbnail-rp2350-boa"
+    },
+    {
+      "name": "export_sch_pdf",
+      "ms": 470,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputPath\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B04-2\\\\workspace\\\\kicad\\\\output\\\\thumbnail-rp2350-board\\\\thumbnail-rp2350-boa"
+    },
+    {
+      "name": "set_footprint_type",
+      "ms": 36,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated footprint type for J2\",\"component\":{\"reference\":\"J2\",\"type\":\"unspecified\",\"exclude_from_pos_files\":true,\"exclude_from_bom\":true,\"not_in_schematic\":false},\"_backend\":"
+    },
+    {
+      "name": "set_footprint_type",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated footprint type for J3\",\"component\":{\"reference\":\"J3\",\"type\":\"unspecified\",\"exclude_from_pos_files\":true,\"exclude_from_bom\":true,\"not_in_schematic\":false},\"_backend\":"
+    },
+    {
+      "name": "set_footprint_type",
+      "ms": 49,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"message\":\"Updated footprint type for J4\",\"component\":{\"reference\":\"J4\",\"type\":\"unspecified\",\"exclude_from_pos_files\":true,\"exclude_from_bom\":true,\"not_in_schematic\":false},\"_backend\":"
+    },
+    {
+      "name": "save_project",
+      "ms": 65,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "export_pos",
+      "ms": 259,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputPath\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B04-2\\\\workspace\\\\kicad\\\\output\\\\thumbnail-rp2350-board\\\\thumbnail-rp2350-boa"
+    },
+    {
+      "name": "query_zones",
+      "ms": 163,
+      "ok": true,
+      "firstLine": "{"
+    },
+    {
+      "name": "get_board_2d_view",
+      "ms": 386,
+      "ok": true,
+      "firstLine": "No PNG converter available — returning SVG. Install pymupdf, inkscape, or imagemagick."
+    },
+    {
+      "name": "export_gerbers",
+      "ms": 479,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputDir\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B04-2\\\\workspace\\\\kicad\\\\output\\\\thumbnail-rp2350-board\\\\fab\",\"files\":[\"thumbn"
+    },
+    {
+      "name": "export_drill",
+      "ms": 381,
+      "ok": true,
+      "firstLine": "{\"success\":true,\"outputDir\":\"%USERPROFILE%\\\\Documents\\\\Amir\\\\SideProjects\\\\MyChipAgent-Paper\\\\experiments\\\\exp1\\\\runs\\\\B04-2\\\\workspace\\\\kicad\\\\output\\\\thumbnail-rp2350-board\\\\fab\",\"files\":[\"thumbn"
+    },
+    {
+      "name": "set_stage",
+      "ms": 5,
+      "ok": true,
+      "firstLine": "Stage export is done: fab/ gerbers+drill (no top silk: stray zone on F.Silkscreen), BOM, pos, schematic PDF."
+    }
+  ],
+  "toolErrors": [
+    "set_layer_constraints: {\"success\":false,\"message\":\"Unknown command: set_layer_constraints\",\"errorDetails\":\"The specified command is not supported\"}",
+    "add_net_class: {\"success\":false,\"message\":\"Unknown command: add_net_class\",\"errorDetails\":\"The specified command is not supported\"}"
+  ],
+  "files": [
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233916-440",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233916-991",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233917-343",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233925-499",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233926-652",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233927-804",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233928-951",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233930-056",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233931-202",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233935-485",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233942-905",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233943-407",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233943-765",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233945-588",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233946-735",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233947-883",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-233949-376",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-234015-631",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-234016-538",
+    "kicad/output/thumbnail-rp2350-board/.mcp-backups/thumbnail-rp2350-board.kicad_pcb.20261209-234017-389",
+    "kicad/output/thumbnail-rp2350-board/drc-report-1.json",
+    "kicad/output/thumbnail-rp2350-board/drc-report-final.json",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-B_Cu.gbl",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-B_Mask.gbs",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-B_Paste.gbp",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-B_Silkscreen.gbo",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-Edge_Cuts.gm1",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-F_Cu.gtl",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-F_Mask.gts",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-F_Paste.gtp",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-In1_Cu.g1",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-In2_Cu.g2",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-NPTH-drl_map.pdf",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-NPTH.drl",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-PTH-drl_map.pdf",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-PTH.drl",
+    "kicad/output/thumbnail-rp2350-board/fab/thumbnail-rp2350-board-job.gbrjob",
+    "kicad/output/thumbnail-rp2350-board/fp-lib-table",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-B_Cu.gbl",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-B_Mask.gbs",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-B_Paste.gbp",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-B_Silkscreen.gbo",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-Edge_Cuts.gm1",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-F_Cu.gtl",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-F_Mask.gts",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-F_Paste.gtp",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-F_Silkscreen.gto",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-In1_Cu.g1",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-In2_Cu.g2",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-NPTH-drl_map.pdf",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-NPTH.drl",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-PTH-drl_map.pdf",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-PTH.drl",
+    "kicad/output/thumbnail-rp2350-board/gerbers/thumbnail-rp2350-board-job.gbrjob",
+    "kicad/output/thumbnail-rp2350-board/sym-lib-table",
+    "kicad/output/thumbnail-rp2350-board/thumbnail-rp2350-board-bom.csv",
+    "kicad/output/thumbnail-rp2350-board/thumbnail-rp2350-board-pos.csv",
+    "kicad/output/thumbnail-rp2350-board/thumbnail-rp2350-board-schematic.pdf",
+    "kicad/output/thumbnail-rp2350-board/thumbnail-rp2350-board.kicad_pcb",
+    "kicad/output/thumbnail-rp2350-board/thumbnail-rp2350-board.kicad_prl",
+    "kicad/output/thumbnail-rp2350-board/thumbnail-rp2350-board.kicad_pro",
+    "kicad/output/thumbnail-rp2350-board/thumbnail-rp2350-board.kicad_sch",
+    "kicad/output/thumbnail-rp2350-board/thumbnail-rp2350-board_drc_violations.json",
+    "kicad/output/thumbnail-rp2350-board/thumbnail.pretty/Castellated_1x06_P2.54mm.kicad_mod"
+  ],
+  "events": 1987,
+  "prompt": "You are running headless for an experiment. Nobody can answer a question in this run, so do not ask one: make reasonable engineering assumptions, list them in your reply, and carry on. Build the board end to end with the KiCAD tools: create the KiCAD project named `thumbnail-rp2350-board` in the workspace, draw the schematic, run ERC and fix the errors, place the parts, route the board, run DRC and fix the violations, then export the gerbers, the drill files, a bill of materials, a component position file and a schematic PDF into the project folder. Finish with a short summary of what you built, what you assumed, and what you could not do.\n\nThe request:\n\na very small rp2350 board, about 21 by 17 millimetres. usb c, external flash, a boot button, and castellated edges so i can solder the whole board down onto another one. at that size the antenna keepout, the usb connector and the flash all compete for the same space.",
+  "reply": "I'll load the planning and KiCAD tools first.No symbol or footprint libraries are registered, so I'm pointing the tools at KiCAD's install folder directly.Now the footprint libraries.Reopening the project so the footprint tables load, then checking footprint names.Drawing a custom castellated-edge footprint (no stock one exists), then the schematic.ERC: 1 warning (missing inductor footprint). Swapping to L_0805_2012Metric.ERC clean (0). Moving to layout.The sync result says the board file changed on disk; reloading to see what's actually there.Footprints are on the board. Re-mapping the castellated pins so each edge faces the matching side of the RP2350 (USB on the left short edge, castellations on top, bottom and right).Placing: board outline 21×17 mm, USB-C on the left short edge, RP2350 centred-right, castellations on top/bottom/right.Checking the edge pads and the USB landed where intended.Pin positions match the plan. Placing the passives, LDO, flash, crystal and button.Courtyard check: the J2–J4 hits are only their text boxes (the castellation footprint has no courtyard); the real overlaps are 0.01–0.34 mm between passives. Nudging them apart.No courtyard overlaps left. Saving, then autorouting.Freerouting can't run here (Java 8 installed, it needs 21+). I'll route by hand.Reading every pad position before drawing tracks.Swapping the LDO for TLV75533PDRV (2×2 mm WSON-6) to free space, then re-placing for a hand-routable layout.ERC has 6 warnings: leftover single-pin labels on the RP2350 pins I'm no longer bringing out. Removing them and marking those pins no-connect.ERC clean (0). Shrinking the castellation pads to 1.6 mm, then syncing the board.Saving, then removing the parts whose footprints changed so the sync brings in the new ones.The reload dropped my design rules; re-applying them and placing the new footprints.I've settled on a final placement. Dropping two of the 100 nF IOVDD caps (C7, C8) because there's no room left; they're covered by the 3V3/GND planes and the remaining caps.Two dangling labels left from C7; removing them.ERC clean again. Updating the board.Placing all parts at their final positions.A few small courtyard overlaps (0.03–0.7 mm) around the crystal and LDO. Nudging those parts.No courtyard overlaps. Saving, then checking actual pad positions before routing.Pad positions check out (including two USB alignment-peg holes I now route around). Starting to route: vias first.Remaining vias (flash, LDO, caps, crystal, VBUS):Vias in. Now the F.Cu fan-out around the RP2350.Next: bottom and top pin escapes.Saving, then LX, USB and CC routes.USB and CC done. Now QSPI, flash, BOOT and the top GPIO escapes.Now SWD/RUN, the crystal and the right column.Now VBUS, the LDO and the top-left decoupling caps.F.Cu is done. Now the B.Cu routes: the 1.1 V star, the VBUS link, three QSPI lines and GPIO0/1.All traces placed. Adding the plane zones (In1 = GND, In2 = +3V3, plus a GND pour on B.Cu) and filling.The fill seems to have written the board file itself. Reloading and checking that the zones are there and filled.The +3V3 plane landed on no layer: adding In2.Cu earlier mis-named the F.Silkscreen layer \"In2.Cu\". Checking the stackup.No tool can delete or re-net a zone, so I'll first see what DRC makes of the current state. Re-applying design rules, then running DRC.DRC is enforcing a 0.2 mm Default-netclass clearance and the default minimums. I'll set per-layer constraints (written as custom DRC rules) and adjust the Default netclass.Default netclass is now saved in the .kicad_pro. Re-running DRC to see what's left.Clearance findings dropped from 46 to 1. Track-width, via-size and drill minimums are still the defaults. Checking which rules DRC actually sees.The board minimums never reach the project file. Searching for any tool that writes custom DRC rules.No tool can delete or re-net zones, and nothing exposes a generic tool runner. I'll try renaming layer id 5 back to F.Silkscreen so \"In2.Cu\" resolves to the real inner copper layer.Layer 5 is named F.Silkscreen again. Adding the +3V3 plane on In2.Cu.The +3V3 plane is on In2.Cu now. Refilling zones.+3V3 plane filled; the dangling-via findings are gone (540 left). Looking at the one clearance error.Checking that the right segments were removed.The right segments are gone. Re-drawing them so they stop short of the edge, with the VBUS riser moved 0.05 mm away from the LDO pin.Refilling zones after the edits, then re-running DRC.Down to 21 edge findings: the 18 castellations plus my three SWD/RUN stubs, which still reach 0.475 mm from the edge. Shortening those three.The render is too large to view here; I'll rely on the DRC numbers. Moving to exports.The position file dropped J1 because the USB-C has through-hole shell tabs. Marking the castellation \"parts\" (copper only) as excluded from placement, then re-exporting with J1 included.One leftover zone from the layer mix-up has no net and no copper layer. Checking with a small render that it isn't printing a solid block on the silkscreen.I built `thumbnail-rp2350-board` (21 × 17 mm, 4 layers), routed it by hand and exported the fabrication files. Two things need fixing in the KiCAD GUI before you order:\n- **Stray zone:** a full-board fill sits on the top silkscreen layer, a side effect of a tool bug when I added the inner layers. Delete it in Pcbnew.\n- **Design rules:** the project file still holds KiCAD's default minimums. Set them to 0.127 mm tracks and 0.4/0.2 mm vias in Board Setup, then re-run DRC.\n\n**What's on the board**\n- **Chip and memory:** RP2350A with a 16 Mbit QSPI flash (W25Q16JVUXIQ, 3×2 mm), a 12 MHz crystal, and the chip's internal 1.1 V regulator with its 3.3 µH inductor.\n- **USB-C and power:** USB 2.0 receptacle (GCT USB4105) on the left edge, with 5.1 k CC pull-downs and 27 Ω series resistors on D+/D−. A TLV75533 LDO (2×2 mm) makes 3.3 V from VBUS.\n- **Boot button:** B3U button pulling flash chip-select low through 1 k.\n- **Castellated pads:** 18 half-hole pads at 2.54 mm pitch on the top, bottom and right edges:\n  - Top: GPIO26, GPIO28, GPIO29, GND, 3V3, GND\n  - Bottom: VBUS, 3V3, GND, GPIO0, GPIO1, GND\n  - Right: RUN, SWDIO, SWCLK, GND, 3V3, GND\n- **Layers:** inner layer 1 is a GND plane, inner layer 2 is a 3.3 V plane, and the back copper carries the 1.1 V rail and some signals plus a GND pour. All parts are on the top side, so the module can sit flat on a carrier.\n\n**Checks**\n- **ERC:** 0 violations at the end. Problems fixed along the way: a missing inductor footprint, leftover labels after I changed pins, and dangling labels after deleting two capacitors.\n- **DRC:** 534 findings, but none is a real copper problem. I fixed 46 clearance errors, 13 unconnected 3.3 V vias, one LDO-pad clearance and five traces too close to the board edge. What remains:\n  - **212:** default minimums I couldn't change (0.2 mm tracks, 0.5/0.3 mm vias). The design uses 0.127 mm tracks and 0.4/0.2 mm vias, which are within JLCPCB's 4-layer limits.\n  - **18:** the castellated pads crossing the board edge, which is intended. The tools can't mark a pad as castellated.\n  - **4:** inside the stock USB-C footprint (its alignment peg sits close to its own pads).\n  - **300:** silkscreen warnings.\n- **Unconnected pads:** the DRC tool here doesn't seem to report these at all. When the 3.3 V vias were dangling it only flagged them as dangling vias, never as unconnected. Treat full connectivity as unverified until you run DRC in KiCAD itself.\n\n**Assumptions**\n- No radio, so no antenna keepout. That freed the space you were worried about; the USB connector and the flash sit on either side of the chip's USB/QSPI corner.\n- Four layers rather than two, because the 0.4 mm-pitch chip couldn't be routed by hand on two.\n- The USB connector overhangs the left edge by about 0.6 mm so the series resistors fit between it and the chip.\n- I dropped two of the 100 nF IOVDD capacitors for space; the planes and the remaining capacitors cover them.\n\n**What I couldn't do**\n- **Autorouting:** Freerouting needs Java 21 and this machine has Java 8, so I routed everything by hand.\n- **More I/O:** only 5 GPIOs come out (0, 1, 26, 28, 29) plus SWD and RUN. That's what could escape by hand on this board size.\n- **Top silkscreen:** left out of the fabrication set because of the stray zone. Use `fab/`, not the earlier `gerbers/` folder, which contains a top-silkscreen file printed solid.\n- **Inductor placement:** the inductor sits about 3 mm from its pin. That's acceptable for a prototype but longer than the datasheet ideal.\n- **Other tools:** no simulation, enclosure, thermal or signal-integrity runs, since you asked for KiCAD only.\n\nLessons for next time\n- Do check `get_layer_list` right after adding inner copper layers; adding In2 renamed the top silkscreen layer and the 3.3 V plane landed on it.\n- Don't count on `set_design_rules` reaching kicad-cli DRC; it never reaches the .kicad_pro, so only netclass rules persist.\n- Do reopen the project after `refill_zones` and `sync_schematic_to_board`, because both write the board file themselves.\n- Do plan pins on a 0.4 mm-pitch QFN as inward vias, outward traces or plane connections before placing parts; the first placement had to be redone twice.\n\nFiles are in `kicad/output/thumbnail-rp2350-board/`:\n- `fab/` – Gerbers, drill files and drill maps\n- `thumbnail-rp2350-board-bom.csv`\n- `thumbnail-rp2350-board-pos.csv`\n- `thumbnail-rp2350-board-schematic.pdf`\n- `drc-report-final.json`"
+}

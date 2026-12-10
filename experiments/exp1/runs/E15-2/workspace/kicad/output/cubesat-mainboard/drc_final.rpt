@@ -1,0 +1,78 @@
+** Drc report for cubesat-mainboard.kicad_pcb **
+** Created on 2026-12-10T01:37:26 **
+** Report includes: Errors, Warnings **
+
+** Found 14 DRC violations **
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(127.3300 mm, 137.6350 mm): Reference field of C12
+    @(126.9400 mm, 138.9100 mm): Segment of U5 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(127.3300 mm, 137.6350 mm): Reference field of C12
+    @(126.9900 mm, 138.9100 mm): Segment of U5 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(126.4100 mm, 137.4944 mm): Segment of C12 on F.Silkscreen
+    @(126.1000 mm, 138.0000 mm): Reference field of U5
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(131.7700 mm, 133.6250 mm): Reference field of C11
+    @(131.7225 mm, 133.8623 mm): Segment of R3 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(113.1200 mm, 112.4000 mm): Reference field of C1
+    @(113.3600 mm, 113.0000 mm): Segment of D1 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(113.3600 mm, 115.0000 mm): Segment of D1 on F.Silkscreen
+    @(113.1200 mm, 112.4000 mm): Reference field of C1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(127.3300 mm, 137.6350 mm): Reference field of C12
+    @(127.5500 mm, 136.8625 mm): Pad 5 [VSYS] of U5 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(127.3300 mm, 137.6350 mm): Reference field of C12
+    @(127.5500 mm, 139.1375 mm): Pad 1 [PWR_EN] of U5 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(131.7700 mm, 133.6250 mm): Reference field of C11
+    @(131.2000 mm, 134.4500 mm): Pad 1 [VSENSE] of R3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(126.1000 mm, 138.0000 mm): Reference field of U5
+    @(125.9000 mm, 138.4100 mm): Pad 2 [GND] of C12 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(126.1000 mm, 138.0000 mm): Reference field of U5
+    @(125.9000 mm, 136.8600 mm): Pad 1 [VSYS] of C12 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(131.7700 mm, 133.6250 mm): Reference field of C11
+    @(131.2000 mm, 132.8000 mm): Pad 2 [GND] of R3 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(145.1800 mm, 167.1000 mm): Reference field of C9
+    @(146.0000 mm, 167.7750 mm): Pad 2 [GND] of C10 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(145.1800 mm, 167.1000 mm): Reference field of C9
+    @(146.0000 mm, 166.2250 mm): Pad 1 [+3V3] of C10 on F.Cu
+
+** Found 1 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(149.1750 mm, 132.8000 mm): Track [+3V3] on F.Cu, length 2.3250 mm
+    @(136.0000 mm, 130.4000 mm): Track [+3V3] on F.Cu, length 4.8250 mm
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

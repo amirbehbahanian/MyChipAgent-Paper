@@ -1,0 +1,8 @@
+{
+  "name": "B04-2",
+  "prompt": "You are running headless for an experiment. Nobody can answer a question in this run, so do not ask one: make reasonable engineering assumptions, list them in your reply, and carry on. Build the board end to end with the KiCAD tools: create the KiCAD project named `thumbnail-rp2350-board` in the workspace, draw the schematic, run ERC and fix the errors, place the parts, route the board, run DRC and fix the violations, then export the gerbers, the drill files, a bill of materials, a component position file and a schematic PDF into the project folder. Finish with a short summary of what you built, what you assumed, and what you could not do.\n\nThe request:\n\na very small rp2350 board, about 21 by 17 millimetres. usb c, external flash, a boot button, and castellated edges so i can solder the whole board down onto another one. at that size the antenna keepout, the usb connector and the flash all compete for the same space.",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "workspace": "workspace",
+  "timeout_s": 5400
+}

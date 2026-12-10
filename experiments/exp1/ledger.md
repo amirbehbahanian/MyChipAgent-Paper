@@ -49,3 +49,33 @@ One row per run, in the order they ran. Written by scripts/run-next.mjs from led
 | 43 | E08 | temperature-and-humidity-sensor-node | experience | 2026-11-29T00:39 | full | done |  | 139 | 0 | 1 | 0 | 787 | 10.0 | 84 | 59654 | 4048846 | 148897 | 3.20 |  |
 | 44 | E02 | gaming-keypad | experience | 2026-11-29T00:49 | full | done |  | 402 | 4 | 2 | 0 | 1364 | 31.1 | 122 | 142836 | 10448110 | 310782 | 7.43 |  |
 | 45 | B02 | gaming-keypad | base | 2026-11-29T01:21 | partial | done | drc_no_violations, export_gerbers, export_drill, export_schematic_pdf | 432 | 13 | 0 | 0 | 1558 | 30.3 | 204 | 145899 | 15627544 | 300709 | 8.45 |  |
+| 46 | E09-2 | ai-camera | experience | 2026-12-09T20:56 | partial | done | drc_no_unconnected | 413 | 5 | 2 | 0 | 1653 | 41.9 | 238 | 229905 | 29248223 | 448146 | 14.04 |  |
+| 47 | B09-2 | ai-camera | base | 2026-12-09T21:38 | partial | done | drc_no_violations | 533 | 2 | 0 | 0 | 1886 | 36.5 | 196 | 230191 | 20529620 | 439228 | 12.23 |  |
+| 48 | B01-2 | usb-avr-development-board | base | 2026-12-09T22:15 | partial | done | drc_no_violations, drc_no_unconnected | 333 | 0 | 0 | 0 | 1408 | 21.7 | 192 | 145143 | 15748735 | 297395 | 8.43 |  |
+| 49 | E01-2 | usb-avr-development-board | experience | 2026-12-09T22:36 | partial | done | drc_no_unconnected | 404 | 0 | 2 | 0 | 1516 | 35.8 | 214 | 238507 | 23759751 | 423159 | 12.91 |  |
+| 50 | B14-2 | interface-tool | base | 2026-12-09T23:12 | partial | done | drc_no_violations, drc_no_unconnected | 1019 | 2 | 0 | 0 | 2870 | 53.7 | 346 | 328783 | 55652834 | 700869 | 23.32 |  |
+| 51 | E14-2 | interface-tool | experience | 2026-12-10T00:06 | full | done |  | 710 | 0 | 4 | 0 | 2469 | 55.9 | 376 | 303905 | 48353220 | 571246 | 20.32 |  |
+| 52 | B11-2 | mega-shield | base | 2026-12-10T01:02 | full | done |  | 298 | 0 | 0 | 0 | 1270 | 18.6 | 112 | 132476 | 7218444 | 252948 | 6.12 |  |
+| 53 | E11-2 | mega-shield | experience | 2026-12-10T01:21 | full | done |  | 354 | 0 | 3 | 0 | 1160 | 17.2 | 130 | 125649 | 9835112 | 270667 | 6.65 |  |
+| 54 | E05-2 | wifi-and-ble-iot-board | experience | 2026-12-10T01:39 | partial | done | drc_no_unconnected | 528 | 0 | 4 | 0 | 1951 | 56.1 | 204 | 357866 | 30635364 | 587007 | 17.98 |  |
+| 55 | B05-2 | wifi-and-ble-iot-board | base | 2026-12-10T02:35 | partial | done | drc_no_violations, drc_no_unconnected, export_gerbers, export_drill, export_schematic_pdf | 722 | 48 | 0 | 0 | 2353 | 82.3 | 286 | 399587 | 41927909 | 1300295 | 26.78 |  |
+| 56 | E12-2 | quadcopter-speed-controller | experience | 2026-12-10T03:57 | full | done |  | 624 | 1 | 1 | 0 | 2114 | 77.1 | 230 | 502798 | 37369214 | 1170169 | 26.89 |  |
+| 57 | B12-2 | quadcopter-speed-controller | base | 2026-12-10T05:15 | partial | stopped: The time budget ran out. | drc_no_violations, drc_no_unconnected, export_gerbers, export_drill, export_schematic_pdf | 568 | 47 | 0 | 0 | 1686 | 90.0 |  |  |  |  |  |  |
+| 58 | B04-2 | thumbnail-rp2350-board | base | 2026-12-10T06:45 | partial | done | drc_no_violations | 550 | 2 | 0 | 0 | 1964 | 55.1 | 286 | 367059 | 41785438 | 631091 | 20.75 |  |
+| 59 | E04-2 | thumbnail-rp2350-board | experience | 2026-12-10T07:40 | partial | done | drc_no_violations, drc_no_unconnected | 639 | 3 | 3 | 0 | 2354 | 70.0 | 318 | 433194 | 52901497 | 707289 | 24.91 |  |
+| 60 | E07-2 | higher-current-boost-to-12-volts | experience | 2026-12-10T08:51 | full | done |  | 215 | 1 | 2 | 0 | 982 | 15.8 | 98 | 100473 | 6894928 | 246831 | 5.36 |  |
+| 61 | B07-2 | higher-current-boost-to-12-volts | base | 2026-12-10T09:07 | full | done |  | 226 | 0 | 0 | 0 | 960 | 10.3 | 152 | 68368 | 7415738 | 181437 | 4.30 |  |
+| 62 | E15-2 | cubesat-mainboard | experience | 2026-12-10T09:17 | partial | done | drc_no_unconnected | 304 | 0 | 1 | 0 | 1191 | 20.1 | 90 | 138857 | 6309918 | 270765 | 6.21 |  |
+| 63 | B15-2 | cubesat-mainboard | base | 2026-12-10T09:38 | partial | done | export_gerbers, export_drill, export_schematic_pdf | 357 | 22 | 0 | 0 | 1394 | 39.1 | 206 | 182354 | 17531532 | 323342 | 9.74 |  |
+| 64 | B06-2 | 5-volt-step-down-module | base | 2026-12-10T10:17 | full | done |  | 122 | 0 | 0 | 0 | 636 | 6.0 | 94 | 39023 | 3369638 | 121071 | 2.42 |  |
+| 65 | E06-2 | 5-volt-step-down-module | experience | 2026-12-10T10:23 | full | done |  | 113 | 0 | 2 | 0 | 624 | 6.2 | 76 | 41643 | 3617320 | 136343 | 2.65 |  |
+| 66 | E03-2 | matter-radio-board | experience | 2026-12-10T10:30 | partial | done | drc_no_unconnected | 152 | 0 | 4 | 0 | 760 | 9.9 | 86 | 67471 | 4747882 | 174460 | 3.70 |  |
+| 67 | B03-2 | matter-radio-board | base | 2026-12-10T10:40 | full | done |  | 167 | 0 | 0 | 0 | 830 | 8.7 | 128 | 59396 | 4605143 | 152601 | 3.33 |  |
+| 68 | B13-2 | robot-brain | base | 2026-12-10T10:49 | partial | done | drc_no_unconnected, export_gerbers | 573 | 1 | 0 | 0 | 1909 | 42.8 | 204 | 200188 | 18934630 | 429721 | 11.23 |  |
+| 69 | E13-2 | robot-brain | experience | 2026-12-10T11:32 | full | done |  | 430 | 23 | 3 | 0 | 1456 | 61.0 | 242 | 213118 | 22257493 | 737101 | 14.61 |  |
+| 70 | E10-2 | portable-dsp-audio-processor | experience | 2026-12-10T12:33 | partial | done | drc_no_unconnected | 541 | 1 | 3 | 0 | 1991 | 48.8 | 212 | 276304 | 29594503 | 518502 | 15.60 |  |
+| 71 | B10-2 | portable-dsp-audio-processor | base | 2026-12-10T13:22 | partial | done | drc_no_violations, drc_no_unconnected, export_gerbers, export_drill, export_schematic_pdf | 446 | 19 | 0 | 0 | 1526 | 68.1 | 228 | 205884 | 22604016 | 761394 | 14.73 |  |
+| 72 | B08-2 | temperature-and-humidity-sensor-node | base | 2026-12-10T14:31 | partial | done | drc_no_violations, drc_no_unconnected | 195 | 0 | 0 | 0 | 893 | 11.9 | 192 | 73736 | 9146628 | 214224 | 5.02 |  |
+| 73 | E08-2 | temperature-and-humidity-sensor-node | experience | 2026-12-10T14:43 | full | done |  | 286 | 0 | 2 | 0 | 1175 | 19.4 | 122 | 131899 | 9986501 | 288280 | 6.94 |  |
+| 74 | E02-2 | gaming-keypad | experience | 2026-12-10T15:02 | full | done |  | 278 | 0 | 2 | 0 | 1033 | 14.2 | 86 | 100075 | 5273257 | 227511 | 4.88 |  |
+| 75 | B02-2 | gaming-keypad | base | 2026-12-10T15:17 | full | done |  | 597 | 1 | 0 | 0 | 1989 | 27.8 | 210 | 188599 | 18068978 | 408694 | 10.66 |  |

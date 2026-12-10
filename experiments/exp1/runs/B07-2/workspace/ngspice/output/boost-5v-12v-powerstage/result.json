@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "run_dir": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B07-2\\workspace\\ngspice\\output\\boost-5v-12v-powerstage",
+  "deck": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B07-2\\workspace\\ngspice\\output\\boost-5v-12v-powerstage\\run.cir",
+  "log": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B07-2\\workspace\\ngspice\\output\\boost-5v-12v-powerstage\\ngspice.log",
+  "exit_code": 0,
+  "command": "ngspice_con.exe -b -o ngspice.log run.cir",
+  "ms": 2422,
+  "timed_out": false,
+  "error": null,
+  "analyses": [
+    {
+      "type": "tran",
+      "command": "tran 20n 4m 0 20n",
+      "raw": "%USERPROFILE%\\Documents\\Amir\\SideProjects\\MyChipAgent-Paper\\experiments\\exp1\\runs\\B07-2\\workspace\\ngspice\\output\\boost-5v-12v-powerstage\\tran.raw",
+      "raw_rel": "ngspice/output/boost-5v-12v-powerstage/tran.raw",
+      "points": 277593,
+      "scale": {
+        "name": "time",
+        "type": "time",
+        "from": 0,
+        "to": 0.003999999999999999
+      },
+      "vectors": [
+        "v(out)",
+        "v(vin)",
+        "v(sw)",
+        "i(vl)",
+        "i(vsrc)"
+      ],
+      "plotname": "Transient Analysis"
+    }
+  ],
+  "ngspice_measurements": [],
+  "measurements": [
+    {
+      "name": "average(v(out))",
+      "kind": "average",
+      "value": 11.49514327405154,
+      "unit": "V",
+      "how": "time-weighted mean of v(out) (trapezoidal) over 0.0039 to 0.004 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "peak_to_peak(v(out))",
+      "kind": "peak_to_peak",
+      "value": 0.14105046442216995,
+      "unit": "V",
+      "how": "max minus min of v(out) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "average(i(vl))",
+      "kind": "average",
+      "value": 4.9146611153859645,
+      "unit": "A",
+      "how": "time-weighted mean of i(vl) (trapezoidal) over 0.0039 to 0.004 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "peak(i(vl))",
+      "kind": "peak",
+      "value": 5.663336917156357,
+      "unit": "A",
+      "how": "maximum of i(vl) over 0.0039 to 0.004 s, at 0.003982 s",
+      "analysis": "tran"
+    },
+    {
+      "name": "peak_to_peak(i(vl))",
+      "kind": "peak_to_peak",
+      "value": 1.4997311126840032,
+      "unit": "A",
+      "how": "max minus min of i(vl) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "peak_to_peak(i(vsrc))",
+      "kind": "peak_to_peak",
+      "value": 0.0067855129591114505,
+      "unit": "A",
+      "how": "max minus min of i(vsrc) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "peak_to_peak(v(vin))",
+      "kind": "peak_to_peak",
+      "value": 0.015405686133817653,
+      "unit": "V",
+      "how": "max minus min of v(vin) over the window",
+      "analysis": "tran"
+    },
+    {
+      "name": "peak(v(sw))",
+      "kind": "peak",
+      "value": 11.95213961588837,
+      "unit": "V",
+      "how": "maximum of v(sw) over 0.0039 to 0.004 s, at 0.004 s",
+      "analysis": "tran"
+    }
+  ],
+  "problems": [],
+  "raw_errors": [],
+  "meas_errors": [],
+  "warnings": [],
+  "needs": [],
+  "log_tail": [
+    "isns                               7.42987e-08",
+    "gate                                         0",
+    "out                                    4.67545",
+    "c56n                                         0",
+    "c7n                                          0",
+    "l1#branch                             0.779246",
+    "lsrc#branch                           0.779246",
+    "vgate#branch                                 0",
+    "vl#branch                             0.779246",
+    "vsrc#branch                          -0.779246",
+    "No. of Data Rows : 277593",
+    "ASCII raw file \"tran.raw\"",
+    "ngspice-47 done",
+    "Batch mode",
+    "Comments and warnings go to log-file: ngspice.log"
+  ]
+}

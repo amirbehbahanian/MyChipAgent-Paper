@@ -1,0 +1,53 @@
+{
+  "ngspice": [],
+  "computed": [
+    {
+      "name": "line_in_low_corner",
+      "kind": "low_cutoff_3db",
+      "value": 7.93725637200552,
+      "unit": "Hz",
+      "how": "first frequency where |v(lin_l)| rises to 3 dB below -0.06169 dB (its peak)",
+      "analysis": "ac"
+    },
+    {
+      "name": "line_in_gain_20Hz",
+      "kind": "gain_at",
+      "value": -0.6942407981169381,
+      "unit": "dB",
+      "how": "|v(lin_l)| in dB at 20 Hz, interpolated in log frequency",
+      "analysis": "ac"
+    },
+    {
+      "name": "line_in_gain_20kHz",
+      "kind": "gain_at",
+      "value": -0.06169115124844809,
+      "unit": "dB",
+      "how": "|v(lin_l)| in dB at 20000 Hz, interpolated in log frequency",
+      "analysis": "ac"
+    },
+    {
+      "name": "line_out_low_corner",
+      "kind": "low_cutoff_3db",
+      "value": 4.115932070490497,
+      "unit": "Hz",
+      "how": "first frequency where |v(lo_j)| rises to 3 dB below -0.002901 dB (its peak)",
+      "analysis": "ac"
+    },
+    {
+      "name": "line_out_gain_20Hz",
+      "kind": "gain_at",
+      "value": -0.18219852294933908,
+      "unit": "dB",
+      "how": "|v(lo_j)| in dB at 20 Hz, interpolated in log frequency",
+      "analysis": "ac"
+    },
+    {
+      "name": "line_out_gain_20kHz",
+      "kind": "gain_at",
+      "value": -0.0029009998627728436,
+      "unit": "dB",
+      "how": "|v(lo_j)| in dB at 20000 Hz, interpolated in log frequency",
+      "analysis": "ac"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+(footprint "PAD_Battery_5x4.5mm"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Solder pad for battery lead (12 AWG), 5.0 x 4.0 mm")
+
+  (property "Reference" "REF**" (at 0 -2.8 0)
+    (layer "F.SilkS")
+    (uuid "7bc1f18c-cb2c-4cda-bdd2-87ef83f8ec08")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "PAD_Battery_5x4.5mm" (at 0 2.8 0)
+    (layer "F.Fab")
+    (uuid "5dd27384-5846-4bbf-8695-5c02e834a8ad")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "6d37b97e-100f-45c1-96e6-3b66613e2cdb")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -2.75 -2.25)
+    (end 2.75 2.25)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "18075bde-f320-4b5f-bd4c-a7c5bd939777")
+  )
+
+  (pad "1" smd roundrect
+    (at 0 0)
+    (size 5 4)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.15)
+    (uuid "a8f24d14-ad96-4c37-8cbf-7a17a366c20d")
+  )
+
+)

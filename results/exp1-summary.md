@@ -1,24 +1,26 @@
 # Experiment 1: summary
 
-Made 2026-11-29T01:51:42.602Z from experiments/exp1/ledger.jsonl (45 rows, 45 runs after retries). Written by scripts/exp1/summarise.mjs.
+Made 2026-12-10T15:46:44.572Z from experiments/exp1/ledger.jsonl (75 rows, 75 runs after retries). Written by scripts/exp1/summarise.mjs.
 
 ## Outcomes per condition
 
 | Condition | Runs | full | partial | failure | asked | budget | machine | Full success rate |
 |---|---|---|---|---|---|---|---|---|
 | train | 15 | 8 | 7 | 0 | 0 | 0 | 0 | 53 % |
-| base | 15 | 3 | 12 | 0 | 0 | 0 | 0 | 20 % |
-| experience | 15 | 8 | 7 | 0 | 0 | 0 | 0 | 53 % |
+| base | 30 | 8 | 22 | 0 | 0 | 0 | 0 | 27 % |
+| experience | 30 | 16 | 14 | 0 | 0 | 0 | 0 | 53 % |
 
 ## Cost and effort per condition
 
 | Condition | Runs | Mean min | Median min | Mean tool calls | Mean tool errors | Mean tokens in | Mean tokens out | Mean cache read | Mean cache write | Mean USD | Total USD |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | train | 15 | 36.1 | 33.0 | 370 | 2.9 | 154 | 167516 | 15208770 | 319529 | 8.95 | 134.25 |
-| base | 15 | 37.5 | 30.3 | 456 | 2.5 | 197 | 183102 | 18910227 | 351153 | 10.26 | 153.83 |
-| experience | 15 | 40.0 | 34.2 | 398 | 1.8 | 175 | 222407 | 23715146 | 444241 | 12.75 | 191.21 |
+| base | 30 | 37.8 | 31.8 | 451 | 6.1 | 193 | 178911 | 18939756 | 382720 | 10.43 | 312.89 |
+| experience | 30 | 38.3 | 35.0 | 399 | 2.0 | 178 | 219926 | 22550379 | 448036 | 12.49 | 374.84 |
 
-## Paired outcomes per test case
+## Paired outcomes per test case, first pass
+
+Both passes, with the pooled test, are in `exp1-repeat-summary.md` (scripts/exp1/summarise-repeat.mjs).
 
 | Case | Base | Experience | Base full | Experience full | Difference | Experience reads | Base min | Experience min | Base USD | Experience USD |
 |---|---|---|---|---|---|---|---|---|---|---|

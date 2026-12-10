@@ -1,0 +1,37 @@
+Boost 5V to 12V 2A power stage, open loop at fixed duty (LM3478 not modelled)
+* source: 5V supply with 50 mohm + 1uH cable
+Vsrc src 0 DC 5
+Rsrc src s1 0.05
+Lsrc s1 vin 1u
+* input caps: C1 100uF elec (ESR 0.1) + C2,C3 2x22uF X7R (derated to ~15uF each, ESR 3m)
+C1 vin c1n 100u
+Rc1 c1n 0 0.1
+C23 vin c23n 30u
+Rc23 c23n 0 0.0015
+* L1 4.7uH, DCR 10 mohm, sensed by VL
+VL vin la 0
+L1 la lb 4.7u
+RL lb sw 0.010
+* Q1 low-side switch (Rds 3m) + R1 15 mohm sense
+S1 sw isns gate 0 SWMOD
+Rsense isns 0 0.015
+.model SWMOD SW(Ron=0.003 Roff=1e6 Vt=2.5 Vh=0.1)
+Vgate gate 0 PULSE(0 5 0 10n 10n 1.515u 2.5u)
+* D1 Schottky 40V 5A stand-in
+D1 sw out DSCH
+.model DSCH D(Is=5e-5 N=1.05 Rs=0.02 Cjo=300p)
+* output caps: C5,C6 2x22uF (derated ~10uF each) + C7 220uF elec ESR 0.05
+C56 out c56n 20u
+Rc56 c56n 0 0.0015
+C7 out c7n 220u
+Rc7 c7n 0 0.05
+* 2A load at 12V
+Rload out 0 6
+.control
+set filetype=ascii
+set noaskquit
+tran 20n 4m 0 20n
+write tran.raw v(out) v(vin) v(sw) i(vl) i(vsrc)
+quit
+.endc
+.end

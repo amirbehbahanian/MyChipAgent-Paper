@@ -40,6 +40,7 @@ table for a reader.
 | `exp1-review.md`, `exp1-review.json` | All 45 runs of experiment 1: hashes of prompt, trace and experience folder, cost against the trace, the board checker run again, the result recomputed. No issue found | `node scripts/review/exp1-review.mjs` |
 | `exp2-review.md`, `exp2-review.json` | The 16 tasks of experiment 2, each rule re-derived from the tools' own result files. 12 of 16 pass; agrees with the checker on all 16 | `node scripts/review/exp2-review.mjs` |
 | `exp1-summary.md`, `exp1-runs.csv`, `exp2-summary.md`, `exp2-runs.csv` | The ledgers summarised | `node scripts/exp1/summarise.mjs`, `node scripts/exp2/summarise.mjs` |
+| `exp1-repeat-summary.md` | Experiment 1 test runs over both passes: per pass and pooled, with the planned Wilcoxon test | `node scripts/exp1/summarise-repeat.mjs` |
 
 ## Figures of the results
 
@@ -48,11 +49,11 @@ training blue, without experience orange, with experience green; pass green, fai
 
 | File | Shows | Made from |
 |---|---|---|
-| `e1-1-paired-outcomes` | The 15 test cases, checks passed with and without experience, full runs filled; the sign test in the caption | ledger |
+| `e1-1-paired-outcomes` | The 15 test cases over both passes, checks passed with and without experience, full runs filled; the pooled Wilcoxon test in the caption | ledger |
 | `e1-2-by-condition` | Full boards, checks passed, minutes and dollars per run for training, without and with experience | ledger |
 | `e1-3-library-growth` | Rules and characters in the experience library after each training run, and each run's outcome | `experiments/exp1/library/after-T*` |
-| `e1-4-failure-kinds` | Which mandatory checks the partial boards failed, per condition | ledger |
-| `e1-5-cost-paired` | Minutes and dollars with against without experience, case by case | ledger |
+| `e1-4-failure-kinds` | Which mandatory checks the partial boards failed, per condition, as a share of runs | ledger |
+| `e1-5-cost-paired` | Minutes and dollars with against without experience, case by case, mean of both passes | ledger |
 | `e2-1-task-matrix` | The 16 tasks against the five tools, pass, fail, or pass after the 0.1.3 fixes | ledger |
 | `e2-2-accuracy` | Each quantitative result's error against its closed form or balance, with the pre-registered limit | `exp2-review.json` and the tools' result files |
 | `e2-3-ngspice-filter` | A2: ngspice's AC and step response of the buffered RC filter against the closed form | `A2/.../ac.raw`, `tran.raw` |

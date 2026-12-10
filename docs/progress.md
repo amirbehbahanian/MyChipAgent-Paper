@@ -8,8 +8,16 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
 ## Where we are
 
 - **Phase:** experiment 1 is run in full: 45 of 45 (15 training, 30 test), finished
-  2026-11-29 01:51 UTC on 0.1.2. No machine failures, no retries.
-- **Result, one pass:** with experience 8 full of 15 (96% of checks passed), without 3 full of
+  2026-11-29 01:51 UTC on 0.1.2. No machine failures, no retries. A second pass of the 30 test
+  runs (`E01-2` to `B15-2`, plan line of 2026-12-09) ran 2026-12-09 20:56 to 2026-12-10 15:45
+  UTC on 0.1.2, also with no machine failures.
+- **Result, both passes:** with experience 16 full of 30 (96.2% of checks), without 8 full of 30
+  (85.9%). Per case, the share of full runs was higher with experience in 8 cases and lower in 1
+  (matter-radio-board). Planned exact Wilcoxon signed-rank on those shares: one-sided p = 0.018,
+  two-sided p = 0.035. On the share of checks passed: 11 cases better, 2 worse, two-sided
+  p = 0.002. Pass 2 alone: 8 full against 5, 4 discordant pairs for experience and 1 against
+  (two-sided p = 0.375). Details in `results/exp1-repeat-summary.md`.
+- **Result, first pass:** with experience 8 full of 15 (96% of checks passed), without 3 full of
   15 (88%). In 5 cases only the experience run was full; in no case only the base run. Exact
   sign test on those 5 discordant pairs: one-sided p = 0.031, two-sided p = 0.0625. Details in
   `results/exp1-summary.md`.
@@ -23,9 +31,11 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   code before the commit; the commit adds only the docs).
 - **Next action:** the paper's sections, from `results/` (both reviews done, figures and board
   renders made; index in `results/README.md`).
-- **Spent so far:** experiment 1 $479.29 (plus T14 and B12, no cost reported), 1,704 minutes;
+- **Spent so far:** experiment 1 $821.99 (plus T14, B12 and B12-2, no cost reported), 2,826 minutes;
   experiment 2 $26.97, 137 minutes (all 22 ledger rows).
-- **Last session:** 2026-12-09, Claude with Amir. Experiment 2 built (new files only) and run.
+- **Last session:** 2026-12-09 to 2026-12-10, Claude with Amir. Experiment 2 built and run; the
+  review and figures; the second pass of experiment 1's test runs.
+- **Installed app:** 0.1.3 (restored 2026-12-10 after the second pass ran on 0.1.2).
 
 ## How to pick up
 
@@ -257,3 +267,18 @@ page points to. Plans: [experiment 1](plan-experiment-1.md), [experiment 2](plan
   `scripts/figures/exp2_figures.py` (e2-1 to e2-6), 300 dpi PNG and SVG; KiCAD 3D renders of nine
   boards by `scripts/figures/board_renders.mjs`; 14 screenshots of the IDE showing the runs' conversations and the tools' views (`scripts/figures/ide_screenshots.mjs`, Amir asked for them to have on hand). One more IDE defect found doing it: opening B6's field report crashes the view (S21 undefined below cutoff); not fixed.
   Index in `results/README.md`.
+- **2026-12-10** The second pass of experiment 1's 30 test runs, on Amir's ask, to firm up the
+  first pass's borderline result. Same 0.1.2 build (reinstalled, exe hash `fe0a1516` as in pass 1),
+  same frozen library, prompts and run files; new run ids with the suffix `-2`
+  (`scripts/exp1/add-repeat.mjs`). Figures e1-1, e1-2, e1-4 and e1-5 redrawn over both passes. One `--all` loop, 2026-12-09 20:56 to 2026-12-10 15:45 UTC,
+  $342.71. All 30 ended full or partial; B12-2 hit the 90 minute limit like B12 did (partial, no
+  cost reported). With experience 8 full, without 5. Cases that flipped between passes: E09 and
+  E15 full to partial; E12 and E14 partial to full; B02, B03 and B11 partial to full; B13 full to
+  partial. Why so many partials: the IDE's own DRC does not report unconnected pads (the agent
+  says so and checks by hand), while the checker's `kicad-cli` DRC does, so a single missed pad
+  makes a run partial in either condition; and every run routes by hand because Freerouting needs
+  Java 21 (the machine has 1.8), as in pass 1. Without experience, runs also stopped with DRC
+  errors they could not clear (footprint hole clearance, starved thermals). New
+  `scripts/exp1/summarise-repeat.mjs` writes `results/exp1-repeat-summary.md` (per pass and
+  pooled tests); `summarise.mjs` now limits its paired table to the first pass and says so.
+  0.1.3 reinstalled afterwards (exe hash `cc05896b`).

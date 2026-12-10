@@ -1,0 +1,58 @@
+(footprint "R_0603"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "0603 (1608 metric) resistor/capacitor")
+
+  (property "Reference" "REF**" (at 0 -1.3 0)
+    (layer "F.SilkS")
+    (uuid "db97363d-b248-402b-8952-1d269f83d265")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "R_0603" (at 0 1.3 0)
+    (layer "F.Fab")
+    (uuid "750ea13c-6dae-4575-aa0e-eabebfbdaea5")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "756c9a22-a038-4900-a19e-d7e8b711f065")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -1.48 -0.73)
+    (end 1.48 0.73)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "fac21b68-064a-4d6d-b4e1-a8da10ca8418")
+  )
+
+  (fp_rect
+    (start -0.8 -0.4)
+    (end 0.8 0.4)
+    (stroke (width 0.1) (type default))
+    (fill none)
+    (layer "F.Fab")
+    (uuid "2b7fdd8a-067e-43c5-bd79-ab3d2dea4d76")
+  )
+
+  (pad "1" smd roundrect
+    (at -0.825 0)
+    (size 0.8 0.95)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "72991ff8-e76a-412c-a049-1768c4842531")
+  )
+
+  (pad "2" smd roundrect
+    (at 0.825 0)
+    (size 0.8 0.95)
+    (layers "F.Cu" "F.Paste" "F.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "885d7546-b298-4e08-a03f-0fc5ac2ba18d")
+  )
+
+)

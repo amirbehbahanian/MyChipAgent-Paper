@@ -1,0 +1,30 @@
+{
+  "slug": "usb-avr-development-board",
+  "case": "usb-avr-development-board",
+  "prompt_number": 59,
+  "category": "01-development-boards-and-shields",
+  "difficulty": "easy",
+  "condition": "experience",
+  "checks": [
+    {
+      "type": "refs_min",
+      "prefix": "SW",
+      "n": 1,
+      "mandatory": true,
+      "why": "a reset button"
+    },
+    {
+      "type": "refs_min",
+      "prefix": "J",
+      "n": 2,
+      "mandatory": false,
+      "why": "USB and the header rows"
+    },
+    {
+      "type": "footprints_min",
+      "n": 8,
+      "mandatory": false,
+      "why": "USB, crystal, button, jumper, headers"
+    }
+  ]
+}

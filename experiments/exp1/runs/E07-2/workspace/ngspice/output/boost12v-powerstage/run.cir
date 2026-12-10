@@ -1,0 +1,39 @@
+5V to 12V 1.8A boost power stage, open loop, ideal 300kHz PWM (LT3757 not modelled)
+* source and cable to J1
+VSRC src 0 DC 5
+VICAB src cab DC 0
+RCAB cab cab2 0.03
+LCAB cab2 vin 0.5u
+* input caps: C3 220uF elec, C1/C2 2x22uF X7R (derated to ~14uF each at 5V)
+C3 vin c3e 220u
+RC3 c3e 0 0.05
+C1 vin c1e 28u
+RC1 c1e 0 0.002
+* inductor L1 6.8uH, DCR 15m, current probe
+VIL vin l1a DC 0
+L1 l1a l1b 6.8u
+RL1 l1b sw 0.015
+* switch Q1 (CSD17578Q5A ~9m at 4.5V) plus sense R1 10m
+S1 sw sense gate 0 SWQ
+.model SWQ SW(Ron=0.009 Roff=1e6 Vt=2.5 Vh=0.1)
+RS sense 0 0.010
+VG gate 0 PULSE(0 5 0 10n 10n 2.023u 3.333u)
+* D1 B540C Schottky (generic 5A 40V model)
+D1 sw vout DS
+.model DS D(Is=50u Rs=0.02 N=1.05 Cjo=300p Bv=40)
+* output caps: 4x22uF 25V X7R derated to ~10uF each at 12V, C9 100uF elec
+C5 vout c5e 40u
+RC5 c5e 0 0.0015
+C9 vout c9e 100u
+RC9 c9e 0 0.08
+* load 12V/1.8A
+RLOAD vout 0 6.67
+.tran 50n 4m 0 50n
+.control
+set filetype=ascii
+set noaskquit
+tran 50n 4m 0 50n
+write tran.raw v(vout) v(vin) v(sw) i(vil) i(vicab)
+quit
+.endc
+.end

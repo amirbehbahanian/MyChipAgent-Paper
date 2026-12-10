@@ -1,0 +1,15 @@
+portable-dsp-audio-processor analog coupling networks (line in, line out)
+* Line in: source 100R output impedance, J3 bleed R10 47k, C16 1uF, ADAU1761 LAUX input modelled as 20k to CM (AC ground)
+VIN src 0 DC 0 AC 1
+RSRC src lin_j 100
+R10 lin_j 0 47k
+C16 lin_j lin_l 1u
+RAUX lin_l 0 20k
+* Line out: ADAU1761 LHP output (assumed ~1R), C18 4.7uF, R12 47k bleed, 10k load with 1nF cable
+VOUT dac 0 DC 0 AC 1
+RDRV dac lo_l 1
+C18 lo_l lo_j 4.7u
+R12 lo_j 0 47k
+RLOAD lo_j 0 10k
+CCABLE lo_j 0 1n
+.end

@@ -245,3 +245,14 @@ split, the prompts or the run files.
   cut, 100,000 characters. For this library the two give the same prompt, since 28,646
   characters fits both. No run used 0.1.1. The test runs use 0.1.2; everything said above about
   0.1.1 holds for 0.1.2.
+- **2026-12-09, a second pass of the 30 test runs.** After the first pass (8 of 15 full with
+  experience, 3 of 15 without; 5 discordant pairs, all favouring experience; one-sided sign test
+  p = 0.031, two-sided 0.0625), Amir asked for the 30 test runs to be run once more, so that each
+  case and condition has two runs. The training is not repeated: the frozen library (a0efe12cf4bf)
+  is the treatment and is unchanged. The repeats are E09-2, B09-2 and so on, added by
+  `scripts/exp1/add-repeat.mjs` in the first pass's order, with the first pass's run files and
+  prompts unchanged (the same hashes). They run on 0.1.2, reinstalled for them, so both passes
+  use the same build. The first pass's rows stay as they are. The analysis reports each pass and
+  both together: per case, the share of the two runs that were full in each condition, and a
+  paired test over the 15 cases (Wilcoxon signed-rank on those shares), beside the first pass's
+  sign test.
