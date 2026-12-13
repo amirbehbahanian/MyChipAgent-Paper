@@ -12,7 +12,8 @@ The experiments behind the paper, and the Windows build of the Pallas14 IDE they
 - **The source code** of the IDE is in `source/`: the app under `source/IDE/`, and the KiCAD and
   FreeCAD MCP servers it bundles (both MIT, with their licences) under `source/mcps/`. It is
   version 0.1.3, the private repo's commit `1b00929`. Build it from `source/IDE/` with
-  `npm ci`, then `PALLAS_BUILD=public npm run dist`.
+  `npm ci --legacy-peer-deps` (two SDKs ask for different versions of `zod`; plain `npm ci`
+  stops on that), then `PALLAS_BUILD=public npm run dist`. Checked on 2026-12-12 with Node 22.
 - **The installer** is on this repo's Releases page, not in git. It is about 700 MB because it
   bundles the two agent binaries (Claude Code and Codex).
 
